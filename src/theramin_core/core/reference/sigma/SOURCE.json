@@ -1,0 +1,8 @@
+{
+ "url": "https://github.com/SigmaHQ/sigma/archive/refs/tags/r2026-07-01.tar.gz",
+ "release": "r2026-07-01",
+ "fetched": "2026-11-28T17:34:06Z",
+ "sha256": "c9be92eecb216941f681504eb5cf917598377bee665b344a0456e90093f8023d",
+ "rules": 244,
+ "licence": "Detection Rule License (DRL) 1.1 (LICENSE.Detection.Rules.md, https://github.com/SigmaHQ/Detection-Rule-License)"
+}

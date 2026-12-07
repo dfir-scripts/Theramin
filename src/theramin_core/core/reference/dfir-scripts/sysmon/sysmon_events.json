@@ -1,0 +1,905 @@
+{
+ "events": [
+  {
+   "id": 1,
+   "name": "Process Create",
+   "tag": "ProcessCreate",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs every new process creation with extended detail: full command line, parent process, hashes (SHA1/MD5/SHA256/IMPHASH), user context, integrity level, and a ProcessGUID for cross-event correlation.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "FileVersion",
+    "Description",
+    "Product",
+    "Company",
+    "OriginalFileName",
+    "CommandLine",
+    "CurrentDirectory",
+    "User",
+    "LogonGuid",
+    "LogonId",
+    "TerminalSessionId",
+    "IntegrityLevel",
+    "Hashes",
+    "ParentProcessGuid",
+    "ParentProcessId",
+    "ParentImage",
+    "ParentCommandLine",
+    "ParentUser"
+   ],
+   "forensic_value": "Primary execution evidence artifact. CommandLine reveals attacker intent. ParentImage/ParentCommandLine identifies process injection and suspicious parent-child relationships (e.g., Word.exe \u2192 cmd.exe). OriginalFileName detects renamed binaries. Hashes enable threat intel lookups and YARA matching. IntegrityLevel=High/System indicates elevation.",
+   "noise_level": "High",
+   "config_note": "Enable command line logging via Group Policy: Administrative Templates \u2192 System \u2192 Audit Process Creation \u2192 Include command line in process creation events.",
+   "techniques": [
+    "T1059",
+    "T1566.001",
+    "T1218",
+    "T1055",
+    "T1036"
+   ],
+   "sigma_path": "rules/windows/process_creation",
+   "sigma_example": "proc_creation_win_susp_cmd_shells.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-1-process-creation"
+  },
+  {
+   "id": 2,
+   "name": "File Creation Time Changed",
+   "tag": "FileCreateTime",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Logged when a process explicitly modifies a file's creation timestamp. Used by malware to blend backdoors into existing system files by backdating them.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "TargetFilename",
+    "CreationUtcTime",
+    "PreviousCreationUtcTime"
+   ],
+   "forensic_value": "Timestomping detection. PreviousCreationUtcTime vs CreationUtcTime reveals the original timestamp. The modifying process (Image) is the attacker tool. Correlate with EID 11 (FileCreate) for the same file to establish full timeline.",
+   "noise_level": "Low",
+   "config_note": "Noisy if many media/download tools are active. Use filters to exclude known-good processes.",
+   "techniques": [
+    "T1070.006"
+   ],
+   "sigma_path": "rules/windows/file",
+   "sigma_example": "file_event_win_susp_creation_time_change.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-2-a-process-changed-a-file-creation-time"
+  },
+  {
+   "id": 3,
+   "name": "Network Connection",
+   "tag": "NetworkConnect",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Logs TCP/UDP connections linked to a process via ProcessGuid. Includes source/destination IPs, ports, hostnames (via reverse DNS), and IPv6 status. Disabled by default due to high volume.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "User",
+    "Protocol",
+    "Initiated",
+    "SourceIsIpv6",
+    "SourceIp",
+    "SourceHostname",
+    "SourcePort",
+    "SourcePortName",
+    "DestinationIsIpv6",
+    "DestinationIp",
+    "DestinationHostname",
+    "DestinationPort",
+    "DestinationPortName"
+   ],
+   "forensic_value": "C2 channel detection and lateral movement tracking. Image field identifies which process is making the connection \u2014 alert on LOLBins (cmd.exe, powershell.exe, mshta.exe, certutil.exe, regsvr32.exe, rundll32.exe) connecting outbound. DestinationHostname reveals C2 domains. Correlate ProcessGuid with EID 1 for full process context.",
+   "noise_level": "Very High",
+   "config_note": "Must be explicitly enabled. Use aggressive filtering \u2014 exclude browser, update, and AV processes. Focus on high-risk process images making unexpected outbound connections.",
+   "techniques": [
+    "T1071",
+    "T1219",
+    "T1572",
+    "T1021"
+   ],
+   "sigma_path": "rules/windows/network_connection",
+   "sigma_example": "net_connection_win_susp_outbound_connection.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-3-network-connection"
+  },
+  {
+   "id": 4,
+   "name": "Sysmon Service State Changed",
+   "tag": "n/a",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": false,
+   "description": "Reports Sysmon service start or stop. Cannot be filtered. A stop event may indicate an attacker attempting to disable Sysmon.",
+   "key_fields": [
+    "UtcTime",
+    "State",
+    "Version",
+    "SchemaVersion"
+   ],
+   "forensic_value": "Sysmon stop events (State=Stopped) immediately preceding other activity indicate an attacker disabling monitoring. Alert on EID 4 State=Stopped followed by any EID from a suspicious process.",
+   "noise_level": "Very Low",
+   "config_note": "Cannot be filtered. Always logged.",
+   "techniques": [
+    "T1562.001"
+   ],
+   "sigma_path": "rules/windows/other",
+   "sigma_example": "sysmon_config_modification.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-4-sysmon-service-state-changed"
+  },
+  {
+   "id": 5,
+   "name": "Process Terminated",
+   "tag": "ProcessTerminate",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Reports when a process terminates, with ProcessGuid and ProcessId for correlation with EID 1 (creation) to calculate process lifetime.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "User"
+   ],
+   "forensic_value": "Correlate with EID 1 to calculate process lifetime. Short-lived processes executing suspicious commands and immediately terminating are IOCs (e.g., cmd.exe running for <1 second via WMI). Useful for detecting execution-and-exit patterns.",
+   "noise_level": "High",
+   "config_note": "Usually filtered aggressively or disabled. Most value when correlated with EID 1.",
+   "techniques": [
+    "T1059",
+    "T1047"
+   ],
+   "sigma_path": "rules/windows/process_creation",
+   "sigma_example": "",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-5-process-terminated"
+  },
+  {
+   "id": 6,
+   "name": "Driver Loaded",
+   "tag": "DriverLoad",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs kernel driver loading with hashes, signature information, and whether the file was removed after loading. Critical for rootkit and BYOVD (Bring Your Own Vulnerable Driver) detection.",
+   "key_fields": [
+    "UtcTime",
+    "ImageLoaded",
+    "Hashes",
+    "Signed",
+    "Signature",
+    "SignatureStatus"
+   ],
+   "forensic_value": "Unsigned or revoked drivers are critical IOCs. BYOVD attacks load legitimate but vulnerable drivers (LOLDrivers \u2014 loldrivers.io) to disable security tools or gain ring-0 access. SignatureStatus=revoked or Signed=false are immediate alerts. Correlate Hashes against loldrivers.io and VirusTotal.",
+   "noise_level": "Low",
+   "config_note": "Exclude Microsoft/Windows signed drivers to reduce noise. Alert on any unsigned or revoked-signature driver.",
+   "techniques": [
+    "T1014",
+    "T1543.003",
+    "T1562.001"
+   ],
+   "sigma_path": "rules/windows/driver_load",
+   "sigma_example": "driver_load_win_vuln_drivers.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-6-driver-loaded"
+  },
+  {
+   "id": 7,
+   "name": "Image Loaded",
+   "tag": "ImageLoad",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Logs DLL/module loads into processes, with hash and signature information. Disabled by default \u2014 extremely high volume. Key for detecting DLL injection and LOLBin abuse.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "ImageLoaded",
+    "FileVersion",
+    "Description",
+    "Product",
+    "Company",
+    "OriginalFileName",
+    "Hashes",
+    "Signed",
+    "Signature",
+    "SignatureStatus",
+    "User"
+   ],
+   "forensic_value": "DLL injection and side-loading detection. Unsigned DLLs loaded into signed processes are IOCs. Correlate ImageLoaded path (unusual directories like %TEMP%, %APPDATA%) with hash lookups. Detect reflective DLL injection \u2014 module loaded from unusual path or memory region. Alert on known malicious DLL names or hashes.",
+   "noise_level": "Very High",
+   "config_note": "Must be explicitly enabled with -l. Requires aggressive filtering to be practical. Focus on specific suspicious DLL names, paths, or processes of interest.",
+   "techniques": [
+    "T1055.001",
+    "T1574.002",
+    "T1574.001"
+   ],
+   "sigma_path": "rules/windows/image_load",
+   "sigma_example": "image_load_win_susp_dll_load.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-7-image-loaded"
+  },
+  {
+   "id": 8,
+   "name": "CreateRemoteThread",
+   "tag": "CreateRemoteThread",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Detects when a process creates a thread in another process \u2014 the primary technique for code injection. Records source/target process, start address, StartModule, and StartFunction.",
+   "key_fields": [
+    "UtcTime",
+    "SourceProcessGuid",
+    "SourceProcessId",
+    "SourceImage",
+    "TargetProcessGuid",
+    "TargetProcessId",
+    "TargetImage",
+    "NewThreadId",
+    "StartAddress",
+    "StartModule",
+    "StartFunction",
+    "SourceUser",
+    "TargetUser"
+   ],
+   "forensic_value": "Process injection detection. SourceImage \u2192 TargetImage pairs reveal injection patterns. StartModule=null or StartFunction=null indicates shellcode injection (no module backing the start address). Classic pairs: unknown process \u2192 lsass.exe (credential theft), explorer.exe \u2192 svchost.exe (hollow process), PowerShell \u2192 werfault.exe (early injection).",
+   "noise_level": "Medium",
+   "config_note": "Some legitimate tools use CreateRemoteThread (AV, debuggers). Exclude known-good source/target pairs.",
+   "techniques": [
+    "T1055.003",
+    "T1055",
+    "T1003.001"
+   ],
+   "sigma_path": "rules/windows/create_remote_thread",
+   "sigma_example": "create_remote_thread_win_susp_target_processes.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-8-createremotethread"
+  },
+  {
+   "id": 9,
+   "name": "RawAccessRead",
+   "tag": "RawAccessRead",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Detects raw disk/volume reads using the \\\\.\\  notation, bypassing the file system and normal access controls. Used by malware to read locked files and exfiltrate data.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "Device",
+    "User"
+   ],
+   "forensic_value": "Raw disk reads are highly suspicious from non-backup processes. Attackers use raw volume access to read the NTDS.dit (Active Directory database), SAM hive, or other locked files without triggering standard file access auditing. Alert on any process accessing \\\\.\\ PHYSICALDRIVE or \\\\.\\ HarddiskVolume that is not a backup or disk utility.",
+   "noise_level": "Low",
+   "config_note": "Exclude known backup tools (Veeam, BackupExec, Windows Backup) and disk analysis tools.",
+   "techniques": [
+    "T1003.003",
+    "T1003.002",
+    "T1005"
+   ],
+   "sigma_path": "rules/windows/raw_access_thread",
+   "sigma_example": "rawaccess_win_rawaccess_volume_read.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-9-rawaccessread"
+  },
+  {
+   "id": 10,
+   "name": "Process Access",
+   "tag": "ProcessAccess",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Reports when a process opens another process with specific access rights. The GrantedAccess mask and CallTrace (stack trace) identify the access purpose. Primary LSASS credential dumping detector.",
+   "key_fields": [
+    "UtcTime",
+    "SourceProcessGUID",
+    "SourceProcessId",
+    "SourceThreadId",
+    "SourceImage",
+    "TargetProcessGUID",
+    "TargetProcessId",
+    "TargetImage",
+    "GrantedAccess",
+    "CallTrace",
+    "SourceUser",
+    "TargetUser"
+   ],
+   "forensic_value": "LSASS credential dumping detection. TargetImage=lsass.exe with GrantedAccess=0x1010 or 0x1410 or 0x1fffff is a Mimikatz/credential dumper signature. CallTrace reveals the injected module performing the access. Mavinject, Cobalt Strike, and Mimikatz all produce characteristic GrantedAccess patterns against lsass.exe.",
+   "noise_level": "High",
+   "config_note": "Alert specifically on TargetImage=lsass.exe with unexpected GrantedAccess masks. Exclude SYSTEM, AV/EDR processes.",
+   "techniques": [
+    "T1003.001",
+    "T1055",
+    "T1134"
+   ],
+   "sigma_path": "rules/windows/process_access",
+   "sigma_example": "proc_access_win_lsass_access.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-10-processaccess"
+  },
+  {
+   "id": 11,
+   "name": "File Created",
+   "tag": "FileCreate",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs file creation or overwrite operations. Captures the creating process, target filename, and creation timestamp. Useful for monitoring autostart locations, temp directories, and download folders.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "TargetFilename",
+    "CreationUtcTime",
+    "User"
+   ],
+   "forensic_value": "Malware drop detection. Monitor creation of executables in %TEMP%, %APPDATA%, %PUBLIC%, Downloads. Alert on unexpected executables created by Office applications, browsers, or scripts. Startup folder writes create persistence evidence. Combine with EID 1 ProcessGuid to identify the parent process chain that created the file.",
+   "noise_level": "High",
+   "config_note": "Highly noisy \u2014 must filter aggressively. Focus on file extensions (.exe, .dll, .ps1, .bat, .vbs, .hta, .lnk) in suspicious paths.",
+   "techniques": [
+    "T1566.001",
+    "T1547.001",
+    "T1036",
+    "T1105"
+   ],
+   "sigma_path": "rules/windows/file",
+   "sigma_example": "file_event_win_susp_creation_in_public_folder.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-11-filecreate"
+  },
+  {
+   "id": 12,
+   "name": "Registry Object Created/Deleted",
+   "tag": "RegistryEvent",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs registry key and value creation/deletion operations. EventType field specifies CreateKey, DeleteKey, CreateValue, or DeleteValue. Maps keys using abbreviated root names (HKLM, HKU, HKCR).",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "EventType",
+    "TargetObject",
+    "Details",
+    "User"
+   ],
+   "forensic_value": "Persistence and defense evasion via registry. Monitor Run key additions, service key creation, IFEO Debugger values, AppInit_DLLs, AppCertDlls, Winlogon key changes. EventType=DeleteValue on security-relevant keys may indicate cleanup. Combine with ProcessGuid from EID 1 to identify the full process chain.",
+   "noise_level": "High",
+   "config_note": "Focus on high-value autostart and persistence key paths. Exclude SYSTEM, Installer, and known-good software during quiet periods.",
+   "techniques": [
+    "T1547.001",
+    "T1546.012",
+    "T1546.010",
+    "T1112"
+   ],
+   "sigma_path": "rules/windows/registry",
+   "sigma_example": "registry_event_runkey_modification.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-12-registryevent-object-create-and-delete"
+  },
+  {
+   "id": 13,
+   "name": "Registry Value Set",
+   "tag": "RegistryEvent",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs registry value set operations for DWORD and QWORD value types. Details field shows the new value written. Critical for detecting binary registry modifications by malware.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "EventType",
+    "TargetObject",
+    "Details",
+    "User"
+   ],
+   "forensic_value": "Complements EID 12 for value modification monitoring. The Details field shows the exact value written \u2014 enabling detection of specific values (e.g., WDigest UseLogonCredential=1, DisableAntiSpyware=1, EnableLUA=0). Alert on security-disabling registry value changes by non-admin processes.",
+   "noise_level": "High",
+   "config_note": "Scope to specific high-value registry paths. Pair with EID 12 for complete registry change coverage.",
+   "techniques": [
+    "T1112",
+    "T1562.001",
+    "T1003.001",
+    "T1547"
+   ],
+   "sigma_path": "rules/windows/registry",
+   "sigma_example": "registry_event_value_set_wdigest.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-13-registryevent-value-set"
+  },
+  {
+   "id": 14,
+   "name": "Registry Key/Value Renamed",
+   "tag": "RegistryEvent",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs registry key and value rename operations, recording both old name (TargetObject) and new name (NewName).",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "EventType",
+    "TargetObject",
+    "NewName",
+    "User"
+   ],
+   "forensic_value": "Attacker technique: rename a registry key or value to mimic a legitimate name (e.g., renaming a malware Run key entry to look like a system process). NewName field reveals the attacker's chosen camouflage name.",
+   "noise_level": "Low",
+   "config_note": "Low volume \u2014 fewer false positives than EID 12/13. Alert broadly.",
+   "techniques": [
+    "T1036",
+    "T1112"
+   ],
+   "sigma_path": "rules/windows/registry",
+   "sigma_example": "registry_event_key_renamed.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-14-registryevent-key-and-value-rename"
+  },
+  {
+   "id": 15,
+   "name": "File Stream Created (Mark of the Web)",
+   "tag": "FileCreateStreamHash",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs creation of named file streams, specifically the Zone.Identifier ADS attached by browsers to downloaded files. Captures hash of both the base file and the stream content.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "TargetFilename",
+    "CreationUtcTime",
+    "Hash",
+    "Contents",
+    "User"
+   ],
+   "forensic_value": "Download and phishing delivery detection. Zone.Identifier streams prove a file was downloaded from the internet (ZoneId=3) vs. internal network (ZoneId=2) vs. local (ZoneId=0). Contents field includes ReferrerUrl and HostUrl \u2014 the exact URL the file was downloaded from. Hash enables threat intel. Absence of Zone.Identifier on a known-downloaded file indicates MOTW bypass (T1553.005).",
+   "noise_level": "Medium",
+   "config_note": "Manageable volume \u2014 focus on executable file extensions. The Contents/URL data is highly valuable for phishing investigation.",
+   "techniques": [
+    "T1566.001",
+    "T1566.002",
+    "T1553.005",
+    "T1105"
+   ],
+   "sigma_path": "rules/windows/file",
+   "sigma_example": "file_event_win_zone_identifier_streams.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-15-filecreatestreamhash"
+  },
+  {
+   "id": 16,
+   "name": "Sysmon Configuration Changed",
+   "tag": "n/a",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": false,
+   "description": "Logs changes to the Sysmon configuration (filtering rules updated). Cannot be filtered. Any unexpected config change may indicate an attacker modifying Sysmon to blind it.",
+   "key_fields": [
+    "UtcTime",
+    "Configuration",
+    "ConfigurationFileHash",
+    "User"
+   ],
+   "forensic_value": "Alert on unexpected Sysmon config changes \u2014 especially those that add broad exclude rules or disable key event types (process creation, network connections). Attackers who compromise a system may reconfigure Sysmon to stop logging their activity.",
+   "noise_level": "Very Low",
+   "config_note": "Cannot be filtered. Always logged.",
+   "techniques": [
+    "T1562.001"
+   ],
+   "sigma_path": "rules/windows/other",
+   "sigma_example": "sysmon_config_modification.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-16-serviceconfigurationchange"
+  },
+  {
+   "id": 17,
+   "name": "Named Pipe Created",
+   "tag": "PipeEvent",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs named pipe creation events. Malware uses named pipes for inter-process communication and C2 channels. Cobalt Strike and other C2 frameworks use characteristic pipe names.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "PipeName",
+    "Image",
+    "User"
+   ],
+   "forensic_value": "C2 framework detection via pipe name patterns. Known Cobalt Strike default pipes: \\\\\\\\pipe\\\\msagent_*, \\\\\\\\pipe\\\\status_*, \\\\\\\\pipe\\\\MSSE-*. Metasploit: \\\\\\\\pipe\\\\meterpreter. Alert on pipes with random-looking names created by unexpected processes. PipeName often contains GUID-like strings for custom beacons.",
+   "noise_level": "Low",
+   "config_note": "Build an allowlist of known legitimate pipe names for your environment. Alert on anything not in the allowlist.",
+   "techniques": [
+    "T1071",
+    "T1055",
+    "T1570"
+   ],
+   "sigma_path": "rules/windows/pipe_created",
+   "sigma_example": "pipe_created_win_susp_cobaltstrike_pipe_patterns.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-17-pipeevent-pipe-created"
+  },
+  {
+   "id": 18,
+   "name": "Named Pipe Connected",
+   "tag": "PipeEvent",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs named pipe connection events (client connecting to server). Complements EID 17 to track the full pipe lifecycle.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "PipeName",
+    "Image",
+    "User"
+   ],
+   "forensic_value": "Lateral movement via named pipes. Remote clients connecting to suspicious pipes over SMB appear as EID 18. Correlate with 5145 from Security log for the same pipe name. Cobalt Strike lateral movement via named pipe: source process connects to pipe on remote host.",
+   "noise_level": "Low",
+   "config_note": "Pair with EID 17. Same allowlist approach applies.",
+   "techniques": [
+    "T1021.002",
+    "T1071",
+    "T1570"
+   ],
+   "sigma_path": "rules/windows/pipe_created",
+   "sigma_example": "pipe_created_win_susp_pipe_connection.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-18-pipeevent-pipe-connected"
+  },
+  {
+   "id": 19,
+   "name": "WMI Event Filter Registered",
+   "tag": "WmiEvent",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs WMI event filter registration. WMI subscriptions are a fileless persistence mechanism that survives reboots. This logs the filter (trigger condition).",
+   "key_fields": [
+    "UtcTime",
+    "EventType",
+    "User",
+    "Operation",
+    "Consumer",
+    "Filter",
+    "Name",
+    "Type",
+    "Query"
+   ],
+   "forensic_value": "WMI subscription persistence detection \u2014 one of the three events needed to detect WMI-based persistence (filter + consumer + binding). Any unexpected WMI filter registration should be investigated. Common trigger queries include SelectFrom Win32_LogonSession and __InstanceCreationEvent targeting Win32_Process.",
+   "noise_level": "Low",
+   "config_note": "Low volume in normal environments. Alert broadly \u2014 legitimate WMI subscriptions are uncommon outside enterprise management software.",
+   "techniques": [
+    "T1546.003"
+   ],
+   "sigma_path": "rules/windows/wmi_event",
+   "sigma_example": "wmi_event_susp_wmi_filter.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-19-wmievent-wmieventfilter-activity-detected"
+  },
+  {
+   "id": 20,
+   "name": "WMI Event Consumer Registered",
+   "tag": "WmiEvent",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs WMI consumer registration. The consumer defines what action is taken when the filter fires (e.g., execute a command, run a script).",
+   "key_fields": [
+    "UtcTime",
+    "EventType",
+    "User",
+    "Operation",
+    "Consumer",
+    "Filter",
+    "Name",
+    "Type",
+    "Destination"
+   ],
+   "forensic_value": "Part of WMI persistence trinity (EID 19+20+21). Consumer type and Destination reveal the payload \u2014 CommandLineEventConsumer executes a command; ActiveScriptEventConsumer runs VBScript/JScript. Destination field contains the actual malicious command or script. Critical IOC.",
+   "noise_level": "Low",
+   "config_note": "Alert on CommandLineEventConsumer and ActiveScriptEventConsumer types from non-admin processes.",
+   "techniques": [
+    "T1546.003"
+   ],
+   "sigma_path": "rules/windows/wmi_event",
+   "sigma_example": "wmi_event_susp_wmi_consumer.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-20-wmievent-wmieventconsumer-activity-detected"
+  },
+  {
+   "id": 21,
+   "name": "WMI Consumer-Filter Binding",
+   "tag": "WmiEvent",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Logs when a WMI consumer is bound to a filter, completing the WMI subscription and activating the persistence mechanism.",
+   "key_fields": [
+    "UtcTime",
+    "EventType",
+    "User",
+    "Operation",
+    "Consumer",
+    "Filter"
+   ],
+   "forensic_value": "The binding event activates WMI persistence \u2014 when this event occurs the subscription is live. Consumer and Filter fields name the registered components from EID 19 and 20. Correlate all three events (19+20+21) from the same session to reconstruct the full WMI subscription.",
+   "noise_level": "Very Low",
+   "config_note": "Any occurrence outside of known management software is suspicious.",
+   "techniques": [
+    "T1546.003"
+   ],
+   "sigma_path": "rules/windows/wmi_event",
+   "sigma_example": "wmi_event_susp_wmi_consumer_to_filter.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-21-wmievent-wmieventconsumertofilter-activity-detected"
+  },
+  {
+   "id": 22,
+   "name": "DNS Query",
+   "tag": "DnsQuery",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Logs DNS queries made by processes with result and whether the response was cached. Requires Windows 8.1+. Provides process-linked DNS resolution visibility.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "QueryName",
+    "QueryStatus",
+    "QueryResults",
+    "Image",
+    "User"
+   ],
+   "forensic_value": "C2 domain detection, DGA (Domain Generation Algorithm) identification, and DNS tunneling. Unexpected processes resolving unusual domains are IOCs. QueryResults shows the resolved IPs \u2014 correlate with threat intel. High-volume DNS queries by a single process may indicate DNS tunneling (EID 3 + EID 22 correlation). LOLBins making DNS queries are suspicious.",
+   "noise_level": "High",
+   "config_note": "Must be enabled. Filter out known-good processes and domain patterns (Windows Update, AV, CDN). Focus on LOLBins and scripting engines making unexpected DNS queries.",
+   "techniques": [
+    "T1071.004",
+    "T1568",
+    "T1008"
+   ],
+   "sigma_path": "rules/windows/dns_query",
+   "sigma_example": "dns_query_win_susp_malware_domains.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-22-dnsevent-dns-query"
+  },
+  {
+   "id": 23,
+   "name": "File Deleted (Archived)",
+   "tag": "FileDelete",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Logs file deletion AND preserves a copy of the deleted file in the ArchiveDirectory (C:\\Sysmon by default). Provides both an event log and file recovery capability.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "TargetFilename",
+    "Hashes",
+    "IsExecutable",
+    "Archived",
+    "User"
+   ],
+   "forensic_value": "Malware cleanup detection and file recovery. Ransomware, wipers, and cleanup scripts show high-volume file deletions. Archived=true means the deleted file is in C:\\Sysmon \u2014 recoverable for analysis. IsExecutable=true for deleted executables is a high-priority IOC. Correlate with EID 11 (creation) to reconstruct file lifecycle.",
+   "noise_level": "Medium",
+   "config_note": "Monitor ArchiveDirectory size \u2014 can grow quickly. Filter to executable file types. Disable if disk space is a constraint (use EID 26 instead).",
+   "techniques": [
+    "T1070.004",
+    "T1485",
+    "T1561"
+   ],
+   "sigma_path": "rules/windows/file",
+   "sigma_example": "file_delete_win_susp_file_deletion.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-23-filedelete-file-delete-archived"
+  },
+  {
+   "id": 24,
+   "name": "Clipboard Change",
+   "tag": "ClipboardChange",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Logs changes to clipboard content. Can capture credentials, sensitive data, or code copied by the user or by clipboard-hijacking malware (cryptojacking address substitution).",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "Session",
+    "ClientInfo",
+    "Hashes",
+    "Archived",
+    "User"
+   ],
+   "forensic_value": "Clipboard hijacking detection \u2014 malware monitors clipboard for cryptocurrency addresses and substitutes attacker addresses. High-frequency clipboard changes from unusual processes are IOCs. Privacy-sensitive: clipboard may contain passwords or confidential data. Use with care in enterprise environments.",
+   "noise_level": "Low",
+   "config_note": "Disabled by default. Consider privacy implications before enabling. Limit to specific processes of interest.",
+   "techniques": [
+    "T1115",
+    "T1056.001"
+   ],
+   "sigma_path": "rules/windows/other",
+   "sigma_example": "",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-24-clipboardchange-new-content-in-the-clipboard"
+  },
+  {
+   "id": 25,
+   "name": "Process Tampering",
+   "tag": "ProcessTampering",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": true,
+   "description": "Detects process image manipulation techniques: process hollowing (replacing the contents of a legitimate process with malicious code) and process herpaderping (writing malicious code after the file is mapped by the loader).",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "Type",
+    "User"
+   ],
+   "forensic_value": "Process hollowing and herpaderping are EDR evasion techniques that make malicious code appear to run inside a trusted process binary. EID 25 is one of the few reliable host-based detectors for these techniques. Type field specifies 'Image is replaced' (hollowing) or 'Image is locked for access' (herpaderping). Alert on all EID 25 events \u2014 very low legitimate rate.",
+   "noise_level": "Very Low",
+   "config_note": "Alert on all occurrences. Near-zero false positive rate in most environments.",
+   "techniques": [
+    "T1055.012",
+    "T1055"
+   ],
+   "sigma_path": "rules/windows/process_tampering",
+   "sigma_example": "proc_tampering_win_process_image_tamper.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-25-processtampering-process-image-change"
+  },
+  {
+   "id": 26,
+   "name": "File Deleted (Logged Only)",
+   "tag": "FileDeleteDetected",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Logs file deletion without archiving the deleted file. Lightweight alternative to EID 23 when disk space or performance is a concern.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "TargetFilename",
+    "Hashes",
+    "IsExecutable",
+    "User"
+   ],
+   "forensic_value": "Same detection value as EID 23 (ransomware, wiper, cleanup) without the disk overhead of archiving deleted files. IsExecutable field identifies deleted PE files \u2014 high priority IOC. Use when EID 23 archiving is not feasible.",
+   "noise_level": "Medium",
+   "config_note": "Use instead of EID 23 when archiving is not desired. Same filtering approach applies.",
+   "techniques": [
+    "T1070.004",
+    "T1485",
+    "T1561"
+   ],
+   "sigma_path": "rules/windows/file",
+   "sigma_example": "file_delete_win_susp_file_deletion.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-26-filedeletedetected-file-delete-logged"
+  },
+  {
+   "id": 27,
+   "name": "File Block Executable",
+   "tag": "FileBlockExecutable",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Generated when Sysmon detects AND BLOCKS the creation of a PE executable file based on configured rules. This is a prevention event \u2014 Sysmon actively blocked the file write.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "TargetFilename",
+    "Hashes",
+    "User"
+   ],
+   "forensic_value": "Active blocking event \u2014 the malicious executable was prevented from being written. Provides the hash of what was attempted for threat intel lookup, the dropping process, and target path. Requires explicit configuration of FileBlockExecutable rules targeting suspicious paths (temp directories, user profiles).",
+   "noise_level": "Very Low",
+   "config_note": "Must configure block rules explicitly. Scope to high-risk paths only to avoid blocking legitimate installs.",
+   "techniques": [
+    "T1566.001",
+    "T1105",
+    "T1036"
+   ],
+   "sigma_path": "rules/windows/file",
+   "sigma_example": "file_block_win_executable.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-27-fileblockexecutable"
+  },
+  {
+   "id": 28,
+   "name": "File Block Shredding",
+   "tag": "FileBlockShredding",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Generated when Sysmon detects and blocks file shredding operations from tools like SDelete. Prevents secure file deletion that attackers use to eliminate forensic evidence.",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "TargetFilename",
+    "Hashes",
+    "IsExecutable",
+    "User"
+   ],
+   "forensic_value": "Anti-forensics prevention. Ransomware groups and APTs use secure deletion (SDelete, cipher /w) to prevent file recovery. EID 28 blocks and logs these attempts. The combination of IsExecutable=true and shredding is a critical IOC \u2014 attacker is deleting their tools.",
+   "noise_level": "Very Low",
+   "config_note": "Requires explicit configuration. Will block legitimate SDelete use \u2014 whitelist known admin use cases.",
+   "techniques": [
+    "T1070.004",
+    "T1485"
+   ],
+   "sigma_path": "rules/windows/file",
+   "sigma_example": "file_block_win_shredding.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-28-fileblockshredding"
+  },
+  {
+   "id": 29,
+   "name": "File Executable Detected",
+   "tag": "FileExecutableDetected",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": false,
+   "filterable": true,
+   "description": "Generated when Sysmon detects creation of a new PE executable file. Unlike EID 27, this is detection-only (no blocking). Added in Sysmon 15 (October 2023).",
+   "key_fields": [
+    "UtcTime",
+    "ProcessGuid",
+    "ProcessId",
+    "Image",
+    "TargetFilename",
+    "Hashes",
+    "User"
+   ],
+   "forensic_value": "PE file drop detection without blocking \u2014 alert on new executables created in suspicious locations by unexpected processes. Hash field enables immediate threat intel lookup. Complements EID 11 (FileCreate) with PE-specific filtering. Particularly useful for detecting dropper activity without the noise of all file creation events.",
+   "noise_level": "Low",
+   "config_note": "Must be enabled. Configure path filters to focus on high-risk locations. Lower noise than EID 11 since limited to PE files.",
+   "techniques": [
+    "T1566.001",
+    "T1105",
+    "T1036",
+    "T1204.002"
+   ],
+   "sigma_path": "rules/windows/file",
+   "sigma_example": "file_event_win_susp_creation_in_temp_folder.yml",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-29-fileexecutabledetected"
+  },
+  {
+   "id": 255,
+   "name": "Error",
+   "tag": "Error",
+   "channel": "Microsoft-Windows-Sysmon/Operational",
+   "default_enabled": true,
+   "filterable": false,
+   "description": "Generated when an internal Sysmon error occurs \u2014 typically under heavy system load, driver issues, or security/integrity condition violations.",
+   "key_fields": [
+    "UtcTime",
+    "ID",
+    "Description"
+   ],
+   "forensic_value": "High-frequency EID 255 errors may indicate an attacker is stressing or patching the Sysmon driver to disable event generation. Also indicates configuration problems or incompatible system conditions. Check Description field for specific error context.",
+   "noise_level": "Very Low",
+   "config_note": "Cannot be filtered. Monitor for patterns \u2014 multiple 255 events in rapid succession are suspicious.",
+   "techniques": [
+    "T1562.001"
+   ],
+   "sigma_path": "",
+   "sigma_example": "",
+   "ms_url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-255-error"
+  }
+ ]
+}

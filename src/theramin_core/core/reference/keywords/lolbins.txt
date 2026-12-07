@@ -1,0 +1,50 @@
+# title: Living off the land
+# description: Built-in Windows programs used to download, run or hide code, with the arguments that make them suspicious; PowerShell download-and-run idioms.
+certutil -urlcache
+certutil.exe -urlcache
+certutil -decode
+certutil -encode
+bitsadmin /transfer
+bitsadmin /addfile
+Start-BitsTransfer
+mshta http
+mshta.exe http
+mshta vbscript
+mshta javascript
+regsvr32 /i:http
+regsvr32 /s /n /u /i
+rundll32 javascript
+rundll32.exe javascript
+url.dll,FileProtocolHandler
+wmic process call create
+wmic /node
+msbuild.exe
+installutil.exe
+cmstp.exe
+odbcconf /a
+forfiles /p
+pcalua.exe
+msiexec /q /i http
+msiexec.exe /q /i http
+hh.exe http
+curl.exe -o
+curl -o
+wget http
+-EncodedCommand
+-nop -w hidden
+-windowstyle hidden
+-ExecutionPolicy Bypass
+-ep bypass
+IEX(
+IEX (
+Invoke-Expression
+DownloadString
+DownloadFile
+DownloadData
+Invoke-WebRequest
+Net.WebClient
+FromBase64String
+[System.Convert]::
+Reflection.Assembly
+AmsiUtils
+amsiInitFailed

@@ -1,0 +1,8 @@
+{
+ "url": "https://lolbas-project.github.io/api/lolbas.json",
+ "fetched": "2026-11-18T18:07:31Z",
+ "sha256": "368b0a0d6022633cad0da3ab9143e35ba030eaaaaf035f0165c249cde3fd2830",
+ "entries": 246,
+ "lolbas_commit": "98a39d57b0a3873d635cd5594f2dbffa83891bc3",
+ "licence": "GPL-3.0 (https://github.com/LOLBAS-Project/LOLBAS/blob/master/LICENSE)"
+}

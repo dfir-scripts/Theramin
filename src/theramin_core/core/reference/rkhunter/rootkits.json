@@ -1,0 +1,2295 @@
+{
+ "rkhunter_version": "1.4.6",
+ "rootkits": [
+  {
+   "name": "55808 Trojan - Variant A",
+   "files": [
+    "/tmp/.../r",
+    "/tmp/.../a"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "AjaKit Rootkit",
+   "files": [
+    "/dev/tux/.addr",
+    "/dev/tux/.proc",
+    "/dev/tux/.file",
+    "/lib/.libgh-gh/cleaner",
+    "/lib/.libgh-gh/Patch/patch",
+    "/lib/.libgh-gh/sb0k"
+   ],
+   "dirs": [
+    "/dev/tux",
+    "/lib/.libgh-gh"
+   ]
+  },
+  {
+   "name": "Adore Rootkit",
+   "files": [
+    "/usr/secure",
+    "/usr/doc/sys/qrt",
+    "/usr/doc/sys/run",
+    "/usr/doc/sys/crond",
+    "/usr/sbin/kfd",
+    "/usr/doc/kern/var",
+    "/usr/doc/kern/string.o",
+    "/usr/doc/kern/ava",
+    "/usr/doc/kern/adore.o",
+    "/var/log/ssh/old"
+   ],
+   "dirs": [
+    "/lib/security/.config/ssh",
+    "/usr/doc/kern",
+    "/usr/doc/backup",
+    "/usr/doc/backup/txt",
+    "/lib/backup",
+    "/lib/backup/txt",
+    "/usr/doc/work",
+    "/usr/doc/sys",
+    "/var/log/ssh",
+    "/usr/doc/.spool",
+    "/usr/lib/kterm"
+   ]
+  },
+  {
+   "name": "aPa Kit",
+   "files": [
+    "/usr/share/.aPa"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Apache Worm",
+   "files": [
+    "/bin/.log"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Ambient (ark) Rootkit",
+   "files": [
+    "/usr/lib/.ark?",
+    "/dev/ptyxx/.log",
+    "/dev/ptyxx/.file",
+    "/dev/ptyxx/.proc",
+    "/dev/ptyxx/.addr"
+   ],
+   "dirs": [
+    "/dev/ptyxx"
+   ]
+  },
+  {
+   "name": "Balaur Rootkit",
+   "files": [
+    "/usr/lib/liblog.o"
+   ],
+   "dirs": [
+    "/usr/lib/.kinetic",
+    "/usr/lib/.egcs",
+    "/usr/lib/.wormie"
+   ]
+  },
+  {
+   "name": "BeastKit Rootkit",
+   "files": [
+    "/usr/sbin/arobia",
+    "/usr/sbin/idrun",
+    "/usr/lib/elm/arobia/elm",
+    "/usr/lib/elm/arobia/elm/hk",
+    "/usr/lib/elm/arobia/elm/hk.pub",
+    "/usr/lib/elm/arobia/elm/sc",
+    "/usr/lib/elm/arobia/elm/sd.pp",
+    "/usr/lib/elm/arobia/elm/sdco",
+    "/usr/lib/elm/arobia/elm/srsd"
+   ],
+   "dirs": [
+    "/lib/ldd.so/bktools"
+   ]
+  },
+  {
+   "name": "beX2 Rootkit",
+   "files": [
+    "/usr/info/termcap.info-5.gz",
+    "/usr/bin/sshd2"
+   ],
+   "dirs": [
+    "/usr/include/bex"
+   ]
+  },
+  {
+   "name": "BOBKit Rootkit",
+   "files": [
+    "/usr/sbin/ntpsx",
+    "/usr/sbin/.../bkit-ava",
+    "/usr/sbin/.../bkit-d",
+    "/usr/sbin/.../bkit-shd",
+    "/usr/sbin/.../bkit-f",
+    "/usr/include/.../proc.h",
+    "/usr/include/.../.bash_history",
+    "/usr/include/.../bkit-get",
+    "/usr/include/.../bkit-dl",
+    "/usr/include/.../bkit-screen",
+    "/usr/include/.../bkit-sleep",
+    "/usr/lib/.../bkit-adore.o",
+    "/usr/lib/.../ls",
+    "/usr/lib/.../netstat",
+    "/usr/lib/.../lsof",
+    "/usr/lib/.../bkit-ssh/bkit-shdcfg",
+    "/usr/lib/.../bkit-ssh/bkit-shhk",
+    "/usr/lib/.../bkit-ssh/bkit-pw",
+    "/usr/lib/.../bkit-ssh/bkit-shrs",
+    "/usr/lib/.../bkit-ssh/bkit-mots",
+    "/usr/lib/.../uconf.inv",
+    "/usr/lib/.../psr",
+    "/usr/lib/.../find",
+    "/usr/lib/.../pstree",
+    "/usr/lib/.../slocate",
+    "/usr/lib/.../du",
+    "/usr/lib/.../top"
+   ],
+   "dirs": [
+    "/usr/sbin/...",
+    "/usr/include/...",
+    "/usr/include/.../.tmp",
+    "/usr/lib/...",
+    "/usr/lib/.../.ssh",
+    "/usr/lib/.../bkit-ssh",
+    "/usr/lib/.bkit-",
+    "/tmp/.bkp"
+   ]
+  },
+  {
+   "name": "cb Rootkit",
+   "files": [
+    "/dev/srd0",
+    "/lib/libproc.so.2.0.6",
+    "/dev/mounnt",
+    "/etc/rc.d/init.d/init",
+    "/usr/bin/.zeen/.. /cl",
+    "/usr/bin/.zeen/.. /.x.tgz",
+    "/usr/bin/.zeen/.. /statdx",
+    "/usr/bin/.zeen/.. /wted",
+    "/usr/bin/.zeen/.. /write",
+    "/usr/bin/.zeen/.. /scan",
+    "/usr/bin/.zeen/.. /sc",
+    "/usr/bin/.zeen/.. /sl2",
+    "/usr/bin/.zeen/.. /wroot",
+    "/usr/bin/.zeen/.. /wscan",
+    "/usr/bin/.zeen/.. /wu",
+    "/usr/bin/.zeen/.. /v",
+    "/usr/bin/.zeen/.. /read",
+    "/usr/lib/sshrc",
+    "/usr/lib/ssh_host_key",
+    "/usr/lib/ssh_host_key.pub",
+    "/usr/lib/ssh_random_seed",
+    "/usr/lib/sshd_config",
+    "/usr/lib/shosts.equiv",
+    "/usr/lib/ssh_known_hosts",
+    "/u/zappa/.ssh/pid",
+    "/usr/bin/.system/.. /tcp.log",
+    "/usr/bin/.zeen/.. /curatare/attrib",
+    "/usr/bin/.zeen/.. /curatare/chattr",
+    "/usr/bin/.zeen/.. /curatare/ps",
+    "/usr/bin/.zeen/.. /curatare/pstree",
+    "/usr/bin/.system/.. /.x/xC.o"
+   ],
+   "dirs": [
+    "/usr/bin/.zeen",
+    "/usr/bin/.zeen/.. /curatare",
+    "/usr/bin/.zeen/.. /scan",
+    "/usr/bin/.system/.. "
+   ]
+  },
+  {
+   "name": "CiNIK Worm (Slapper.B variant)",
+   "files": [
+    "/tmp/.cinik"
+   ],
+   "dirs": [
+    "/tmp/.font-unix/.cinik"
+   ]
+  },
+  {
+   "name": "Danny-Boy's Abuse Kit",
+   "files": [
+    "/dev/mdev",
+    "/usr/lib/libX.a"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Devil RootKit",
+   "files": [
+    "/var/lib/games/.src",
+    "/dev/dsx",
+    "/dev/caca",
+    "/dev/pro",
+    "/bin/bye",
+    "/bin/homedir",
+    "/usr/bin/xfss",
+    "/usr/sbin/tzava",
+    "/usr/doc/tar/.../.dracusor/stuff/holber",
+    "/usr/doc/tar/.../.dracusor/stuff/sense",
+    "/usr/doc/tar/.../.dracusor/stuff/clear",
+    "/usr/doc/tar/.../.dracusor/stuff/tzava",
+    "/usr/doc/tar/.../.dracusor/stuff/citeste",
+    "/usr/doc/tar/.../.dracusor/stuff/killrk",
+    "/usr/doc/tar/.../.dracusor/stuff/searchlog",
+    "/usr/doc/tar/.../.dracusor/stuff/gaoaza",
+    "/usr/doc/tar/.../.dracusor/stuff/cleaner",
+    "/usr/doc/tar/.../.dracusor/stuff/shk",
+    "/usr/doc/tar/.../.dracusor/stuff/srs",
+    "/usr/doc/tar/.../.dracusor/utile.tgz",
+    "/usr/doc/tar/.../.dracusor/webpage",
+    "/usr/doc/tar/.../.dracusor/getpsy",
+    "/usr/doc/tar/.../.dracusor/getbnc",
+    "/usr/doc/tar/.../.dracusor/getemech",
+    "/usr/doc/tar/.../.dracusor/localroot.sh",
+    "/usr/doc/tar/.../.dracusor/stuff/old/sense"
+   ],
+   "dirs": [
+    "/usr/doc/tar/.../.dracusor"
+   ]
+  },
+  {
+   "name": "Dica-Kit Rootkit",
+   "files": [
+    "/lib/.sso",
+    "/lib/.so",
+    "/var/run/...dica/clean",
+    "/var/run/...dica/dxr",
+    "/var/run/...dica/read",
+    "/var/run/...dica/write",
+    "/var/run/...dica/lf",
+    "/var/run/...dica/xl",
+    "/var/run/...dica/xdr",
+    "/var/run/...dica/psg",
+    "/var/run/...dica/secure",
+    "/var/run/...dica/rdx",
+    "/var/run/...dica/va",
+    "/var/run/...dica/cl.sh",
+    "/var/run/...dica/last.log",
+    "/usr/bin/.etc",
+    "/etc/sshd_config",
+    "/etc/ssh_host_key",
+    "/etc/ssh_random_seed"
+   ],
+   "dirs": [
+    "/var/run/...dica",
+    "/var/run/...dica/mh",
+    "/var/run/...dica/scan"
+   ]
+  },
+  {
+   "name": "Dreams Rootkit",
+   "files": [
+    "/dev/ttyoa",
+    "/dev/ttyof",
+    "/dev/ttyop",
+    "/usr/bin/sense",
+    "/usr/bin/sl2",
+    "/usr/bin/logclear",
+    "/usr/bin/(swapd)",
+    "/usr/bin/initrd",
+    "/usr/bin/crontabs",
+    "/usr/bin/snfs",
+    "/usr/lib/libsss",
+    "/usr/lib/libsnf.log",
+    "/usr/lib/libshtift/top",
+    "/usr/lib/libshtift/ps",
+    "/usr/lib/libshtift/netstat",
+    "/usr/lib/libshtift/ls",
+    "/usr/lib/libshtift/ifconfig",
+    "/usr/include/linseed.h",
+    "/usr/include/linpid.h",
+    "/usr/include/linkey.h",
+    "/usr/include/linconf.h",
+    "/usr/include/iceseed.h",
+    "/usr/include/icepid.h",
+    "/usr/include/icekey.h",
+    "/usr/include/iceconf.h"
+   ],
+   "dirs": [
+    "/dev/ida/.hpd",
+    "/usr/lib/libshtift"
+   ]
+  },
+  {
+   "name": "Duarawkz Rootkit",
+   "files": [
+    "/usr/bin/duarawkz/loginpass"
+   ],
+   "dirs": [
+    "/usr/bin/duarawkz"
+   ]
+  },
+  {
+   "name": "Ebury backdoor",
+   "files": [
+    "/lib/libns2.so",
+    "/lib64/libns2.so",
+    "/lib/libns5.so",
+    "/lib64/libns5.so",
+    "/lib/libpw3.so",
+    "/lib64/libpw3.so",
+    "/lib/libpw5.so",
+    "/lib64/libpw5.so",
+    "/lib/libsbr.so",
+    "/lib64/libsbr.so",
+    "/lib/libslr.so",
+    "/lib64/libslr.so",
+    "/lib/tls/libkeyutils.so.1",
+    "/lib64/tls/libkeyutils.so.1"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Enye LKM",
+   "files": [
+    "/etc/.enyelkmHIDE^IT.ko",
+    "/etc/.enyelkmOCULTAR.ko"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Flea Linux Rootkit",
+   "files": [
+    "/etc/ld.so.hash",
+    "/lib/security/.config/ssh/sshd_config",
+    "/lib/security/.config/ssh/ssh_host_key",
+    "/lib/security/.config/ssh/ssh_host_key.pub",
+    "/lib/security/.config/ssh/ssh_random_seed",
+    "/usr/bin/ssh2d",
+    "/usr/lib/ldlibns.so",
+    "/usr/lib/ldlibps.so",
+    "/usr/lib/ldlibpst.so",
+    "/usr/lib/ldlibdu.so",
+    "/usr/lib/ldlibct.so"
+   ],
+   "dirs": [
+    "/lib/security/.config/ssh",
+    "/dev/..0",
+    "/dev/..0/backup"
+   ]
+  },
+  {
+   "name": "Fu Rootkit",
+   "files": [
+    "/sbin/xc",
+    "/usr/include/ivtype.h",
+    "/bin/.lib"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Fuck`it Rootkit",
+   "files": [
+    "/lib/libproc.so.2.0.7",
+    "/dev/proc/.bash_profile",
+    "/dev/proc/.bashrc",
+    "/dev/proc/.cshrc",
+    "/dev/proc/fuckit/hax0r",
+    "/dev/proc/fuckit/hax0rshell",
+    "/dev/proc/fuckit/config/lports",
+    "/dev/proc/fuckit/config/rports",
+    "/dev/proc/fuckit/config/rkconf",
+    "/dev/proc/fuckit/config/password",
+    "/dev/proc/fuckit/config/progs",
+    "/dev/proc/fuckit/system-bins/init",
+    "/usr/lib/libcps.a",
+    "/usr/lib/libtty.a"
+   ],
+   "dirs": [
+    "/dev/proc",
+    "/dev/proc/fuckit",
+    "/dev/proc/fuckit/system-bins",
+    "/dev/proc/toolz"
+   ]
+  },
+  {
+   "name": "GasKit Rootkit",
+   "files": [
+    "/dev/dev/gaskit/sshd/sshdd"
+   ],
+   "dirs": [
+    "/dev/dev",
+    "/dev/dev/gaskit",
+    "/dev/dev/gaskit/sshd"
+   ]
+  },
+  {
+   "name": "HjC Kit",
+   "files": [],
+   "dirs": [
+    "/dev/.hijackerz"
+   ]
+  },
+  {
+   "name": "ignoKit Rootkit",
+   "files": [
+    "/lib/defs/p",
+    "/lib/defs/q",
+    "/lib/defs/r",
+    "/lib/defs/s",
+    "/lib/defs/t",
+    "/usr/lib/defs/p",
+    "/usr/lib/defs/q",
+    "/usr/lib/defs/r",
+    "/usr/lib/defs/s",
+    "/usr/lib/defs/t",
+    "/usr/lib/.libigno/pkunsec",
+    "/usr/lib/.libigno/.igno/psybnc/psybnc"
+   ],
+   "dirs": [
+    "/usr/lib/.libigno",
+    "/usr/lib/.libigno/.igno"
+   ]
+  },
+  {
+   "name": "Irix Rootkit",
+   "files": [],
+   "dirs": [
+    "/dev/pts/01",
+    "/dev/pts/01/backup",
+    "/dev/pts/01/etc",
+    "/dev/pts/01/tmp"
+   ]
+  },
+  {
+   "name": "Jynx Rootkit",
+   "files": [
+    "/xochikit/bc",
+    "/xochikit/ld_poison.so",
+    "/omgxochi/bc",
+    "/omgxochi/ld_poison.so",
+    "/var/local/^^/bc",
+    "/var/local/^^/ld_poison.so"
+   ],
+   "dirs": [
+    "/xochikit",
+    "/omgxochi",
+    "/var/local/^^"
+   ]
+  },
+  {
+   "name": "Jynx2 Rootkit",
+   "files": [
+    "/XxJynx/reality.so"
+   ],
+   "dirs": [
+    "/XxJynx"
+   ]
+  },
+  {
+   "name": "KBeast Rootkit",
+   "files": [
+    "/usr/_h4x_/ipsecs-kbeast-v1.ko",
+    "/usr/_h4x_/_h4x_bd",
+    "/usr/_h4x_/acctlog"
+   ],
+   "dirs": [
+    "/usr/_h4x_"
+   ]
+  },
+  {
+   "name": "Kitko Rootkit",
+   "files": [],
+   "dirs": [
+    "/usr/src/redhat/SRPMS/..."
+   ]
+  },
+  {
+   "name": "Knark Rootkit",
+   "files": [
+    "/proc/knark/pids"
+   ],
+   "dirs": [
+    "/proc/knark"
+   ]
+  },
+  {
+   "name": "ld-linuxv.so Rootkit",
+   "files": [
+    "/lib/ld-linuxv.so.1"
+   ],
+   "dirs": [
+    "/var/opt/_so_cache",
+    "/var/opt/_so_cache/ld",
+    "/var/opt/_so_cache/lc"
+   ]
+  },
+  {
+   "name": "Li0n Worm",
+   "files": [
+    "/bin/in.telnetd",
+    "/bin/mjy",
+    "/usr/man/man1/man1/lib/.lib/mjy",
+    "/usr/man/man1/man1/lib/.lib/in.telnetd",
+    "/usr/man/man1/man1/lib/.lib/.x",
+    "/dev/.lib/lib/scan/1i0n.sh",
+    "/dev/.lib/lib/scan/hack.sh",
+    "/dev/.lib/lib/scan/bind",
+    "/dev/.lib/lib/scan/randb",
+    "/dev/.lib/lib/scan/scan.sh",
+    "/dev/.lib/lib/scan/pscan",
+    "/dev/.lib/lib/scan/star.sh",
+    "/dev/.lib/lib/scan/bindx.sh",
+    "/dev/.lib/lib/scan/bindname.log",
+    "/dev/.lib/lib/1i0n.sh",
+    "/dev/.lib/lib/lib/netstat",
+    "/dev/.lib/lib/lib/dev/.1addr",
+    "/dev/.lib/lib/lib/dev/.1logz",
+    "/dev/.lib/lib/lib/dev/.1proc",
+    "/dev/.lib/lib/lib/dev/.1file"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Lockit / LJK2 Rootkit",
+   "files": [
+    "/usr/lib/libmen.oo/.LJK2/ssh_config",
+    "/usr/lib/libmen.oo/.LJK2/ssh_host_key",
+    "/usr/lib/libmen.oo/.LJK2/ssh_host_key.pub",
+    "/usr/lib/libmen.oo/.LJK2/ssh_random_seed*",
+    "/usr/lib/libmen.oo/.LJK2/sshd_config",
+    "/usr/lib/libmen.oo/.LJK2/backdoor/RK1bd",
+    "/usr/lib/libmen.oo/.LJK2/backup/du",
+    "/usr/lib/libmen.oo/.LJK2/backup/ifconfig",
+    "/usr/lib/libmen.oo/.LJK2/backup/inetd.conf",
+    "/usr/lib/libmen.oo/.LJK2/backup/locate",
+    "/usr/lib/libmen.oo/.LJK2/backup/login",
+    "/usr/lib/libmen.oo/.LJK2/backup/ls",
+    "/usr/lib/libmen.oo/.LJK2/backup/netstat",
+    "/usr/lib/libmen.oo/.LJK2/backup/ps",
+    "/usr/lib/libmen.oo/.LJK2/backup/pstree",
+    "/usr/lib/libmen.oo/.LJK2/backup/rc.sysinit",
+    "/usr/lib/libmen.oo/.LJK2/backup/syslogd",
+    "/usr/lib/libmen.oo/.LJK2/backup/tcpd",
+    "/usr/lib/libmen.oo/.LJK2/backup/top",
+    "/usr/lib/libmen.oo/.LJK2/clean/RK1sauber",
+    "/usr/lib/libmen.oo/.LJK2/clean/RK1wted",
+    "/usr/lib/libmen.oo/.LJK2/hack/RK1parse",
+    "/usr/lib/libmen.oo/.LJK2/hack/RK1sniff",
+    "/usr/lib/libmen.oo/.LJK2/hide/.RK1addr",
+    "/usr/lib/libmen.oo/.LJK2/hide/.RK1dir",
+    "/usr/lib/libmen.oo/.LJK2/hide/.RK1log",
+    "/usr/lib/libmen.oo/.LJK2/hide/.RK1proc",
+    "/usr/lib/libmen.oo/.LJK2/hide/RK1phidemod.c",
+    "/usr/lib/libmen.oo/.LJK2/modules/README.modules",
+    "/usr/lib/libmen.oo/.LJK2/modules/RK1hidem.c",
+    "/usr/lib/libmen.oo/.LJK2/modules/RK1phide",
+    "/usr/lib/libmen.oo/.LJK2/sshconfig/RK1ssh"
+   ],
+   "dirs": [
+    "/usr/lib/libmen.oo/.LJK2"
+   ]
+  },
+  {
+   "name": "Mokes backdoor",
+   "files": [
+    "/tmp/ss0-[0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9].sst",
+    "/tmp/aa0-[0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9].aat",
+    "/tmp/kk0-[0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9].kkt",
+    "/tmp/dd0-[0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9].ddt"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Mood-NT Rootkit",
+   "files": [
+    "/sbin/init__mood-nt-_-_cthulhu",
+    "/_cthulhu/mood-nt.init",
+    "/_cthulhu/mood-nt.conf",
+    "/_cthulhu/mood-nt.sniff"
+   ],
+   "dirs": [
+    "/_cthulhu"
+   ]
+  },
+  {
+   "name": "MRK Rootkit",
+   "files": [
+    "/dev/ida/.inet/pid",
+    "/dev/ida/.inet/ssh_host_key",
+    "/dev/ida/.inet/ssh_random_seed",
+    "/dev/ida/.inet/tcp.log"
+   ],
+   "dirs": [
+    "/dev/ida/.inet",
+    "/var/spool/cron/.sh"
+   ]
+  },
+  {
+   "name": "Ni0 Rootkit",
+   "files": [
+    "/var/lock/subsys/...datafile.../...net...",
+    "/var/lock/subsys/...datafile.../...port...",
+    "/var/lock/subsys/...datafile.../...ps...",
+    "/var/lock/subsys/...datafile.../...file..."
+   ],
+   "dirs": [
+    "/tmp/waza",
+    "/var/lock/subsys/...datafile...",
+    "/usr/sbin/es"
+   ]
+  },
+  {
+   "name": "Ohhara Rootkit",
+   "files": [
+    "/var/lock/subsys/...datafile.../...datafile.../in.smbd.log"
+   ],
+   "dirs": [
+    "/var/lock/subsys/...datafile...",
+    "/var/lock/subsys/...datafile.../...datafile...",
+    "/var/lock/subsys/...datafile.../...datafile.../bin",
+    "/var/lock/subsys/...datafile.../...datafile.../usr/bin",
+    "/var/lock/subsys/...datafile.../...datafile.../usr/sbin",
+    "/var/lock/subsys/...datafile.../...datafile.../lib/security"
+   ]
+  },
+  {
+   "name": "Optic Kit (Tux) Worm",
+   "files": [],
+   "dirs": [
+    "/dev/tux",
+    "/usr/bin/xchk",
+    "/usr/bin/xsf",
+    "/usr/bin/ssh2d"
+   ]
+  },
+  {
+   "name": "Oz Rootkit",
+   "files": [
+    "/dev/.oz/.nap/rkit/terror"
+   ],
+   "dirs": [
+    "/dev/.oz"
+   ]
+  },
+  {
+   "name": "Phalanx Rootkit",
+   "files": [
+    "/uNFuNF",
+    "/etc/host.ph1",
+    "/bin/host.ph1",
+    "/usr/share/.home.ph1/phalanx",
+    "/usr/share/.home.ph1/cb",
+    "/usr/share/.home.ph1/kebab"
+   ],
+   "dirs": [
+    "/usr/share/.home.ph1",
+    "/usr/share/.home.ph1/tty"
+   ]
+  },
+  {
+   "name": "Phalanx2 Rootkit",
+   "files": [
+    "/etc/khubd.p2/.p2rc",
+    "/etc/khubd.p2/.phalanx2",
+    "/etc/khubd.p2/.sniff",
+    "/etc/khubd.p2/sshgrab.py",
+    "/etc/lolzz.p2/.p2rc",
+    "/etc/lolzz.p2/.phalanx2",
+    "/etc/lolzz.p2/.sniff",
+    "/etc/lolzz.p2/sshgrab.py",
+    "/etc/cron.d/zupzzplaceholder",
+    "/usr/lib/zupzz.p2/.p-2.3d",
+    "/usr/lib/zupzz.p2/.p2rc"
+   ],
+   "dirs": [
+    "/etc/khubd.p2",
+    "/etc/lolzz.p2",
+    "/usr/lib/zupzz.p2"
+   ]
+  },
+  {
+   "name": "Phalanx2 Rootkit (extended tests)",
+   "files": [],
+   "dirs": [
+    "/etc/khubd.p2",
+    "/etc/lolzz.p2",
+    "/usr/lib/zupzz.p2"
+   ]
+  },
+  {
+   "name": "Portacelo Rootkit",
+   "files": [
+    "/var/lib/.../.ak",
+    "/var/lib/.../.hk",
+    "/var/lib/.../.rs",
+    "/var/lib/.../.p",
+    "/var/lib/.../getty",
+    "/var/lib/.../lkt.o",
+    "/var/lib/.../show",
+    "/var/lib/.../nlkt.o",
+    "/var/lib/.../ssshrc",
+    "/var/lib/.../sssh_equiv",
+    "/var/lib/.../sssh_known_hosts",
+    "/var/lib/.../sssh_pid",
+    "~/.sssh/known_hosts"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "R3dstorm Toolkit",
+   "files": [
+    "/var/log/tk02/see_all",
+    "/var/log/tk02/.scris",
+    "/bin/.../sshd/sbin/sshd1",
+    "/bin/.../hate/sk",
+    "/bin/.../see_all"
+   ],
+   "dirs": [
+    "/var/log/tk02",
+    "/var/log/tk02/old",
+    "/bin/..."
+   ]
+  },
+  {
+   "name": "RH-Sharpe's Rootkit",
+   "files": [
+    "/bin/lps",
+    "/usr/bin/lpstree",
+    "/usr/bin/ltop",
+    "/usr/bin/lkillall",
+    "/usr/bin/ldu",
+    "/usr/bin/lnetstat",
+    "/usr/bin/wp",
+    "/usr/bin/shad",
+    "/usr/bin/vadim",
+    "/usr/bin/slice",
+    "/usr/bin/cleaner",
+    "/usr/include/rpcsvc/du"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "RSHA's Rootkit",
+   "files": [
+    "/bin/kr4p",
+    "/usr/bin/n3tstat",
+    "/usr/bin/chsh2",
+    "/usr/bin/slice2",
+    "/usr/src/linux/arch/alpha/lib/.lib/.1proc",
+    "/etc/rc.d/arch/alpha/lib/.lib/.1addr"
+   ],
+   "dirs": [
+    "/etc/rc.d/rsha",
+    "/etc/rc.d/arch/alpha/lib/.lib"
+   ]
+  },
+  {
+   "name": "Scalper Worm",
+   "files": [
+    "/tmp/.a",
+    "/tmp/.uua"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Shutdown Rootkit",
+   "files": [
+    "/usr/man/man5/.. /.dir/scannah/asus",
+    "/usr/man/man5/.. /.dir/see",
+    "/usr/man/man5/.. /.dir/nscd",
+    "/usr/man/man5/.. /.dir/alpd",
+    "/etc/rc.d/rc.local "
+   ],
+   "dirs": [
+    "/usr/man/man5/.. /.dir",
+    "/usr/man/man5/.. /.dir/scannah",
+    "/etc/rc.d/rc0.d/.. /.dir"
+   ]
+  },
+  {
+   "name": "SHV4 Rootkit",
+   "files": [
+    "/etc/ld.so.hash",
+    "/lib/libext-2.so.7",
+    "/lib/lidps1.so",
+    "/lib/libproc.a",
+    "/lib/libproc.so.2.0.6",
+    "/lib/ldd.so/tks",
+    "/lib/ldd.so/tkp",
+    "/lib/ldd.so/tksb",
+    "/lib/security/.config/sshd",
+    "/lib/security/.config/ssh/ssh_host_key",
+    "/lib/security/.config/ssh/ssh_host_key.pub",
+    "/lib/security/.config/ssh/ssh_random_seed",
+    "/usr/include/file.h",
+    "/usr/include/hosts.h",
+    "/usr/include/lidps1.so",
+    "/usr/include/log.h",
+    "/usr/include/proc.h",
+    "/usr/sbin/xntps",
+    "/dev/srd0"
+   ],
+   "dirs": [
+    "/lib/ldd.so",
+    "/lib/security/.config",
+    "/lib/security/.config/ssh"
+   ]
+  },
+  {
+   "name": "SHV5 Rootkit",
+   "files": [
+    "/etc/sh.conf",
+    "/lib/libproc.a",
+    "/lib/libproc.so.2.0.6",
+    "/lib/lidps1.so",
+    "/lib/libsh.so/bash",
+    "/usr/include/file.h",
+    "/usr/include/hosts.h",
+    "/usr/include/log.h",
+    "/usr/include/proc.h",
+    "/lib/libsh.so/shdcf2",
+    "/lib/libsh.so/shhk",
+    "/lib/libsh.so/shhk.pub",
+    "/lib/libsh.so/shrs",
+    "/usr/lib/libsh/.bashrc",
+    "/usr/lib/libsh/shsb",
+    "/usr/lib/libsh/hide",
+    "/usr/lib/libsh/.sniff/shsniff",
+    "/usr/lib/libsh/.sniff/shp",
+    "/dev/srd0"
+   ],
+   "dirs": [
+    "/lib/libsh.so",
+    "/usr/lib/libsh",
+    "/usr/lib/libsh/utilz",
+    "/usr/lib/libsh/.backup"
+   ]
+  },
+  {
+   "name": "Sin Rootkit",
+   "files": [
+    "/dev/.haos/haos1/.f/Denyed",
+    "/dev/ttyoa",
+    "/dev/ttyof",
+    "/dev/ttyop",
+    "/dev/ttyos",
+    "/usr/lib/.lib",
+    "/usr/lib/sn/.X",
+    "/usr/lib/sn/.sys",
+    "/usr/lib/ld/.X",
+    "/usr/man/man1/...",
+    "/usr/man/man1/.../.m",
+    "/usr/man/man1/.../.w"
+   ],
+   "dirs": [
+    "/usr/lib/sn",
+    "/usr/lib/man1/...",
+    "/dev/.haos"
+   ]
+  },
+  {
+   "name": "Slapper Worm",
+   "files": [
+    "/tmp/.bugtraq",
+    "/tmp/.uubugtraq",
+    "/tmp/.bugtraq.c",
+    "/tmp/httpd",
+    "/tmp/.unlock",
+    "/tmp/update",
+    "/tmp/.cinik",
+    "/tmp/.b"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Sneakin Rootkit",
+   "files": [],
+   "dirs": [
+    "/tmp/.X11-unix/.../rk"
+   ]
+  },
+  {
+   "name": "'Spanish' Rootkit",
+   "files": [
+    "/dev/ptyq",
+    "/bin/ad",
+    "/bin/ava",
+    "/bin/server",
+    "/usr/sbin/rescue",
+    "/usr/share/.../chrps",
+    "/usr/share/.../chrifconfig",
+    "/usr/share/.../netstat",
+    "/usr/share/.../linsniffer",
+    "/usr/share/.../charbd",
+    "/usr/share/.../charbd2",
+    "/usr/share/.../charbd3",
+    "/usr/share/.../charbd4",
+    "/usr/man/tmp/update.tgz",
+    "/var/lib/rpm/db.rpm",
+    "/var/cache/man/.cat",
+    "/var/spool/lpd/remote/.lpq"
+   ],
+   "dirs": [
+    "/usr/share/..."
+   ]
+  },
+  {
+   "name": "Suckit Rootkit",
+   "files": [
+    "/sbin/initsk12",
+    "/sbin/initxrk",
+    "/usr/bin/null",
+    "/usr/share/locale/sk/.sk12/sk",
+    "/etc/rc.d/rc0.d/S23kmdac",
+    "/etc/rc.d/rc1.d/S23kmdac",
+    "/etc/rc.d/rc2.d/S23kmdac",
+    "/etc/rc.d/rc3.d/S23kmdac",
+    "/etc/rc.d/rc4.d/S23kmdac",
+    "/etc/rc.d/rc5.d/S23kmdac",
+    "/etc/rc.d/rc6.d/S23kmdac"
+   ],
+   "dirs": [
+    "/dev/sdhu0/tehdrakg",
+    "/etc/.MG",
+    "/usr/share/locale/sk/.sk12",
+    "/usr/lib/perl5/site_perl/i386-linux/auto/TimeDate/.packlist"
+   ]
+  },
+  {
+   "name": "Superkit Rootkit",
+   "files": [
+    "/usr/man/.sman/sk/backsh",
+    "/usr/man/.sman/sk/izbtrag",
+    "/usr/man/.sman/sk/sksniff",
+    "/var/www/cgi-bin/cgiback.cgi"
+   ],
+   "dirs": [
+    "/usr/man/.sman/sk"
+   ]
+  },
+  {
+   "name": "TBD (Telnet BackDoor)",
+   "files": [
+    "/usr/lib/.tbd"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "TeLeKiT Rootkit",
+   "files": [
+    "/usr/man/man3/.../TeLeKiT/bin/sniff",
+    "/usr/man/man3/.../TeLeKiT/bin/telnetd",
+    "/usr/man/man3/.../TeLeKiT/bin/teleulo",
+    "/usr/man/man3/.../cl",
+    "/dev/ptyr",
+    "/dev/ptyp",
+    "/dev/ptyq",
+    "/dev/hda06",
+    "/usr/info/libc1.so"
+   ],
+   "dirs": [
+    "/usr/man/man3/...",
+    "/usr/man/man3/.../lsniff",
+    "/usr/man/man3/.../TeLeKiT"
+   ]
+  },
+  {
+   "name": "T0rn Rootkit",
+   "files": [
+    "/dev/.lib/lib/lib/t0rns",
+    "/dev/.lib/lib/lib/du",
+    "/dev/.lib/lib/lib/ls",
+    "/dev/.lib/lib/lib/t0rnsb",
+    "/dev/.lib/lib/lib/ps",
+    "/dev/.lib/lib/lib/t0rnp",
+    "/dev/.lib/lib/lib/find",
+    "/dev/.lib/lib/lib/ifconfig",
+    "/dev/.lib/lib/lib/pg",
+    "/dev/.lib/lib/lib/ssh.tgz",
+    "/dev/.lib/lib/lib/top",
+    "/dev/.lib/lib/lib/sz",
+    "/dev/.lib/lib/lib/login",
+    "/dev/.lib/lib/lib/in.fingerd",
+    "/dev/.lib/lib/lib/1i0n.sh",
+    "/dev/.lib/lib/lib/pstree",
+    "/dev/.lib/lib/lib/in.telnetd",
+    "/dev/.lib/lib/lib/mjy",
+    "/dev/.lib/lib/lib/sush",
+    "/dev/.lib/lib/lib/tfn",
+    "/dev/.lib/lib/lib/name",
+    "/dev/.lib/lib/lib/getip.sh",
+    "/usr/info/.torn/sh*",
+    "/usr/src/.puta/.1addr",
+    "/usr/src/.puta/.1file",
+    "/usr/src/.puta/.1proc",
+    "/usr/src/.puta/.1logz",
+    "/usr/info/.t0rn"
+   ],
+   "dirs": [
+    "/dev/.lib",
+    "/dev/.lib/lib",
+    "/dev/.lib/lib/lib",
+    "/dev/.lib/lib/lib/dev",
+    "/dev/.lib/lib/scan",
+    "/usr/src/.puta",
+    "/usr/man/man1/man1",
+    "/usr/man/man1/man1/lib",
+    "/usr/man/man1/man1/lib/.lib",
+    "/usr/man/man1/man1/lib/.lib/.backup"
+   ]
+  },
+  {
+   "name": "trNkit Rootkit",
+   "files": [
+    "/usr/lib/libbins.la",
+    "/usr/lib/libtcs.so",
+    "/dev/.ttpy/ulogin.sh",
+    "/dev/.ttpy/tcpshell.sh",
+    "/dev/.ttpy/bupdu",
+    "/dev/.ttpy/buloc",
+    "/dev/.ttpy/buloc1",
+    "/dev/.ttpy/buloc2",
+    "/dev/.ttpy/stat",
+    "/dev/.ttpy/backps",
+    "/dev/.ttpy/tree",
+    "/dev/.ttpy/topk",
+    "/dev/.ttpy/wold",
+    "/dev/.ttpy/whoold",
+    "/dev/.ttpy/backdoors"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Trojanit Kit",
+   "files": [
+    "/bin/.ls",
+    "/bin/.ps",
+    "/bin/.netstat",
+    "/usr/bin/.nop",
+    "/usr/bin/.who"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "Tuxtendo Rootkit",
+   "files": [
+    "/lib/libproc.so.2.0.7",
+    "/usr/bin/xchk",
+    "/usr/bin/xsf",
+    "/dev/tux/suidsh",
+    "/dev/tux/.addr",
+    "/dev/tux/.cron",
+    "/dev/tux/.file",
+    "/dev/tux/.log",
+    "/dev/tux/.proc",
+    "/dev/tux/.iface",
+    "/dev/tux/.pw",
+    "/dev/tux/.df",
+    "/dev/tux/.ssh",
+    "/dev/tux/.tux",
+    "/dev/tux/ssh2/sshd2_config",
+    "/dev/tux/ssh2/hostkey",
+    "/dev/tux/ssh2/hostkey.pub",
+    "/dev/tux/ssh2/logo",
+    "/dev/tux/ssh2/random_seed",
+    "/dev/tux/backup/crontab",
+    "/dev/tux/backup/df",
+    "/dev/tux/backup/dir",
+    "/dev/tux/backup/find",
+    "/dev/tux/backup/ifconfig",
+    "/dev/tux/backup/locate",
+    "/dev/tux/backup/netstat",
+    "/dev/tux/backup/ps",
+    "/dev/tux/backup/pstree",
+    "/dev/tux/backup/syslogd",
+    "/dev/tux/backup/tcpd",
+    "/dev/tux/backup/top",
+    "/dev/tux/backup/updatedb",
+    "/dev/tux/backup/vdir"
+   ],
+   "dirs": [
+    "/dev/tux",
+    "/dev/tux/ssh2",
+    "/dev/tux/backup"
+   ]
+  },
+  {
+   "name": "URK Rootkit",
+   "files": [
+    "/dev/prom/sn.l",
+    "/usr/lib/ldlibps.so",
+    "/usr/lib/ldlibnet.so",
+    "/dev/pts/01/uconf.inv",
+    "/dev/pts/01/cleaner",
+    "/dev/pts/01/bin/psniff",
+    "/dev/pts/01/bin/du",
+    "/dev/pts/01/bin/ls",
+    "/dev/pts/01/bin/passwd",
+    "/dev/pts/01/bin/ps",
+    "/dev/pts/01/bin/psr",
+    "/dev/pts/01/bin/su",
+    "/dev/pts/01/bin/find",
+    "/dev/pts/01/bin/netstat",
+    "/dev/pts/01/bin/ping",
+    "/dev/pts/01/bin/strings",
+    "/dev/pts/01/bin/bash",
+    "/usr/man/man1/xxxxxxbin/du",
+    "/usr/man/man1/xxxxxxbin/ls",
+    "/usr/man/man1/xxxxxxbin/passwd",
+    "/usr/man/man1/xxxxxxbin/ps",
+    "/usr/man/man1/xxxxxxbin/psr",
+    "/usr/man/man1/xxxxxxbin/su",
+    "/usr/man/man1/xxxxxxbin/find",
+    "/usr/man/man1/xxxxxxbin/netstat",
+    "/usr/man/man1/xxxxxxbin/ping",
+    "/usr/man/man1/xxxxxxbin/strings",
+    "/usr/man/man1/xxxxxxbin/bash",
+    "/tmp/conf.inv"
+   ],
+   "dirs": [
+    "/dev/prom",
+    "/dev/pts/01",
+    "/dev/pts/01/bin",
+    "/usr/man/man1/xxxxxxbin"
+   ]
+  },
+  {
+   "name": "VcKit Rootkit",
+   "files": [],
+   "dirs": [
+    "/usr/include/linux/modules/lib.so",
+    "/usr/include/linux/modules/lib.so/bin"
+   ]
+  },
+  {
+   "name": "Volc Rootkit",
+   "files": [
+    "/usr/bin/volc",
+    "/usr/lib/volc/backdoor/divine",
+    "/usr/lib/volc/linsniff",
+    "/etc/rc.d/rc1.d/S25sysconf",
+    "/etc/rc.d/rc2.d/S25sysconf",
+    "/etc/rc.d/rc3.d/S25sysconf",
+    "/etc/rc.d/rc4.d/S25sysconf",
+    "/etc/rc.d/rc5.d/S25sysconf"
+   ],
+   "dirs": [
+    "/var/spool/.recent",
+    "/var/spool/.recent/.files",
+    "/usr/lib/volc",
+    "/usr/lib/volc/backup"
+   ]
+  },
+  {
+   "name": "Xzibit Rootkit",
+   "files": [
+    "/dev/dsx",
+    "/dev/caca",
+    "/dev/ida/.inet/linsniffer",
+    "/dev/ida/.inet/logclear",
+    "/dev/ida/.inet/sense",
+    "/dev/ida/.inet/sl2",
+    "/dev/ida/.inet/sshdu",
+    "/dev/ida/.inet/s",
+    "/dev/ida/.inet/ssh_host_key",
+    "/dev/ida/.inet/ssh_random_seed",
+    "/dev/ida/.inet/sl2new.c",
+    "/dev/ida/.inet/tcp.log",
+    "/home/httpd/cgi-bin/becys.cgi",
+    "/usr/local/httpd/cgi-bin/becys.cgi",
+    "/usr/local/apache/cgi-bin/becys.cgi",
+    "/www/httpd/cgi-bin/becys.cgi",
+    "/www/cgi-bin/becys.cgi"
+   ],
+   "dirs": [
+    "/dev/ida/.inet"
+   ]
+  },
+  {
+   "name": "zaRwT.KiT Rootkit",
+   "files": [
+    "/dev/rd/s/sendmeil",
+    "/dev/ttyf",
+    "/dev/ttyp",
+    "/dev/ttyn",
+    "/rk/tulz"
+   ],
+   "dirs": [
+    "/rk",
+    "/dev/rd/s"
+   ]
+  },
+  {
+   "name": "ZK Rootkit",
+   "files": [
+    "/usr/share/.zk/zk",
+    "/usr/X11R6/.zk/xfs",
+    "/usr/X11R6/.zk/echo",
+    "/etc/1ssue.net",
+    "/etc/sysconfig/console/load.zk"
+   ],
+   "dirs": [
+    "/usr/share/.zk",
+    "/usr/X11R6/.zk"
+   ]
+  }
+ ],
+ "possible": [
+  {
+   "type": "file",
+   "path": "/dev/sdr0",
+   "info": "T0rn Rootkit MD5 hash database"
+  },
+  {
+   "type": "file",
+   "path": "/dev/pisu",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/dev/xdta",
+   "info": "Dica-Kit Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/dev/saux",
+   "info": "Trojaned SSH daemon sniffer log"
+  },
+  {
+   "type": "file",
+   "path": "/dev/hdx",
+   "info": "Linux.RST.B infection"
+  },
+  {
+   "type": "file",
+   "path": "/dev/hdx1",
+   "info": "Linux.RST.B infection"
+  },
+  {
+   "type": "file",
+   "path": "/dev/hdx2",
+   "info": "Linux.RST.B infection"
+  },
+  {
+   "type": "file",
+   "path": "/dev/ptyy",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/dev/ptyu",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/dev/ptyv",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/dev/hdbb",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/.syshackfile",
+   "info": "Trojaned syslog daemon"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/.bash_history",
+   "info": "Lite5-r Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/usr/info/.clib",
+   "info": "Backdoor component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/tcp.log",
+   "info": "Sniffer log"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/take/pid",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/sbin/create",
+   "info": "MzOzD Local backdoor"
+  },
+  {
+   "type": "file",
+   "path": "/dev/ttypz",
+   "info": "spwn login backdoor"
+  },
+  {
+   "type": "file",
+   "path": "/var/log/tcp.log",
+   "info": "beX2 Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/usr/include/audit.h",
+   "info": "beX2 Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/sourcemask",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/ras2xm",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/dev/xmx",
+   "info": "Dica-Kit Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/gpm.root",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/bin/vobiscum",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/bin/psr",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/dev/kdx",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/dev/dkx",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/sshd3",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/jcd",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/atd2",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/home/httpd/cgi-bin/linux.cgi",
+   "info": "Dica-Kit Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/home/httpd/cgi-bin/psid",
+   "info": "Dica-Kit Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/home/httpd/cgi-bin/void.cgi",
+   "info": "Dica-Kit Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/init.d/system",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/rc3.d/S93users",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/.ush",
+   "info": "Dica-Kit Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/usr/lib/libhidefile.so",
+   "info": "HIDEFILE envvar file-hiding library"
+  },
+  {
+   "type": "file",
+   "path": "/etc/cron.d/kmod",
+   "info": "Illogic Rootkit"
+  },
+  {
+   "type": "file",
+   "path": "/usr/lib/dmis/dmisd",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/lib/secure/libhij.so",
+   "info": "Solaris Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/sshd3",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/init.d/crontab",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/init.d/jcd",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/atd2",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/rc5.d/S93users",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/include/mysql/mysql.hh1",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/init.d/xfs3",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/t.txt",
+   "info": "Opyum kit component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/change",
+   "info": "Opyum kit component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/sbin/s",
+   "info": "Opyum kit component"
+  },
+  {
+   "type": "file",
+   "path": "/bin/f",
+   "info": "Opyum kit component"
+  },
+  {
+   "type": "file",
+   "path": "/bin/i",
+   "info": "Opyum kit component"
+  },
+  {
+   "type": "file",
+   "path": "/lib/libncom.so.4.0.1",
+   "info": "ncom rootkit library"
+  },
+  {
+   "type": "file",
+   "path": "/sbin/zinit",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/pass_ssh.log",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/usr/include/gpm2.h",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/etc/ssh/.sshd_auth",
+   "info": "Trojaned SSH daemon (logins)"
+  },
+  {
+   "type": "file",
+   "path": "/usr/lib/.sshd.h",
+   "info": "Trojaned SSH daemon (logins)"
+  },
+  {
+   "type": "file",
+   "path": "/var/run/.defunct",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/etc/httpd/run/.defunct",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/usr/share/pci.r",
+   "info": "Trojaned Syslog daemon"
+  },
+  {
+   "type": "file",
+   "path": "/etc/cron.daily/dnsquery",
+   "info": "Sniffer"
+  },
+  {
+   "type": "file",
+   "path": "/usr/lib/libutil1.2.1.2.so",
+   "info": "Trojaned SSH daemon component (hwclock binary)"
+  },
+  {
+   "type": "file",
+   "path": "/usr/lib/libppopen.so",
+   "info": "Trojaned SSH daemon component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/include/libutil2.1.h",
+   "info": "Trojaned SSH daemon component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/munchhausen",
+   "info": "Trojaned SSH daemon component"
+  },
+  {
+   "type": "file",
+   "path": "/bin/ceva",
+   "info": "Trojaned SSH daemon (client binary)"
+  },
+  {
+   "type": "file",
+   "path": "/sbin/syslogd ",
+   "info": "Trojaned SSH daemon (sebd)"
+  },
+  {
+   "type": "file",
+   "path": "/usr/include/shup.h",
+   "info": "Trojaned SSH daemon (client binary)"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rpm/sshdOLD",
+   "info": "Trojaned SSH daemon (original sshd binary)"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rpm/sshOLD",
+   "info": "Trojaned SSH daemon (original ssh binary)"
+  },
+  {
+   "type": "file",
+   "path": "/usr/share/passwd.h",
+   "info": "Trojaned SSH daemon (default configuration)"
+  },
+  {
+   "type": "file",
+   "path": "/lib/.xsyslog",
+   "info": "Flooder (Linux/Bckdr-RKC) component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/.xsyslog",
+   "info": "Flooder (Linux/Bckdr-RKC) component"
+  },
+  {
+   "type": "file",
+   "path": "/lib/.ssyslog",
+   "info": "Flooder (Linux/Bckdr-RKC) component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/.sendmail",
+   "info": "Flooder (Linux/Bckdr-RKC) component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/share/sshd.sync",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/bin/zcut",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/zmuie",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "file",
+   "path": "/lib/libkeyutils.so.1.9",
+   "info": "Sniffer component"
+  },
+  {
+   "type": "file",
+   "path": "/lib64/libkeyutils.so.1.9",
+   "info": "Sniffer component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/lib/libkeyutils.so.1.9",
+   "info": "Sniffer component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/lib64/libkeyutils.so.1.9",
+   "info": "Sniffer component"
+  },
+  {
+   "type": "file",
+   "path": "/IptabLes",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/.IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/boot/.IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/boot/.IptabLes",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/boot/IptabLes",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/IptabLes",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/init.d/IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/init.d/IptabLes",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/rc0.d/S55IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/rc1.d/S55IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/rc2.d/S55IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/rc3.d/S55IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/rc4.d/S55IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/rc5.d/S55IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/rc6.d/S55IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/var/lib/update-rc.d/IptabLex",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/delallmykkk",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/.IptabLes",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/IptabLes",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/.flush",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/var/log/.flush",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/.flush",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/init.d/bluetoothdaemon",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/btdaemon",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc1.d/S90bluetooth",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc2.d/S90bluetooth",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc3.d/S90bluetooth",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc4.d/S90bluetooth",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc5.d/S90bluetooth",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc6.d/S90bluetooth",
+   "info": "malware component"
+  },
+  {
+   "type": "file",
+   "path": "/boot/pro",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/boot/proh",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/atdd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/atddd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/cupsdd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/cupsddd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/cupsddh",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/dsfrefr",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/fdsfsfvff",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/ferwfrre",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/fwke.cfg",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/gdmorpen",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/gfhddsfew",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/gfhjrtfyhuf",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/ksapd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/ksapdd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/kysapd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/kysapdd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rewgtf3er4t",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/sdmfdsfhjfe",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/sfewfesfs",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/sfewfesfsh",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/sksapd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/sksapdd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/skysapd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/skysapdd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/smarvtd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/whitptabil",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/xfsdx",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/xfsdxd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/bill.lock",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/gates.lock",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/gates.lod",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/moni.lock",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/moni.lod",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/tmp/notify.file",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/.sshd",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/bsd-port/getty",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/bsd-port/getty.lock",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/bsd-port/udevd.lock",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/bin/pojie",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/usr/lib/libamplify.so",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/init.d/DbSecuritySpt",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/rc.d/init.d/DbSecuritySpt",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/cron.hourly/gcc.sh",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/root/2016ttfacai",
+   "info": "BillGates botnet component"
+  },
+  {
+   "type": "file",
+   "path": "/proc/rs_dev",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/var/run/sftp.pid",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/var/run/udev.pid",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/var/run/mount.pid",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/cron.hourly/cron.sh",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/cron.hourly/udev.sh",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/etc/cron.hourly/udev.sh",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/lib/libgcc.so",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/lib/libgcc.so.bak",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/lib/libgcc4.so",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/lib/libgcc4.4.so",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/lib/udev/udev",
+   "info": "xorddos component"
+  },
+  {
+   "type": "file",
+   "path": "/lib/udev/debug",
+   "info": "xorddos component"
+  },
+  {
+   "type": "dir",
+   "path": "/dev/ptyas",
+   "info": "Langsuir installation directory"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/bin/take",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/src/.lib",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/share/man/man1/.1c",
+   "info": "Eggdrop (IRC bot)"
+  },
+  {
+   "type": "dir",
+   "path": "/lib/lblip.tk",
+   "info": "T0rn Rootkit directory with backdoored SSH-configuration"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/sbin/...",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/share/.gun",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/unde/vrei/tu/sa/te/ascunzi/in/server",
+   "info": "Unknown rootkit"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/man/man1/..  /.dir",
+   "info": "Unknown rootkit"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/X11R6/include/X11/...",
+   "info": "Unknown rootkit"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/X11R6/lib/X11/.fonts/misc/...",
+   "info": "Unknown rootkit"
+  },
+  {
+   "type": "dir",
+   "path": "/tmp/.sys",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/tmp/'",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/tmp/.,",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/tmp/,.,",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/dev/shm/emilien",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/var/tmp/.log",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/tmp/zmeu/... ",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/var/log/ssh",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/dev/ida",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/var/lib/games/.src/ssk/shit",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/lib/libshtift",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/src/.poop",
+   "info": "Ramen worm"
+  },
+  {
+   "type": "dir",
+   "path": "/dev/wd4",
+   "info": "IRC bot"
+  },
+  {
+   "type": "dir",
+   "path": "/var/run/.tmp",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/man/man1/lib/.lib",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/dev/portd",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/dev/...",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/share/man/mansps",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/lib/.so",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/lib/.sso",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/include/sslv3",
+   "info": "Rootkit component"
+  },
+  {
+   "type": "dir",
+   "path": "/dev/shm/sshd",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/share/locale/mk/.dev/sk",
+   "info": "Sniffer"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/share/locale/mk/.dev",
+   "info": "Sniffer"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/include/netda.h",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/include/.ssh",
+   "info": "Trojaned SSH daemon"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/share/locale/jp/. ",
+   "info": "IRC bot"
+  },
+  {
+   "type": "dir",
+   "path": "/usr/share/.sqe",
+   "info": "IRC bot"
+  }
+ ]
+}

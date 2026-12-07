@@ -1,0 +1,57 @@
+# Known patterns: records that look alarming in a window's digest (case_leads.py) but are, nearly always, Windows
+# or a well-known tool doing its job. A digest line that matches one ends with "(known: <note>)", for the model and
+# the analyst to weigh; the lead's score takes 3 off when every alert in it matches one. They don't remove anything:
+# an attacker can name a file like a known one, so the note says what to check when it matters.
+#
+# match: a regular expression (Python, case-insensitive) searched in the digest line (its time, kind and text);
+# note: what it is, short. Each was taken from real records' lines.
+
+[[pattern]]
+id = "nsis-uninstaller"
+match = '~nsu\.tmp[\\/]au_\.exe'
+note = "an NSIS installer's uninstaller, copied to %TEMP%\\~nsu.tmp to run (Firefox's and many others' installers)"
+
+[[pattern]]
+id = "troubleshooting-pack"
+match = 'sdiag_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[\\/]CL_Utility\.ps1'
+note = "a Windows troubleshooting pack (msdt) unpacked to Windows\\Temp\\SDIAG_<GUID>; its CL_*.ps1 and RS_*.ps1 scripts are Microsoft's"
+
+[[pattern]]
+id = "rdp-session-devices"
+match = 'services[\\/]terminpt\b|\btsprint\b|Remote Desktop Easy Print|TERMINPUT_BUS'
+note = "made for each Remote Desktop session (its keyboard and mouse device, its Easy Print printer driver)"
+
+[[pattern]]
+id = "dc-promotion-services"
+match = 'ServiceName=(Intersite Messaging|Kerberos Key Distribution Center|DNS Server|DS Role Server|Active Directory Domain Services|Microsoft Key Distribution Service|DFS Namespace|DFS Replication) ImagePath=%SystemRoot%\\system32\\(ismserv|lsass|dns|dfssvc|dfsrs)\.exe'
+note = "a service the Active Directory Domain Services role installs when the server is promoted to a domain controller"
+
+[[pattern]]
+id = "ftk-imager"
+match = 'ad_driver\.sys|ServiceName=AccessData Driver|FTK Imager\.exe'
+note = "FTK Imager (AccessData) and the driver it installs from %TEMP% to read a disk: usually the evidence collection; check who ran it, and when"
+
+[[pattern]]
+id = "powershell-policy-test"
+match = '__PSScriptPolicyTest_[a-z0-9]{8}\.[a-z0-9]{3}\.psm?1'
+note = "written to %TEMP% and deleted by PowerShell each time it starts, to test the execution policy"
+
+[[pattern]]
+id = "vmware-tools"
+match = 'VMwareToolsUpgrader\.exe|ServiceName=VMware [^=]* ImagePath=(%SystemRoot%\\system32\\vm3dservice\.exe|"?C:\\Program Files\\VMware\\VMware Tools\\)'
+note = "VMware Tools in a virtual machine: its upgrader (unpacked to Windows\\Temp) and the services it installs"
+
+[[pattern]]
+id = "mcafee-epo"
+match = 'ProgramData[\\/]McAfee[\\/]Agent[\\/]data[\\/]McAfeeP2P[\\/]|ServiceName=McAfee [^=]* ImagePath="?C:\\Program Files( \(x86\))?\\McAfee\\|ServiceName=(McAfee LLC\. )?HipShieldK (ImagePath|SubjectUserName=\S+ ServiceFileName)=\\SystemRoot\\system32\\DRIVERS\\HipShieldK\.sys'
+note = "McAfee's agent and the products it installs (VirusScan, Host Intrusion Prevention), pushed from its management server (ePO) to many hosts at once; its package cache is ProgramData\\McAfee\\Agent\\data\\McAfeeP2P"
+
+[[pattern]]
+id = "sysmon"
+match = '(ServiceName=Sysmon(64)?|ServiceName=SysmonDrv) .*(ImagePath|ServiceFileName)=C:\\Windows\\Sysmon(64|Drv)?\.(exe|sys)|^\S+ \S+ x\d+ mft_entry: Windows[\\/]Sysmon(64|Drv)?\.(exe|sys)$'
+note = "Sysmon (Sysinternals' system monitor) installed as a service in C:\\Windows, usually by administrators on many hosts at once; check who installed it when it's on one host only"
+
+[[pattern]]
+id = "defender-firewall-rules"
+match = 'RuleName=(Inbound|Outbound) service restriction rule for WinDefend|RuleName=WinDefend Outbound for TCP'
+note = "Windows Defender's own firewall rules, deleted and added again when its platform updates"

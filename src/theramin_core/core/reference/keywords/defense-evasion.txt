@@ -1,0 +1,28 @@
+# title: Defense evasion and log clearing
+# description: Commands that turn off Defender or the firewall, clear event logs, stop auditing, or delete tools and traces after use.
+Set-MpPreference
+DisableRealtimeMonitoring
+DisableBehaviorMonitoring
+DisableIOAVProtection
+DisableAntiSpyware
+Add-MpPreference
+ExclusionPath
+ExclusionProcess
+ExclusionExtension
+MpCmdRun.exe -RemoveDefinitions
+netsh advfirewall set allprofiles state off
+netsh firewall set opmode disable
+wevtutil cl
+wevtutil.exe cl
+Clear-EventLog
+Remove-EventLog
+auditpol /clear
+auditpol /set
+sc stop windefend
+sc config windefend
+taskkill /f /im
+sdelete
+timestomp
+attrib +h
+takeown /f
+bcdedit /set testsigning on

@@ -1,0 +1,11 @@
+{
+ "from": "/usr/bin/rkhunter of Ubuntu's rkhunter package (unpacked)",
+ "rkhunter_version": "1.4.6",
+ "script_sha256": "16a3277172d53c6d3193e0f882ef947d137307a15e843fad9283dfe2333ce92b",
+ "read": "2026-11-28T18:46:22Z",
+ "rootkits": 70,
+ "files": 613,
+ "dirs": 148,
+ "possible": 212,
+ "licence": "GPL-2.0-or-later (rkhunter: Copyright 2003-2017 Michael Boelen and the rkhunter project)"
+}

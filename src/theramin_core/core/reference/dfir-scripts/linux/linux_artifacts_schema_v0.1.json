@@ -1,0 +1,1195 @@
+{
+ "categories": {
+  "authentication_session": {
+   "label": "Authentication & Session Logs",
+   "icon": "\ud83d\udd11",
+   "color": "#f87171"
+  },
+  "shell_history": {
+   "label": "Shell & User Command History",
+   "icon": "\u2328\ufe0f",
+   "color": "#4ade80"
+  },
+  "persistence_scheduled": {
+   "label": "Persistence: Cron, Systemd & Init",
+   "icon": "\u23f0",
+   "color": "#7c5cfc"
+  },
+  "persistence_account": {
+   "label": "Accounts, Privilege & PAM",
+   "icon": "\ud83d\udc64",
+   "color": "#a855f7"
+  },
+  "ssh_artifacts": {
+   "label": "SSH Configuration & Keys",
+   "icon": "\ud83d\udd10",
+   "color": "#60a5fa"
+  },
+  "system_kernel_logs": {
+   "label": "System, Kernel & Audit Logs",
+   "icon": "\ud83d\udcdc",
+   "color": "#f59e0b"
+  },
+  "package_management": {
+   "label": "Package Management",
+   "icon": "\ud83d\udce6",
+   "color": "#2dd4bf"
+  },
+  "network_config": {
+   "label": "Network Configuration",
+   "icon": "\ud83c\udf10",
+   "color": "#38bdf8"
+  },
+  "web_application": {
+   "label": "Web Server & Application",
+   "icon": "\ud83d\udd78\ufe0f",
+   "color": "#fb923c"
+  },
+  "temp_suspicious": {
+   "label": "Temp & Suspicious Directories",
+   "icon": "\ud83d\udc7b",
+   "color": "#94a3b8"
+  },
+  "kernel_modules": {
+   "label": "Kernel Modules & Rootkit Indicators",
+   "icon": "\ud83e\uddec",
+   "color": "#ef4444"
+  },
+  "containers": {
+   "label": "Container Runtime Artifacts",
+   "icon": "\ud83d\udc33",
+   "color": "#22d3ee"
+  }
+ },
+ "artifacts": [
+  {
+   "name": "auth.log / secure",
+   "path": "/var/log/auth.log (Debian/Ubuntu) or /var/log/secure (RHEL/CentOS)",
+   "category": "authentication_session",
+   "description": "Primary authentication log recording SSH logins, sudo invocations, su usage, PAM session opens/closes, and failed password attempts.",
+   "forensic_value": "First place to check for brute-force attempts, successful unauthorized logins, lateral movement via SSH, and privilege escalation via sudo/su. Timestamps here anchor an intrusion timeline.",
+   "techniques": [
+    "T1110",
+    "T1078",
+    "T1548.003"
+   ],
+   "tools": [
+    "grep/journalctl",
+    "Plaso (syslog parser)",
+    "goaccess"
+   ],
+   "sigma_rule_ids": [
+    "0f79c4d2-4e1f-4683-9c36-b5469a665e06",
+    "6a50f16c-3b7b-42d1-b081-0fdd3ba70a73",
+    "ca94a6db-8106-4737-9ed2-3e3bb826af0a"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "wtmp",
+   "path": "/var/log/wtmp",
+   "category": "authentication_session",
+   "description": "Binary log of all successful logins, logouts, system reboots, and shutdowns. Read with `last`.",
+   "forensic_value": "Builds a login/session timeline across users and terminals. Absence of expected entries (gaps) can indicate log tampering.",
+   "techniques": [
+    "T1685.006",
+    "T1078"
+   ],
+   "tools": [
+    "last",
+    "utmpdump",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": true
+  },
+  {
+   "name": "btmp",
+   "path": "/var/log/btmp",
+   "category": "authentication_session",
+   "description": "Binary log of failed login attempts. Read with `lastb`.",
+   "forensic_value": "Direct evidence of brute-force/password-spray activity; correlate volume and source IPs against auth.log entries.",
+   "techniques": [
+    "T1110.001",
+    "T1110.003"
+   ],
+   "tools": [
+    "lastb",
+    "utmpdump"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": true
+  },
+  {
+   "name": "lastlog",
+   "path": "/var/log/lastlog",
+   "category": "authentication_session",
+   "description": "Binary file recording the most recent login time per UID. Read with `lastlog`.",
+   "forensic_value": "Quick way to spot accounts that have never logged in (possible backdoor accounts) or unexpected recent activity on dormant/service accounts.",
+   "techniques": [
+    "T1136.001",
+    "T1078.003"
+   ],
+   "tools": [
+    "lastlog"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "utmp",
+   "path": "/var/run/utmp",
+   "category": "authentication_session",
+   "description": "Volatile record of currently logged-in users (memory-backed, lost on reboot).",
+   "forensic_value": "Live-response artifact only \u2014 capture during triage of a running system to see active sessions before shutdown/reboot destroys it.",
+   "techniques": [
+    "T1078"
+   ],
+   "tools": [
+    "who",
+    "w",
+    "utmpdump"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "sudo I/O logs",
+   "path": "/var/log/sudo-io/ (if sudoers has `Defaults log_input,log_output`)",
+   "category": "authentication_session",
+   "description": "Full session recording (keystrokes and output) of sudo sessions when I/O logging is enabled.",
+   "forensic_value": "When present, gives verbatim command-by-command replay of a privileged session \u2014 extremely high evidentiary value, but rarely enabled by default so its presence/absence is itself informative.",
+   "techniques": [
+    "T1548.003"
+   ],
+   "tools": [
+    "sudoreplay"
+   ],
+   "sigma_rule_ids": [
+    "f2bed782-994e-4f40-9cd5-518198cb3fba"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "faillog",
+   "path": "/var/log/faillog",
+   "category": "authentication_session",
+   "description": "Legacy binary log of failed login counts per user (used by pam_tally on older distros).",
+   "forensic_value": "Secondary corroboration of brute-force attempts on systems still using pam_tally instead of pam_tally2/faillock.",
+   "techniques": [
+    "T1110"
+   ],
+   "tools": [
+    "faillog"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "bash_history",
+   "path": "~/.bash_history",
+   "category": "shell_history",
+   "description": "Per-user command history file. Only flushed to disk on clean shell exit unless `PROMPT_COMMAND` forces immediate writes.",
+   "forensic_value": "Direct evidence of attacker commands, tool staging, and reconnaissance \u2014 but trivially deleted or unset (`HISTSIZE=0`, `unset HISTFILE`); its absence on an active account is itself a strong indicator.",
+   "techniques": [
+    "T1059.004",
+    "T1070.003"
+   ],
+   "tools": [
+    "cat/strings",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [
+    "fdc88d25-96fb-4b7c-9633-c0e417fdbd4e",
+    "e09eb557-96d2-4de9-ba2d-30f712a5afd3",
+    "eca5e022-d368-4043-98e5-9736fb01f72f"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "zsh_history",
+   "path": "~/.zsh_history",
+   "category": "shell_history",
+   "description": "Zsh equivalent of bash_history, includes extended timestamp format when `EXTENDED_HISTORY` is set.",
+   "forensic_value": "Same evidentiary value as bash_history on systems/users defaulting to zsh (common on macOS-adjacent and some hardened Linux images).",
+   "techniques": [
+    "T1059.004",
+    "T1070.003"
+   ],
+   "tools": [
+    "cat/strings"
+   ],
+   "sigma_rule_ids": [
+    "1182f3b3-e716-4efa-99ab-d2685d04360f",
+    "fdc88d25-96fb-4b7c-9633-c0e417fdbd4e",
+    "d7821ff1-4527-4e33-9f84-d0d57fa2fb66",
+    "eae8ce9f-bde9-47a6-8e79-f20d18419910"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": ".python_history",
+   "path": "~/.python_history",
+   "category": "shell_history",
+   "description": "Interactive Python REPL history file.",
+   "forensic_value": "Reveals ad-hoc scripting used for exploitation, data staging, or living-off-the-land activity via python3 -i.",
+   "techniques": [
+    "T1059.006"
+   ],
+   "tools": [
+    "cat"
+   ],
+   "sigma_rule_ids": [
+    "55e862a8-dd9c-4651-807a-f21fcad56716",
+    "32e62bc7-3de0-4bb1-90af-532978fe42c0",
+    "2d2f44ff-4611-4778-a8fc-323a0e9850cc",
+    "3f0f5957-04f8-4792-ad89-192b0303bde6",
+    "c4042d54-110d-45dd-a0e1-05c47822c937"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": ".mysql_history",
+   "path": "~/.mysql_history",
+   "category": "shell_history",
+   "description": "Interactive MySQL client command history.",
+   "forensic_value": "Shows database queries run interactively \u2014 useful for detecting data exfiltration staging or credential dumping from application databases.",
+   "techniques": [
+    "T1005",
+    "T1213"
+   ],
+   "tools": [
+    "cat"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": ".lesshst / .viminfo",
+   "path": "~/.lesshst, ~/.viminfo",
+   "category": "shell_history",
+   "description": "History of files viewed with `less` and command/search history for `vim`.",
+   "forensic_value": "Often overlooked by attackers cleaning bash_history; can reveal which sensitive files were opened/edited (e.g. /etc/shadow, config files) even when shell history is wiped.",
+   "techniques": [
+    "T1005",
+    "T1070.003"
+   ],
+   "tools": [
+    "cat"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "~/.ssh/known_hosts (as activity trail)",
+   "path": "~/.ssh/known_hosts",
+   "category": "shell_history",
+   "description": "Records host keys of every SSH server the user has connected to.",
+   "forensic_value": "Reconstructs lateral movement paths \u2014 new/unexpected entries indicate previously unvisited hosts the compromised account reached.",
+   "techniques": [
+    "T1021.004",
+    "T1570"
+   ],
+   "tools": [
+    "cat"
+   ],
+   "sigma_rule_ids": [
+    "8737b7f6-8df3-4bb7-b1da-06019b99b687"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "crontab (per-user)",
+   "path": "/var/spool/cron/crontabs/<user> (Debian) or /var/spool/cron/<user> (RHEL)",
+   "category": "persistence_scheduled",
+   "description": "Per-user scheduled job definitions, editable via `crontab -e`.",
+   "forensic_value": "Classic Linux persistence mechanism. Check every user's crontab, not just root's \u2014 attackers often plant jobs under low-privilege service accounts to avoid scrutiny.",
+   "techniques": [
+    "T1053.003"
+   ],
+   "tools": [
+    "crontab -l",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [
+    "c2e234de-03a3-41e1-b39a-1e56dc17ba67",
+    "6b14bac8-3e3a-4324-8109-42f0546a347f",
+    "af202fd3-7bff-4212-a25a-fb34606cfcbe",
+    "403ed92c-b7ec-4edd-9947-5b535ee12d46",
+    "6c4e2f43-d94d-4ead-b64d-97e53fa2bd05"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "System-wide cron directories",
+   "path": "/etc/crontab, /etc/cron.d/, /etc/cron.{hourly,daily,weekly,monthly}/",
+   "category": "persistence_scheduled",
+   "description": "System-level cron job definitions and drop-in directories executed by cron with root privilege.",
+   "forensic_value": "A single dropped file in /etc/cron.d/ is enough for silent root persistence; compare file timestamps against package-manager install times to spot additions outside normal maintenance windows.",
+   "techniques": [
+    "T1053.003"
+   ],
+   "tools": [
+    "ls -la",
+    "stat",
+    "AIDE"
+   ],
+   "sigma_rule_ids": [
+    "6c4e2f43-d94d-4ead-b64d-97e53fa2bd05"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "Systemd unit files",
+   "path": "/etc/systemd/system/, /usr/lib/systemd/system/, ~/.config/systemd/user/",
+   "category": "persistence_scheduled",
+   "description": "Service, timer, and socket unit definitions that systemd executes at boot, on schedule, or on trigger.",
+   "forensic_value": "Increasingly the preferred Linux persistence technique over cron since it blends in with legitimate services; look for units with generic/deceptive names, ExecStart pointing at /tmp or /dev/shm, or recent mtimes.",
+   "techniques": [
+    "T1543.002",
+    "T1053.006"
+   ],
+   "tools": [
+    "systemctl list-units",
+    "systemd-analyze",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [
+    "c4568f5d-131f-4e78-83d4-45b2da0ec4f1",
+    "19bf6fdb-7721-4f3d-867f-53467f6a5db6",
+    "31545105-3444-4584-bebf-c466353230d2",
+    "1bac86ba-41aa-4f62-9d6b-405eac99b485",
+    "3e102cd9-a70d-4a7a-9508-403963092f31"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "Systemd timers",
+   "path": "/etc/systemd/system/*.timer",
+   "category": "persistence_scheduled",
+   "description": "Systemd's native scheduled-execution mechanism, functionally equivalent to cron but often overlooked by defenders and IR checklists.",
+   "forensic_value": "Timers paired with a matching .service unit are a stealthy scheduling method; enumerate with `systemctl list-timers --all` since disabled/inactive timers won't show in the default view.",
+   "techniques": [
+    "T1053.006"
+   ],
+   "tools": [
+    "systemctl list-timers"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "rc.local",
+   "path": "/etc/rc.local",
+   "category": "persistence_scheduled",
+   "description": "Legacy init script executed at the end of the boot sequence on SysV-compatible systems (still present/executable on many modern distros for backward compatibility).",
+   "forensic_value": "Older but still-valid persistence location; frequently unmonitored on systems whose defenders assume everything modern runs purely under systemd.",
+   "techniques": [
+    "T1037.004"
+   ],
+   "tools": [
+    "cat",
+    "stat"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "Shell profile / rc files",
+   "path": "/etc/profile, /etc/profile.d/*.sh, ~/.bashrc, ~/.bash_profile, ~/.profile",
+   "category": "persistence_scheduled",
+   "description": "Scripts sourced automatically on interactive shell login or new shell invocation.",
+   "forensic_value": "Common target for planting persistence that fires whenever the victim (or an admin doing IR!) opens a shell \u2014 always diff these against known-good baselines.",
+   "techniques": [
+    "T1546.004"
+   ],
+   "tools": [
+    "diff",
+    "AIDE"
+   ],
+   "sigma_rule_ids": [
+    "13f08f54-e705-4498-91fd-cce9d9cee9f1"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "udev rules",
+   "path": "/etc/udev/rules.d/",
+   "category": "persistence_scheduled",
+   "description": "Device-manager rules that can trigger arbitrary RUN+= commands on hardware/device events (e.g. USB insertion).",
+   "forensic_value": "Rarely inspected persistence vector that executes with root privilege on a physical/virtual device event rather than a time-based trigger, making it easy to miss in log-based hunting.",
+   "techniques": [
+    "T1547"
+   ],
+   "tools": [
+    "cat",
+    "udevadm"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "/etc/passwd",
+   "path": "/etc/passwd",
+   "category": "persistence_account",
+   "description": "User account database: usernames, UIDs, GIDs, home directories, and login shells.",
+   "forensic_value": "New accounts, UID 0 duplicates (a second root-equivalent account), or a suspicious login shell change are all classic persistence/privilege indicators. Always diff against a known-good baseline.",
+   "techniques": [
+    "T1136.001",
+    "T1098"
+   ],
+   "tools": [
+    "diff",
+    "AIDE"
+   ],
+   "sigma_rule_ids": [
+    "fa4aaed5-4fe0-498d-bbc0-08e3346387ba",
+    "c67fc22a-0be5-4b4f-aad5-2b32c4b69523",
+    "0ac15ec3-d24f-4246-aa2a-3077bb1cf90e",
+    "b28e4eb3-8bbc-4f0c-819f-edfe8e2f25db"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "/etc/shadow",
+   "path": "/etc/shadow",
+   "category": "persistence_account",
+   "description": "Hashed password store, readable only by root.",
+   "forensic_value": "Password hash changes on accounts the legitimate user didn't touch, or hashes for accounts that shouldn't have login capability, indicate credential tampering or backdoor account creation.",
+   "techniques": [
+    "T1003.008",
+    "T1098"
+   ],
+   "tools": [
+    "diff"
+   ],
+   "sigma_rule_ids": [
+    "fa4aaed5-4fe0-498d-bbc0-08e3346387ba",
+    "c67fc22a-0be5-4b4f-aad5-2b32c4b69523"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "sudoers / sudoers.d",
+   "path": "/etc/sudoers, /etc/sudoers.d/",
+   "category": "persistence_account",
+   "description": "Defines which users/groups can run which commands as which privilege level via sudo.",
+   "forensic_value": "A single dropped file in sudoers.d granting NOPASSWD:ALL to a low-privilege or service account is a fast, quiet privilege-escalation persistence method \u2014 check mtimes and diff against baseline configuration management.",
+   "techniques": [
+    "T1548.003"
+   ],
+   "tools": [
+    "visudo -c",
+    "diff"
+   ],
+   "sigma_rule_ids": [
+    "0f79c4d2-4e1f-4683-9c36-b5469a665e06",
+    "6a50f16c-3b7b-42d1-b081-0fdd3ba70a73",
+    "ddb26b76-4447-4807-871f-1b035b2bfa5d"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "PAM configuration",
+   "path": "/etc/pam.d/",
+   "category": "persistence_account",
+   "description": "Pluggable Authentication Module stack configuration controlling how login, sudo, sshd, and other services authenticate.",
+   "forensic_value": "Malicious PAM modules or altered pam.d stacks can transparently capture every password on the box (PAM-based keyloggers/backdoors) \u2014 one of the stealthiest Linux credential-theft techniques.",
+   "techniques": [
+    "T1556.003",
+    "T1056"
+   ],
+   "tools": [
+    "diff",
+    "rpm -V / dpkg -V"
+   ],
+   "sigma_rule_ids": [
+    "49aae26c-450e-448b-911d-b3c13d178dfc"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "doas.conf",
+   "path": "/etc/doas.conf",
+   "category": "persistence_account",
+   "description": "Configuration for `doas`, a lightweight sudo alternative increasingly seen on minimal/BSD-influenced Linux setups.",
+   "forensic_value": "Same privilege-escalation risk as sudoers but on a config file defenders less commonly check \u2014 worth including in any privilege-escalation sweep on distros where it's present.",
+   "techniques": [
+    "T1548.003"
+   ],
+   "tools": [
+    "cat"
+   ],
+   "sigma_rule_ids": [
+    "00eee2a5-fdb0-4746-a21d-e43fbdea5681",
+    "067d8238-7127-451c-a9ec-fa78045b618b"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "SUID/SGID binaries",
+   "path": "filesystem-wide (find / -perm -4000 -o -perm -2000)",
+   "category": "persistence_account",
+   "description": "Executables with the setuid/setgid bit set, running with the file owner's (often root's) privilege regardless of the invoking user.",
+   "forensic_value": "A newly SUID-flagged binary, especially a common utility (cp, bash, python) with the bit set outside a package's normal configuration, is a strong privilege-escalation backdoor indicator.",
+   "techniques": [
+    "T1548.001"
+   ],
+   "tools": [
+    "find",
+    "AIDE"
+   ],
+   "sigma_rule_ids": [
+    "ed447910-bc30-4575-a598-3a2e49516a7a",
+    "c21c4eaa-ba2e-419a-92b2-8371703cbe21"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "authorized_keys",
+   "path": "~/.ssh/authorized_keys",
+   "category": "ssh_artifacts",
+   "description": "Public keys permitted to authenticate as the given user without a password.",
+   "forensic_value": "One of the most common and durable Linux persistence mechanisms \u2014 an attacker-added key survives password changes and account audits that don't specifically check this file. Compare comment fields, key fingerprints, and mtimes against known-issued keys.",
+   "techniques": [
+    "T1098.004"
+   ],
+   "tools": [
+    "ssh-keygen -lf",
+    "cat"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "sshd_config",
+   "path": "/etc/ssh/sshd_config, /etc/ssh/sshd_config.d/",
+   "category": "ssh_artifacts",
+   "description": "SSH daemon configuration controlling authentication methods, root login policy, allowed users/groups, and port bindings.",
+   "forensic_value": "Look for `PermitRootLogin yes`, weakened `AuthenticationMethods`, added `AllowUsers`, or a second non-standard `Port` directive \u2014 all indicate an attacker loosening SSH access for durable entry.",
+   "techniques": [
+    "T1021.004",
+    "T1685"
+   ],
+   "tools": [
+    "diff",
+    "sshd -T"
+   ],
+   "sigma_rule_ids": [
+    "e76b413a-83d0-4b94-8e4c-85db4a5b8bdc"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "SSH host/private keys",
+   "path": "/etc/ssh/ssh_host_*_key, ~/.ssh/id_rsa (and other private key files)",
+   "category": "ssh_artifacts",
+   "description": "Private key material for host identity and user authentication.",
+   "forensic_value": "Theft of these files enables both impersonation of the host (MITM against future connections) and lateral movement using the stolen user identity \u2014 check access/read times even when the files themselves are unmodified.",
+   "techniques": [
+    "T1552.004"
+   ],
+   "tools": [
+    "stat",
+    "ssh-keygen -lf"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "ssh_config (client)",
+   "path": "/etc/ssh/ssh_config, ~/.ssh/config",
+   "category": "ssh_artifacts",
+   "description": "Client-side SSH configuration, including per-host connection options and `ProxyCommand`/`ProxyJump` directives.",
+   "forensic_value": "A malicious `ProxyCommand` here executes arbitrary shell commands on every outbound SSH connection the user makes \u2014 a very quiet way to trigger a payload repeatedly.",
+   "techniques": [
+    "T1546"
+   ],
+   "tools": [
+    "cat"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "syslog / messages",
+   "path": "/var/log/syslog (Debian) or /var/log/messages (RHEL)",
+   "category": "system_kernel_logs",
+   "description": "General-purpose system message log aggregating kernel, daemon, and application log lines via rsyslog/syslog-ng.",
+   "forensic_value": "Broad-spectrum timeline source; also the log attackers most commonly try to clear or truncate, so its integrity (or lack thereof) is itself informative.",
+   "techniques": [
+    "T1685.006"
+   ],
+   "tools": [
+    "grep",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [
+    "3fcc9b35-39e4-44c0-a2ad-9e82b6902b31",
+    "e09eb557-96d2-4de9-ba2d-30f712a5afd3",
+    "38eb1dbb-011f-40b1-a126-cf03a0210563",
+    "eca5e022-d368-4043-98e5-9736fb01f72f"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "systemd journal",
+   "path": "/var/log/journal/ (persistent) or /run/log/journal/ (volatile)",
+   "category": "system_kernel_logs",
+   "description": "Structured binary log store used by journald, queried via `journalctl`.",
+   "forensic_value": "Harder to silently tamper with than flat-file syslogs due to optional Forward Secure Sealing; check whether persistent storage is even enabled (`Storage=` in journald.conf) since many distros default to volatile-only, losing history on reboot.",
+   "techniques": [
+    "T1685.006"
+   ],
+   "tools": [
+    "journalctl",
+    "journalctl --verify"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": true
+  },
+  {
+   "name": "kernel ring buffer (dmesg)",
+   "path": "in-memory, viewed via `dmesg`; also mirrored into syslog/kern.log",
+   "category": "system_kernel_logs",
+   "description": "Kernel-level message buffer covering hardware events, module loads, and kernel warnings/errors.",
+   "forensic_value": "Kernel module load/unload events and OOM-killer activity appear here; attackers loading rootkit modules will sometimes explicitly clear this buffer (`dmesg -c`) to hide the load event.",
+   "techniques": [
+    "T1685.006",
+    "T1547.006"
+   ],
+   "tools": [
+    "dmesg"
+   ],
+   "sigma_rule_ids": [
+    "eca5e022-d368-4043-98e5-9736fb01f72f"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "auditd logs",
+   "path": "/var/log/audit/audit.log",
+   "category": "system_kernel_logs",
+   "description": "Linux Audit Framework log capturing syscalls, file access, and process execution per configured audit rules (auditd.rules/audit.rules).",
+   "forensic_value": "The single richest Linux forensic log source when properly configured \u2014 process execution (execve), file opens on watched paths, and privilege-related syscalls all land here. Its value is entirely dependent on the audit rules actually in place; check /etc/audit/rules.d/ to know what was (and wasn't) being watched.",
+   "techniques": [
+    "T1685",
+    "T1685.006"
+   ],
+   "tools": [
+    "ausearch",
+    "aureport",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [
+    "a5b977d6-8a81-4475-91b9-49dbfcd941f7",
+    "f34047d9-20d3-4e8b-8672-0a35cc50dc71",
+    "3761e026-f259-44e6-8826-719ed8079408",
+    "214e7e6c-f21b-47ff-bb6f-551b2d143fcf"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "Audit rules configuration",
+   "path": "/etc/audit/rules.d/, /etc/audit/audit.rules",
+   "category": "system_kernel_logs",
+   "description": "Defines which syscalls, files, and directories auditd actively monitors.",
+   "forensic_value": "Always review this alongside audit.log itself \u2014 a well-populated log with weak rules still misses most attacker activity, and a disabled/stopped auditd service (T1685) produces a suspicious total silence.",
+   "techniques": [
+    "T1685"
+   ],
+   "tools": [
+    "auditctl -l"
+   ],
+   "sigma_rule_ids": [
+    "bed26dea-4525-47f4-b24a-76e30e44ffb0"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "cron log",
+   "path": "/var/log/cron (RHEL) or within syslog (Debian)",
+   "category": "system_kernel_logs",
+   "description": "Records every cron job invocation, success/failure, and the invoking user.",
+   "forensic_value": "Confirms whether a suspicious crontab entry actually executed and when, independent of the crontab file's own (possibly altered) content.",
+   "techniques": [
+    "T1053.003"
+   ],
+   "tools": [
+    "grep CRON"
+   ],
+   "sigma_rule_ids": [
+    "c2e234de-03a3-41e1-b39a-1e56dc17ba67",
+    "6b14bac8-3e3a-4324-8109-42f0546a347f",
+    "6c4e2f43-d94d-4ead-b64d-97e53fa2bd05"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "dpkg log",
+   "path": "/var/log/dpkg.log",
+   "category": "package_management",
+   "description": "Chronological log of every package install, upgrade, and removal on Debian/Ubuntu systems.",
+   "forensic_value": "Establishes a software-change timeline \u2014 cross-reference against an intrusion window to see if the attacker installed tooling (netcat, nmap, compilers) via the package manager rather than dropping static binaries.",
+   "techniques": [
+    "T1105"
+   ],
+   "tools": [
+    "cat",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "apt history log",
+   "path": "/var/log/apt/history.log",
+   "category": "package_management",
+   "description": "Higher-level record of apt commands run (install/remove/upgrade) including the requesting user.",
+   "forensic_value": "Complements dpkg.log with the actual apt invocation context, useful for attributing a package change to an interactive session vs. automated unattended-upgrades.",
+   "techniques": [
+    "T1105"
+   ],
+   "tools": [
+    "cat"
+   ],
+   "sigma_rule_ids": [
+    "bb382fd5-b454-47ea-a264-1828e4c766d6"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "yum/dnf log",
+   "path": "/var/log/yum.log or /var/log/dnf.rpm.log (RHEL/Fedora)",
+   "category": "package_management",
+   "description": "RPM-based equivalent of the Debian package logs.",
+   "forensic_value": "Same investigative value as dpkg.log for RHEL-family systems \u2014 check for unexpected dev-tool or scripting-language installs during the suspected intrusion window.",
+   "techniques": [
+    "T1105"
+   ],
+   "tools": [
+    "cat",
+    "rpm -qa --last"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "rpm database verification",
+   "path": "rpm -Va (queries /var/lib/rpm)",
+   "category": "package_management",
+   "description": "Compares installed files against RPM package manifests to flag modified, missing, or added files within packages.",
+   "forensic_value": "Fast way to spot a trojanized system binary (e.g. a modified /bin/ps or /usr/sbin/sshd) that a rootkit swapped in place \u2014 any unexpected '5' (checksum mismatch) in the output on a security-relevant binary warrants deep investigation.",
+   "techniques": [
+    "T1036.005",
+    "T1554"
+   ],
+   "tools": [
+    "rpm -Va",
+    "debsums (Debian equivalent)"
+   ],
+   "sigma_rule_ids": [
+    "700fb7e8-2981-401c-8430-be58e189e741",
+    "95d61234-7f56-465c-6f2d-b562c6fedbc4"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "/etc/hosts",
+   "path": "/etc/hosts",
+   "category": "network_config",
+   "description": "Static hostname-to-IP resolution overrides, checked before DNS.",
+   "forensic_value": "A classic technique to redirect a legitimate hostname (update servers, security vendor domains) to an attacker-controlled or unreachable IP \u2014 always diff against baseline.",
+   "techniques": [
+    "T1565.001",
+    "T1090"
+   ],
+   "tools": [
+    "diff"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "resolv.conf",
+   "path": "/etc/resolv.conf",
+   "category": "network_config",
+   "description": "DNS resolver configuration specifying nameservers.",
+   "forensic_value": "A rogue nameserver entry enables DNS hijacking/monitoring of all subsequent lookups from the host \u2014 check whether it's unexpectedly static on a system that should be getting it via DHCP/systemd-resolved.",
+   "techniques": [
+    "T1584.002",
+    "T1071.004"
+   ],
+   "tools": [
+    "cat"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "iptables / nftables rules",
+   "path": "iptables-save output, /etc/nftables.conf, /etc/iptables/rules.v4",
+   "category": "network_config",
+   "description": "Firewall rule sets controlling inbound/outbound traffic.",
+   "forensic_value": "Attackers commonly insert an ACCEPT rule for a specific port ahead of restrictive rules to open a backdoor listener, or add rules to block security tooling's outbound telemetry.",
+   "techniques": [
+    "T1686"
+   ],
+   "tools": [
+    "iptables -L -n -v",
+    "nft list ruleset"
+   ],
+   "sigma_rule_ids": [
+    "53059bc0-1472-438b-956a-7508a94a91f0",
+    "3be619f4-d9ec-4ea8-a173-18fdd01996ab",
+    "323ff3f5-0013-4847-bbd4-250b5edb62cc"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "Netplan / interfaces config",
+   "path": "/etc/netplan/*.yaml, /etc/network/interfaces",
+   "category": "network_config",
+   "description": "Network interface and routing configuration.",
+   "forensic_value": "Unexpected static routes or additional virtual interfaces (tunnels, bridges) here can indicate covert network pivoting infrastructure set up by an attacker.",
+   "techniques": [
+    "T1090"
+   ],
+   "tools": [
+    "cat",
+    "ip route"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "Active connections / listening sockets",
+   "path": "live state via ss -tulpn / netstat (not a persistent file)",
+   "category": "network_config",
+   "description": "Current TCP/UDP listening ports and established connections mapped to owning processes.",
+   "forensic_value": "Live-response only \u2014 a listening port with no corresponding legitimate service, or an established connection to a known C2/tunneling provider IP range, is often the first concrete lead in a live triage.",
+   "techniques": [
+    "T1571",
+    "T1090"
+   ],
+   "tools": [
+    "ss -tulpn",
+    "lsof -i"
+   ],
+   "sigma_rule_ids": [
+    "83dcd9f6-9ca8-4af7-a16e-a1c7a6b51871",
+    "c6714a24-d7d5-4283-a36b-3ffd091d5f7e",
+    "259df6bc-003f-4306-9f54-4ff1a08fa38e",
+    "32e62bc7-3de0-4bb1-90af-532978fe42c0",
+    "7f734ed0-4f47-46c0-837f-6ee62505abd9"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "Apache/nginx access log",
+   "path": "/var/log/apache2/access.log or /var/log/nginx/access.log",
+   "category": "web_application",
+   "description": "Per-request log of client IP, requested URI, HTTP method, status code, and user agent for the web server.",
+   "forensic_value": "Reveals the initial exploitation request for web-facing compromises (SQLi, path traversal, webshell upload) \u2014 look for anomalous POST requests to unfamiliar paths or repeated 404/500 probing preceding a successful request.",
+   "techniques": [
+    "T1190"
+   ],
+   "tools": [
+    "grep",
+    "goaccess",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [
+    "c0d3734d-330f-4a03-aae2-65dacc6a8222",
+    "818f7b24-0fba-4c49-a073-8b755573b9c7",
+    "8ec2c8b4-557a-4121-b87c-5dfb3a602fae"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "Apache/nginx error log",
+   "path": "/var/log/apache2/error.log or /var/log/nginx/error.log",
+   "category": "web_application",
+   "description": "Application-level errors, including PHP/CGI stack traces and module-level warnings.",
+   "forensic_value": "Often captures webshell execution errors or malformed exploitation attempts that never appear in the access log, and can leak the filesystem path an attacker's payload was written to.",
+   "techniques": [
+    "T1190",
+    "T1505.003"
+   ],
+   "tools": [
+    "grep"
+   ],
+   "sigma_rule_ids": [
+    "c8e35e96-19ce-4f16-aeb6-fd5588dc5365",
+    "377f33a1-4b36-4ee1-acee-1dbe4b43cfbe",
+    "e76b413a-83d0-4b94-8e4c-85db4a5b8bdc"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "Webshells in web root",
+   "path": "document root of the web server (e.g. /var/www/html/)",
+   "category": "web_application",
+   "description": "Attacker-planted script files (PHP/JSP/ASPX-equivalents) providing remote command execution through the web server.",
+   "forensic_value": "Look for recently modified files, files with obfuscated/base64-encoded content, or filenames mimicking legitimate framework files but sitting in unusual directories.",
+   "techniques": [
+    "T1505.003",
+    "T1027"
+   ],
+   "tools": [
+    "find -newer",
+    "YARA",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [
+    "c0d3734d-330f-4a03-aae2-65dacc6a8222",
+    "818f7b24-0fba-4c49-a073-8b755573b9c7",
+    "179b3686-6271-4d87-807d-17d843a8af73"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "Shellshock-vulnerable CGI logs",
+   "path": "web server logs where Bash-based CGI scripts are invoked",
+   "category": "web_application",
+   "description": "Log evidence of CVE-2014-6271 (Shellshock) exploitation attempts against Bash environment-variable parsing via CGI.",
+   "forensic_value": "Still worth checking on legacy/unpatched systems \u2014 a distinctive `() { :;};` payload pattern in request headers or logs is unambiguous exploitation evidence.",
+   "techniques": [
+    "T1190",
+    "T1059.004"
+   ],
+   "tools": [
+    "grep"
+   ],
+   "sigma_rule_ids": [
+    "c67e0c98-4d39-46ee-8f6b-437ebf6b950e"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "/tmp contents",
+   "path": "/tmp",
+   "category": "temp_suspicious",
+   "description": "World-writable temporary directory, cleared on many distros at boot or on a schedule (systemd-tmpfiles).",
+   "forensic_value": "The most common staging location for downloaded tooling, payload extraction, and exfil archives \u2014 capture this early in an investigation since its contents are the most volatile/perishable of any artifact on the box.",
+   "techniques": [
+    "T1105",
+    "T1074.001"
+   ],
+   "tools": [
+    "ls -la",
+    "find",
+    "YARA"
+   ],
+   "sigma_rule_ids": [
+    "2fade0b6-7423-4835-9d4f-335b39b83867",
+    "35a05c60-9012-49b6-a11f-6bab741c9f74",
+    "2dad0cba-c62a-4a4f-949f-5f6ecd619769"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "/dev/shm contents",
+   "path": "/dev/shm",
+   "category": "temp_suspicious",
+   "description": "tmpfs-backed shared memory directory \u2014 writable, and its contents never touch disk, leaving no filesystem journal trace.",
+   "forensic_value": "Favored by more sophisticated intrusions specifically because it's memory-only; if the box is still running, image this before shutdown or the evidence is gone permanently.",
+   "techniques": [
+    "T1027.011",
+    "T1620"
+   ],
+   "tools": [
+    "ls -la",
+    "memory acquisition (LiME)"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "/var/tmp contents",
+   "path": "/var/tmp",
+   "category": "temp_suspicious",
+   "description": "Temporary directory intended to persist across reboots (unlike /tmp on some configurations).",
+   "forensic_value": "Attackers use this specifically when they want staged tooling to survive a reboot without needing a persistence mechanism of its own.",
+   "techniques": [
+    "T1105",
+    "T1074.001"
+   ],
+   "tools": [
+    "ls -la",
+    "find"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "Hidden dot-directories outside home",
+   "path": "anywhere on the filesystem, e.g. /tmp/.X11-unix-fake/, /var/.cache/",
+   "category": "temp_suspicious",
+   "description": "Directories or files prefixed with `.` placed outside their conventional location to blend in with legitimate hidden config directories.",
+   "forensic_value": "A classic Linux masquerading technique \u2014 a hidden directory sitting in /tmp or /var rather than a user's home directory is inherently suspicious and worth a `find / -name '.*' -newer <baseline>` sweep.",
+   "techniques": [
+    "T1036.005",
+    "T1564.001"
+   ],
+   "tools": [
+    "find -name '.*'"
+   ],
+   "sigma_rule_ids": [
+    "9d4548fa-bba0-4e88-bd66-5d5bf516cda0",
+    "d08722cd-3d09-449a-80b4-83ea2d9d4616",
+    "9e1bef8d-0fff-46f6-8465-9aa54e128c1e"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "Loaded kernel modules",
+   "path": "live via lsmod; persisted list in /etc/modules, /etc/modules-load.d/*.conf",
+   "category": "kernel_modules",
+   "description": "Kernel modules currently loaded, and the config controlling which modules auto-load at boot.",
+   "forensic_value": "Kernel-mode rootkits load as modules to hide processes/files/network connections from userspace tools entirely \u2014 an unfamiliar or unsigned module name here, especially one added via `insmod`/`modprobe` outside the package manager, is a critical finding.",
+   "techniques": [
+    "T1547.006",
+    "T1014"
+   ],
+   "tools": [
+    "lsmod",
+    "modinfo",
+    "kmod"
+   ],
+   "sigma_rule_ids": [
+    "106d7cbd-80ff-4985-b682-a7043e5acb72"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "LD_PRELOAD / ld.so.preload",
+   "path": "/etc/ld.so.preload, or the LD_PRELOAD environment variable",
+   "category": "kernel_modules",
+   "description": "Forces the dynamic linker to load a specified shared object before all others for every subsequently executed program.",
+   "forensic_value": "Extremely common userspace rootkit technique (e.g. hiding files from `ls`, hiding connections from `netstat`) \u2014 any entry in ld.so.preload on a production system should be treated as a red flag by default.",
+   "techniques": [
+    "T1574.006"
+   ],
+   "tools": [
+    "cat /etc/ld.so.preload",
+    "strings on the .so"
+   ],
+   "sigma_rule_ids": [
+    "7e3c4651-c347-40c4-b1d4-d48590fdf684",
+    "4b3cb710-5e83-4715-8c45-8b2b5b3e5751",
+    "4cad6c64-d6df-42d6-8dae-eb78defdc415"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "eBPF programs",
+   "path": "live, enumerate via `bpftool prog list`",
+   "category": "kernel_modules",
+   "description": "Extended Berkeley Packet Filter programs loaded into the kernel for tracing, networking, or (increasingly) rootkit purposes.",
+   "forensic_value": "A newer and less-monitored rootkit vector than classic LKMs \u2014 a growing family of eBPF-based rootkits hook syscalls to hide processes/files/connections without loading a traditional kernel module at all.",
+   "techniques": [
+    "T1014",
+    "T1620"
+   ],
+   "tools": [
+    "bpftool prog list",
+    "bpftool prog dump"
+   ],
+   "sigma_rule_ids": [
+    "22236d75-d5a0-4287-bf06-c93b1770860f",
+    "0326c3c8-7803-4a0f-8c5c-368f747f7c3e",
+    "1a2ea919-d11d-4d1e-8535-06cda13be20f",
+    "c0239255-822c-4630-b7f1-35362bcb8f44",
+    "0fadd880-6af3-4610-b1e5-008dc3a11b8a"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "ASLR / kernel hardening sysctl settings",
+   "path": "/proc/sys/kernel/randomize_va_space, sysctl.conf",
+   "category": "kernel_modules",
+   "description": "Runtime kernel security control governing Address Space Layout Randomization.",
+   "forensic_value": "Attackers exploiting memory-corruption vulnerabilities sometimes disable ASLR system-wide to make follow-on exploitation more reliable \u2014 an unexplained value of 0 here is worth investigating.",
+   "techniques": [
+    "T1685"
+   ],
+   "tools": [
+    "sysctl kernel.randomize_va_space"
+   ],
+   "sigma_rule_ids": [
+    "e497a24e-9345-4a62-9803-b06d7d7cb132"
+   ],
+   "anti_forensics": true
+  },
+  {
+   "name": "Docker daemon socket",
+   "path": "/var/run/docker.sock",
+   "category": "containers",
+   "description": "Unix socket exposing full control of the Docker daemon to whoever can access it.",
+   "forensic_value": "Access to this socket is effectively root on the host \u2014 mounting it into a container (a common misconfiguration) is a well-known container-escape technique (T1611); check which containers had it bind-mounted.",
+   "techniques": [
+    "T1611",
+    "T1610"
+   ],
+   "tools": [
+    "docker inspect",
+    "find -name docker.sock"
+   ],
+   "sigma_rule_ids": [
+    "11701de9-d5a5-44aa-8238-84252f131895"
+   ],
+   "anti_forensics": false
+  },
+  {
+   "name": "Container image history & layers",
+   "path": "docker history <image>, /var/lib/docker/overlay2/",
+   "category": "containers",
+   "description": "Build history and filesystem layers of container images present on the host.",
+   "forensic_value": "Reveals what was baked into an image at build time versus what changed at runtime \u2014 helpful for distinguishing a compromised base image from post-deployment tampering inside a running container.",
+   "techniques": [
+    "T1610",
+    "T1525"
+   ],
+   "tools": [
+    "docker history",
+    "dive"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "Container runtime logs",
+   "path": "docker logs <container>, /var/lib/docker/containers/<id>/*.log",
+   "category": "containers",
+   "description": "Stdout/stderr capture for each container, retained per the configured logging driver.",
+   "forensic_value": "Often the only record of what happened inside an ephemeral container that has since been destroyed \u2014 export these before container cleanup/rotation removes them.",
+   "techniques": [
+    "T1610"
+   ],
+   "tools": [
+    "docker logs",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  },
+  {
+   "name": "Kubernetes audit logs",
+   "path": "path is cluster-configured, commonly /var/log/kubernetes/audit.log on the API server node",
+   "category": "containers",
+   "description": "Records every request made to the Kubernetes API server, including who made it and what resource was affected.",
+   "forensic_value": "For clustered environments, this is the equivalent of auditd for the orchestration layer \u2014 essential for tracing a compromised pod's attempt to escalate via the API (e.g. creating privileged pods, reading secrets).",
+   "techniques": [
+    "T1610",
+    "T1552.007"
+   ],
+   "tools": [
+    "kubectl",
+    "Plaso"
+   ],
+   "sigma_rule_ids": [],
+   "anti_forensics": false
+  }
+ ]
+}

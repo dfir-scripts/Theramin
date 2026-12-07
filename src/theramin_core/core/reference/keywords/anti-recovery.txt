@@ -1,0 +1,26 @@
+# title: Ransomware and anti-recovery
+# description: Commands that delete backups and shadow copies or disable recovery, and common ransom note names -- what ransomware runs before encrypting.
+vssadmin delete shadows
+vssadmin.exe delete shadows
+vssadmin resize shadowstorage
+wmic shadowcopy delete
+Win32_ShadowCopy
+Get-WmiObject Win32_Shadowcopy
+bcdedit /set {default} recoveryenabled no
+recoveryenabled no
+bootstatuspolicy ignoreallfailures
+wbadmin delete catalog
+wbadmin delete systemstatebackup
+wbadmin delete backup
+diskshadow
+delete shadows /all
+cipher /w
+fsutil usn deletejournal
+how_to_decrypt
+how to decrypt
+decrypt_instructions
+restore-my-files
+restore_files
+recover_files
+!!!read
+your files are encrypted

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+__FAVICON__
+__THEME_SCRIPT__
+<style>
+__THEME_STYLE__
+__CASE_REPORT_STYLE__</style>
+</head>
+<body>
+<header>
+  <div class="topbar">__BRAND__<h1 id="title"></h1>__TOGGLE__</div>
+  <div class="meta" id="meta"></div>
+  <div class="headrow"><div class="hosts" id="hosts"></div>
+    <div class="headtools"><button id="flagsbtn" type="button" title="Rows you flagged, to export for the Spreadsheet of Doom"></button>
+    <form id="casesearch" role="search"><input type="search" id="caseq" placeholder="Search the whole case  ( / )" aria-label="Search the whole case"></form></div></div>
+</header>
+<div class="wrap">
+  <nav class="nav" id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script type="application/json" id="case-data">__DATA__</script>
+<script>
+__CASE_REPORT_SCRIPT__</script>
+</body>
+</html>

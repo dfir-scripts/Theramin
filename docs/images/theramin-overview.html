@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theramin — Digital Forensic Disk Image Platform</title>
+<style>
+:root{--ink:#252525;--muted:#757575;--line:#e8e8e8;--blue:#757575;--purple:#707070;--teal:#818181;--amber:#8a8a8a;--sans:Inter,"Segoe UI",Arial,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}.scroll{padding:36px 28px;overflow-x:auto}main{max-width:1480px;min-width:1180px;margin:auto;padding:42px 44px 26px;border:1px solid #e6e6e6;border-radius:24px;background:radial-gradient(ellipse at 90% 0%,#f6f6f6 0%,transparent 32%),#fff;box-shadow:0 14px 55px #2d2d2d09;overflow:hidden}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:750;letter-spacing:-.5px}.brand-icon{width:36px;height:36px;border-radius:11px;background:#f2f2f2;color:#6d6d6d;display:grid;place-items:center}.brand-icon svg{width:23px;height:23px}.eyebrow{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:650}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:38px}h1{margin:0 0 10px;font-size:39px;font-weight:720;letter-spacing:-1.4px;line-height:1.15}h1 span{color:#727272}.subtitle{margin:0;color:var(--muted);font-size:15px;line-height:1.6}.hero-stamp{display:flex;align-items:center;gap:10px;padding:11px 15px;background:#f9f9f9;border:1px solid #eaeaea;border-radius:30px;color:#666666;font-size:12px;white-space:nowrap}.hero-stamp svg{width:18px;height:18px}.diagram{position:relative}.pipeline{display:grid;grid-template-columns:1fr 1.24fr 1fr 1.08fr;gap:40px;position:relative}.stage{--accent:var(--blue);--wash:#f6f6f6;--border:#e6e6e6;position:relative}.stage.purple{--accent:var(--purple);--wash:#f4f4f4;--border:#e2e2e2}.stage.teal{--accent:var(--teal);--wash:#f7f7f7;--border:#e9e9e9}.stage.amber{--accent:var(--amber);--wash:#f8f8f8;--border:#e7e7e7}.stage-heading{position:relative;z-index:3;display:flex;align-items:center;gap:10px;margin-bottom:18px}.step{display:grid;place-items:center;color:var(--accent);background:var(--wash);border:1px solid var(--border);border-radius:10px;width:34px;height:34px;font-size:13px;font-weight:700}.stage-heading h2{font-size:16px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.25px}.stage-heading p{font-size:11px;color:var(--muted);margin:4px 0 0}.panel{position:relative;padding:18px 14px 18px;background:var(--wash);border:1px solid var(--border);border-radius:18px;min-height:470px;flex:1}.stage{display:flex;flex-direction:column}.node{position:relative;z-index:3;background:#fff;border:1px solid var(--border);border-radius:13px;padding:17px 16px;box-shadow:0 4px 12px #39393904}.node-heading{display:flex;align-items:center;gap:10px;margin-bottom:13px}.icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--wash);color:var(--accent);flex-shrink:0}.icon svg{width:21px;height:21px;stroke-width:1.7}.node h3{margin:0;font-size:15px;letter-spacing:-.2px;line-height:1.4}.node p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.types{display:flex;flex-wrap:wrap;gap:5px}.type{display:inline-block;padding:5px 7px;border:1px solid #ececec;border-radius:6px;font-family:var(--mono);font-size:10px;color:#6b6b6b;background:#fafafa}.input+.input{margin-top:16px}.input{padding:12px 13px}.input .node-heading{margin-bottom:8px}.input h3{font-size:14px;line-height:1.2}.input .node-heading p{font-size:10.5px;line-height:1.35}.input-note{position:relative;z-index:3;margin:24px 4px 0!important;color:#7e7e7e!important;font-size:11px!important;line-height:1.6!important}.engine h3{font-family:var(--mono);font-size:19px;font-weight:700}.engine .node-heading{margin-bottom:7px}.engine p{padding-left:44px;font-size:11px}.case{margin-top:28px;padding:14px 16px}.case .node-heading{margin-bottom:6px}.case .icon{width:30px;height:30px}.case h3{font-size:13px}.case p{font-size:11px}.lock{display:inline-flex;gap:6px;align-items:center;color:#686868;font-size:11px}.lock svg{width:13px;height:13px}.jsonl{margin-top:28px;padding:14px 13px}.jsonl .node-heading{margin-bottom:9px}.jsonl h3{font-size:13px}.path{display:block;font-family:var(--mono);font-size:11px;font-weight:550;white-space:nowrap;background:#f7f7f7;border:1px solid #eaeaea;padding:9px 8px;border-radius:7px;color:#5c5c5c}.parser-count{display:flex;align-items:center;gap:6px;color:#7c7c7c;font-size:10px;margin-top:9px}.parser-count i{width:5px;height:5px;background:#8a8a8a;border-radius:50%}.normalized{padding-top:19px;padding-bottom:19px}.record-shape{display:flex;align-items:center;gap:6px;margin-top:15px}.record-shape b{display:block;width:12px;height:12px;border-radius:3px;background:#a1a1a1}.record-shape span{height:8px;border-radius:4px;background:#ebebeb;flex:1}.record-shape span:nth-child(3){flex:1.6}.record-shape span:nth-child(4){flex:.8}.duckdb{margin-top:40px;padding-top:20px;padding-bottom:20px}.duckdb h3{font-family:var(--mono);font-size:15px}.duckdb p{font-size:11px}.db-mini{display:flex;gap:5px;margin-top:15px;padding-top:13px;border-top:1px solid #f0f0f0}.db-mini span{height:7px;flex:1;background:#ebebeb;border-radius:3px}.db-mini span:nth-child(2){background:#cecece}.report{padding-top:18px;padding-bottom:18px}.report h3{font-size:13px}.report code{font-family:var(--mono);font-size:11px;letter-spacing:-.2px;display:block;color:#757575;margin-top:9px}.index{margin-top:44px;padding-top:18px;padding-bottom:18px}.index .node-heading{margin-bottom:8px}.index p{font-size:11px}.search-visual{display:flex;gap:7px;align-items:center;background:#fafafa;border:1px solid #e7e7e7;border-radius:7px;padding:8px 9px;margin-top:12px;color:#909090}.search-visual svg{width:13px;height:13px}.search-visual span{height:5px;background:#d8d8d8;border-radius:3px;width:55%}.service{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;margin-top:44px;padding:25px 28px;border:1px solid #e2e2e2;border-radius:18px;background:linear-gradient(115deg,#f8f8f8,#f9f9f9);box-shadow:0 6px 20px #4b4b4b05}.service-head{display:flex;gap:15px;align-items:center}.service-icon{width:52px;height:52px;color:#777777;background:#eeeeee;border:1px solid #e1e1e1;border-radius:14px;display:grid;place-items:center;flex-shrink:0}.service-icon svg{width:27px;height:27px;stroke-width:1.7}.service-kicker{text-transform:uppercase;color:#848484;font-size:10px;letter-spacing:1.8px;margin:0 0 7px}.service h2{font-size:20px;font-family:var(--mono);letter-spacing:-.5px;margin:0 0 8px;font-weight:650}.service-meta{display:flex;gap:9px;align-items:center;color:#808080;font-size:11px}.port{font-family:var(--mono);font-size:10px;background:#ededed;padding:4px 7px;border-radius:5px;color:#696969}.features{display:flex;flex-wrap:wrap;gap:8px}.feature{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #e7e7e7;border-radius:8px;padding:8px 10px;color:#686868;font-size:11px;white-space:nowrap}.feature svg{height:14px;width:14px;stroke-width:1.8}.feature.ai{color:#717171;background:#f9f9f9;border-color:#e0e0e0}.footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f0f0;margin-top:25px;padding-top:17px;color:#959595;font-size:10px;letter-spacing:.1px}.legend{display:flex;gap:17px}.legend span{display:flex;align-items:center;gap:6px}.legend i{height:6px;width:6px;border-radius:50%;background:var(--c)}#flow-lines{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible;width:100%;height:100%}#flow-lines path{fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.mobile-hint{display:none}.noscript{margin-top:20px;font-size:12px;color:var(--muted)}@media(max-width:900px){.scroll{padding:16px 12px}.mobile-hint{display:block;margin:0 0 12px 4px;color:#787878;font-family:var(--sans);font-size:12px}main{padding:30px;min-width:1180px}}@media print{body{background:white}.scroll{padding:0;overflow:visible}main{border:none;box-shadow:none;border-radius:0;max-width:none;min-width:0;padding:20px}h1{font-size:32px}.pipeline{gap:30px}.mobile-hint{display:none}.stage-heading h2{font-size:14px}.path{font-size:9px}.service{break-inside:avoid}@page{size:A3 landscape;margin:8mm}}
+
+/* Simple grayscale styling; original first-pass layout and typography preserved. */
+:root { --blue:#696969; --purple:#696969; --teal:#696969; --amber:#696969; }
+.stage,.stage.purple,.stage.teal,.stage.amber {
+  --accent:#666666; --wash:#f4f4f4; --border:#dddddd;
+}
+h1 span { color:#696969; }
+main { background:#ffffff; border-color:#dedede; }
+.brand-icon { background:#eeeeee; color:#666666; }
+.hero-stamp { background:#f5f5f5; border-color:#dedede; color:#606060; }
+.service { background:#f5f5f5; border-color:#dcdcdc; }
+.service-icon { background:#ebebeb; border-color:#d9d9d9; color:#666666; }
+.feature.ai { background:#ffffff; border-color:#dedede; color:#666666; }
+</style>
+<!-- Outline icons: Lucide, https://lucide.dev
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</head>
+<body>
+<div class="scroll">
+<p class="mobile-hint">Scroll horizontally to explore the full pipeline.</p>
+<main>
+<header class="hero"><div><h1>Theramin</h1><p class="subtitle">Windows and Linux systems, device logs and other evidence → extraction → normalization → investigation.</p></div><div class="hero-stamp"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+<span>Read-only disk image mounting</span></div></header>
+<div class="diagram" aria-label="Pipeline: Windows disk images and KAPE or CyLR collections, Linux disk images and UAC collections, firewall, VPN, proxy and syslog logs, and other evidence (memory images, MemProcFS, THOR) enter theramin, on the main machine or a processor. Images are mounted read-only; about 50 Windows parsers, the Linux steps and the log reader write JSONL per host and to the Network host. Post-processing normalizes it into one record shape and one DuckDB file per host, which feeds the self-contained case summary and ClickHouse search. The theramin-cases service serves both over HTTPS on port 8780, behind Caddy with named accounts.">
+<svg id="flow-lines" aria-hidden="true"><defs><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1 L 9 5 L 1 9" stroke="#989898" stroke-width="1.5" fill="none"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1 L 9 5 L 1 9" stroke="#949494" stroke-width="1.5" fill="none"/></marker><marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1 L 9 5 L 1 9" stroke="#a5a5a5" stroke-width="1.5" fill="none"/></marker><marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1 L 9 5 L 1 9" stroke="#a5a5a5" stroke-width="1.5" fill="none"/></marker></defs><g id="edges"></g></svg>
+<div class="pipeline">
+<section class="stage blue"><div class="stage-heading"><span class="step">01</span><div><h2>Evidence items</h2><p>Source material</p></div></div><div class="panel">
+<div class="node input" id="windows"><div class="node-heading"><span class="icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h.01" /><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /><path d="M21.946 12.013H2.054" /><path d="M6 16h.01" /></svg></span><div><h3>Windows</h3><p>Disk image or triage collection</p></div></div><div class="types"><span class="type">E01</span><span class="type">VHDX</span><span class="type">VMDK</span><span class="type">raw</span><span class="type">KAPE</span><span class="type">CyLR</span><span class="type">zip</span></div></div>
+<div class="node input" id="linux"><div class="node-heading"><span class="icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="m7 11 2-2-2-2" /><path d="M11 13h4" /></svg></span><div><h3>Linux</h3><p>Disk image or UAC collection</p></div></div><div class="types"><span class="type">E01</span><span class="type">raw</span><span class="type">LVM</span><span class="type">UAC tar.gz</span><span class="type">zip</span></div></div>
+<div class="node input" id="logs"><div class="node-heading"><span class="icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M16 13H8" /><path d="M16 17H8" /><path d="M10 9H8" /></svg></span><div><h3>Logs</h3><p>Any make, read by shape and field</p></div></div><div class="types"><span class="type">firewall</span><span class="type">VPN</span><span class="type">proxy</span><span class="type">syslog</span><span class="type">IIS</span></div></div>
+<div class="node input" id="other"><div class="node-heading"><span class="icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2" /><rect width="6" height="6" x="9" y="9" rx="1" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" /></svg></span><div><h3>Other evidence</h3><p>Into an existing host</p></div></div><div class="types"><span class="type">memory image</span><span class="type">MemProcFS</span><span class="type">THOR</span></div></div>
+<p class="input-note">Menu options 2 and 3 (one system, a folder of them) and 4 (other evidence).</p>
+</div></section>
+<section class="stage purple"><div class="stage-heading"><span class="step">02</span><div><h2>Processing</h2><p>Extraction</p></div></div><div class="panel">
+<div class="node engine" id="engine"><div class="node-heading"><span class="icon"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 19h8" />
+  <path d="m4 17 6-6-6-6" />
+</svg>
+</span><h3>theramin</h3></div><p>Menu or command line, on the main machine or a processor</p></div>
+<div class="node case" id="case"><div class="node-heading"><span class="icon"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+</span><h3>Mount read-only</h3></div><p>Images mounted <strong>read-only</strong>; zips and folders read in place; a Linux image collected by UAC</p></div>
+<div class="node jsonl" id="jsonl"><div class="node-heading"><span class="icon"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-file-json"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1" />
+  <path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1" />
+</svg>
+</span><h3>Extracted artifacts</h3></div><code class="path">&lt;case&gt;/&lt;HOST&gt;/*.jsonl</code><code class="path" style="margin-top:6px">&lt;case&gt;/Network/Logs/</code><div class="parser-count"><i></i>~50 Windows parsers · Linux steps · log reader</div></div>
+</div></section>
+<section class="stage teal"><div class="stage-heading"><span class="step">03</span><div><h2>Post-processing</h2><p>Normalizing</p></div></div><div class="panel">
+<div class="node normalized" id="normalized"><div class="node-heading"><span class="icon"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</svg>
+</span><h3>Normalized records</h3></div><p>One ECS record shape for every source</p><div class="record-shape" aria-hidden="true"><b></b><span></span><span></span><span></span></div></div>
+<div class="node duckdb" id="duckdb"><div class="node-heading"><span class="icon"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" />
+</svg>
+</span><h3>&lt;HOST&gt;.duckdb</h3></div><p>One database per host, the Network host included</p><div class="db-mini" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+</div></section>
+<section class="stage amber"><div class="stage-heading"><span class="step">04</span><div><h2>Viewing</h2><p>Summary + search</p></div></div><div class="panel">
+<div class="node report" id="summary"><div class="node-heading"><span class="icon"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M8 18v-1" />
+  <path d="M12 18v-6" />
+  <path d="M16 18v-3" />
+</svg>
+</span><h3>Case summary</h3></div><p>Ranked first and Start here; leads, activity clusters, lateral movement, the case timeline; a page per subject. Self-contained: opens as a file.</p><code>case_summary.html</code></div>
+<div class="node index" id="clickhouse"><div class="node-heading"><span class="icon"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+</span><h3>ClickHouse</h3></div><p>Every record of every case, searched in seconds</p><div class="search-visual" aria-hidden="true"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+<span></span></div></div>
+</div></section>
+</div>
+<section class="service" id="service"><div class="service-head"><div class="service-icon"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" />
+</svg>
+</div><div><p class="service-kicker">Investigation workspace</p><h2>theramin-cases <span style="font-family:var(--sans);font-size:13px;font-weight:500;color:#7e7e7e">service</span></h2><div class="service-meta"><span class="port">HTTPS 8780</span><span>Caddy in front: named accounts</span></div></div></div><div class="features" aria-label="Service features"><span class="feature"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M8 18v-1" />
+  <path d="M12 18v-6" />
+  <path d="M16 18v-3" />
+</svg>
+Summary</span><span class="feature"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+Search</span><span class="feature"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" />
+</svg>
+Pivots</span><span class="feature"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-key-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+Keyword lists &amp; IOCs</span><span class="feature"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>
+Saved queries</span><span class="feature"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></svg>Leads</span><span class="feature"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></svg>Flags &amp; client report</span><span class="feature"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+  <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
+  <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />
+</svg>
+Files</span><span class="feature ai"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+Ask AI</span></div></section>
+</div>
+<footer class="footer"><div class="legend"><span><i style="--c:var(--blue)"></i>Evidence</span><span><i style="--c:var(--purple)"></i>Extraction</span><span><i style="--c:var(--teal)"></i>Normalization</span><span><i style="--c:var(--amber)"></i>Viewing</span></div><span>One DuckDB file per host · two viewing paths · one machine or several</span></footer>
+<noscript><p class="noscript">Flow: Windows / Linux / logs / other evidence → theramin → read-only mount → JSONL → normalized records → DuckDB per host → case summary + ClickHouse → theramin-cases (HTTPS, Caddy).</p></noscript>
+</main>
+</div>
+<script>
+// The diagram uses the DOM's card positions, so connectors stay attached during resizing.
+const colors={blue:'#989898',purple:'#949494',teal:'#a5a5a5',amber:'#a5a5a5'};
+function drawFlow(){
+ const container=document.querySelector('.diagram'),svg=document.getElementById('flow-lines'),g=document.getElementById('edges');
+ const base=container.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${base.width} ${base.height}`);g.replaceChildren();
+ const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return{x:r.left-base.left,y:r.top-base.top,w:r.width,h:r.height}};
+ const point=(id,side)=>{const r=rect(id);return side==='right'?{x:r.x+r.w,y:r.y+r.h/2}:side==='left'?{x:r.x,y:r.y+r.h/2}:side==='bottom'?{x:r.x+r.w/2,y:r.y+r.h}:{x:r.x+r.w/2,y:r.y}};
+ const path=(d,color,arrow=true)=>{const el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',d);el.setAttribute('stroke',colors[color]);if(arrow)el.setAttribute('marker-end',`url(#arrow-${color})`);g.append(el)};
+ const vertical=(from,to,color)=>{const a=point(from,'bottom'),b=point(to,'top');path(`M ${a.x} ${a.y} L ${b.x} ${b.y-3}`,color)};
+ const elbow=(a,b,bus,color)=>path(`M ${a.x} ${a.y} H ${bus} V ${b.y} H ${b.x-3}`,color);
+ const engine=point('engine','left'),ins=['windows','linux','logs','other'].map(id=>point(id,'right')),inputBus=(ins[0].x+engine.x)/2;
+ ins.forEach(p=>elbow(p,engine,inputBus,'blue'));
+ vertical('engine','case','purple');vertical('case','jsonl','purple');
+ const extracted=point('jsonl','right'),normal=point('normalized','left');elbow(extracted,normal,(extracted.x+normal.x)/2,'purple');
+ vertical('normalized','duckdb','teal');
+ const db=point('duckdb','right'),report=point('summary','left'),index=point('clickhouse','left'),outputBus=(db.x+report.x)/2;
+ elbow(db,report,outputBus,'teal');elbow(db,index,outputBus,'teal');
+ const ch=point('clickhouse','bottom'),svc=rect('service');path(`M ${ch.x} ${ch.y} V ${svc.y-3}`,'amber');
+}
+window.addEventListener('load',drawFlow);window.addEventListener('resize',drawFlow);new ResizeObserver(drawFlow).observe(document.querySelector('main'));
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# title: Discovery
+# description: What an intruder runs to learn the host and the domain: accounts, groups, trusts, shares, sessions. Admins run these too: look at who, when and from where.
+whoami /all
+whoami /priv
+whoami /groups
+nltest /domain_trusts
+nltest /dclist
+net group "domain admins"
+net group "enterprise admins"
+net localgroup administrators
+net user /domain
+net view
+net share
+net session
+net accounts
+dsquery
+Get-ADUser
+Get-ADComputer
+Get-ADGroupMember
+Get-DomainUser
+Get-NetComputer
+quser
+query user
+qwinsta
+systeminfo
+tasklist /v
+ipconfig /all
+arp -a
+route print
+netstat -ano
+nslookup
+Get-Process
+wmic qfe
+wmic product get

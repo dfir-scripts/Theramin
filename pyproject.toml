@@ -1,0 +1,136 @@
+[build-system]
+requires = ["setuptools>=77"]  # 77: the SPDX license expression below
+build-backend = "setuptools.build_meta"
+
+# theramin's Python half: the th_*.py commands the bash script runs (parsers,
+# post-processing, case summary, query server).
+[project]
+name = "theramin-core"
+version = "0.1.0"
+description = "theramin's native Windows artifact parsers and case post-processing"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = [
+    "python-registry>=1.3.1",
+    "dissect.regf>=3.14",
+    "cryptography",
+    "libscca-python>=20260527",
+    "LnkParse3>=1.6.0",
+    "olefile>=0.47",
+    "pyhindsight>=2026.6",
+    # Not on PyPI: pinned to the commit checked against the browser parsers (0.3.19).
+    "ccl_chromium_reader @ git+https://github.com/cclgroupltd/ccl_chromium_reader.git@7a01b07dc5205a9c12004f2c9eabce0bb4697860",
+    # ccl_chromium_reader requires exactly this release.
+    "zstd==1.5.7.2",
+    # 2018 builds segfault on real Win10 .edb/SRUDB.dat and reject Win11 ones.
+    "libesedb-python>=20260704",
+    # A second ESE reader (Apache-2.0), only for a SRUM table libesedb can't open (a dirty database mid-split).
+    "dissect.esedb>=3.18,<4",
+    # 0.8.0 changed full_path to backslashes (test_mft_parser.py fails on 0.8-0.10).
+    "mft>=0.7.0,<0.8",
+    "pyyaml>=6.0",
+    "duckdb>=1.5.5,<2",
+    # post-processing keeps the parsers' JSONL and Normalized/ as seekable .jsonl.zst (zjsonl.py)
+    "zstandard>=0.25",
+]
+
+# Exact verified versions: constraints.txt, passed to pip with -c.
+[project.optional-dependencies]
+# th_case_query.py --llm anthropic; --llm openai needs nothing extra.
+llm = ["anthropic>=2.3,<3"]
+dev = ["pytest>=8.0.0", "anthropic>=2.3,<3", "packaging"]
+
+[project.scripts]
+"th_services_parser.py" = "theramin_core.core.parsers.registry.services_parser:main"
+"th_bam_parser.py" = "theramin_core.core.parsers.registry.bam_parser:main"
+"th_amcache_parser.py" = "theramin_core.core.parsers.registry.amcache_parser:main"
+"th_shimcache_parser.py" = "theramin_core.core.parsers.registry.shimcache_parser:main"
+"th_prefetch_parser.py" = "theramin_core.core.parsers.prefetch.prefetchruncounts:main"
+"th_mft_parser.py" = "theramin_core.core.parsers.mft.mft_parser:main"
+"th_usnjrnl_parser.py" = "theramin_core.core.parsers.usnjrnl.usnjrnl_parser:main"
+"th_shellbags_parser.py" = "theramin_core.core.parsers.shellbags.shellbags_parser:main"
+"th_recyclebin_parser.py" = "theramin_core.core.parsers.recyclebin.recyclebin_parser:main"
+"th_ccm_rua_parser.py" = "theramin_core.core.parsers.wmi.ccm_rua_parser:main"
+"th_webcache_parser.py" = "theramin_core.core.parsers.webcache.webcache:main"
+"th_wmi_persistence_parser.py" = "theramin_core.core.parsers.wmi.wmi_persistence_parser:main"
+"th_pca_parser.py" = "theramin_core.core.parsers.misc_files.pca_parser:main"
+"th_activitiescache_parser.py" = "theramin_core.core.parsers.activitiescache.activitiescache_parser:main"
+"th_srum_parser.py" = "theramin_core.core.parsers.srum.srum_parser:main"
+"th_jumplist_parser.py" = "theramin_core.core.parsers.lnk.jumplist_parser:main"
+"th_recentfilecache_parser.py" = "theramin_core.core.parsers.recentfilecache.recentfilecache_parser:main"
+"th_search_index_parser.py" = "theramin_core.core.parsers.search_index.search_index_parser:main"
+"th_useraccesslog_parser.py" = "theramin_core.core.parsers.useraccesslog.useraccesslog_parser:main"
+"th_sam_parser.py" = "theramin_core.core.parsers.sam.sam_parser:main"
+"th_autostart_parser.py" = "theramin_core.core.parsers.autostart.autostart_parser:main"
+"th_bits_parser.py" = "theramin_core.core.parsers.bits.bits_parser:main"
+"th_lnk_parser.py" = "theramin_core.core.parsers.lnk.lnk2j:main"
+"th_hindsight_parser.py" = "theramin_core.core.parsers.browser.hindsight_browser:main"
+"th_system_config_parser.py" = "theramin_core.core.parsers.registry.system_config_parser:main"
+"th_network_parser.py" = "theramin_core.core.parsers.registry.network_parser:main"
+"th_usb_devices_parser.py" = "theramin_core.core.parsers.registry.usb_devices_parser:main"
+"th_security_policy_parser.py" = "theramin_core.core.parsers.registry.security_policy_parser:main"
+"th_third_party_parser.py" = "theramin_core.core.parsers.registry.third_party_parser:main"
+"th_user_activity_parser.py" = "theramin_core.core.parsers.registry.user_activity_parser:main"
+"th_software_install_parser.py" = "theramin_core.core.parsers.registry.software_install_parser:main"
+"th_usrclass_parser.py" = "theramin_core.core.parsers.registry.usrclass_parser:main"
+"th_other_artifacts_parser.py" = "theramin_core.core.parsers.registry.other_artifacts_parser:main"
+"th_scheduled_tasks_parser.py" = "theramin_core.core.parsers.scheduled_tasks.scheduled_tasks_parser:main"
+"th_applications_parser.py" = "theramin_core.core.parsers.registry.applications_parser:main"
+"th_execution_artifacts_parser.py" = "theramin_core.core.parsers.registry.execution_artifacts_parser:main"
+"th_registry_timeline_parser.py" = "theramin_core.core.parsers.registry.registry_timeline_parser:main"
+"th_cloud_parser.py" = "theramin_core.core.parsers.registry.cloud_parser:main"
+"th_audit_policy_parser.py" = "theramin_core.core.parsers.security.audit_policy_parser:main"
+"th_powershell_history_parser.py" = "theramin_core.core.parsers.misc_files.powershell_history_parser:main"
+"th_ssh_parser.py" = "theramin_core.core.parsers.misc_files.ssh_artifacts_parser:main"
+"th_setupapi_parser.py" = "theramin_core.core.parsers.misc_files.setupapi_log_parser:main"
+"th_hosts_file_parser.py" = "theramin_core.core.parsers.misc_files.hosts_file_parser:main"
+"th_mpdetection_parser.py" = "theramin_core.core.parsers.defender.mpdetection_parser:main"
+"th_rdp_bitmap_cache_parser.py" = "theramin_core.core.parsers.rdp.rdp_bitmap_cache_parser:main"
+"th_appx_parser.py" = "theramin_core.core.parsers.appx.appx_parser:main"
+"th_artifact_copy.py" = "theramin_core.core.artifact_copy:main"
+"th_volume_letters.py" = "theramin_core.core.volume_letters:main"
+"th_eventtranscript_parser.py" = "theramin_core.core.parsers.eventtranscript.eventtranscript_parser:main"
+"th_web_roots_parser.py" = "theramin_core.core.parsers.webserver.web_roots_parser:main"
+"th_group_policy_parser.py" = "theramin_core.core.parsers.group_policy.group_policy_parser:main"
+"th_dns_server_parser.py" = "theramin_core.core.parsers.registry.dns_server_parser:main"
+"th_adcs_parser.py" = "theramin_core.core.parsers.adcs.adcs_parser:main"
+"th_iis_log_parser.py" = "theramin_core.core.parsers.webserver.iis_log_parser:main"
+"th_log_profile.py" = "theramin_core.core.parsers.netlogs.log_profile:main"
+"th_log_load.py" = "theramin_core.core.parsers.netlogs.log_load:main"
+"th_linux_system_parser.py" = "theramin_core.core.parsers.linux.linux_system_parser:main"
+"th_utmp_parser.py" = "theramin_core.core.parsers.linux.utmp_parser:main"
+"th_linux_persistence_parser.py" = "theramin_core.core.parsers.linux.linux_persistence_parser:main"
+"th_shell_history_parser.py" = "theramin_core.core.parsers.linux.shell_history_parser:main"
+"th_linux_live_parser.py" = "theramin_core.core.parsers.linux.linux_live_parser:main"
+"th_bodyfile_parser.py" = "theramin_core.core.parsers.linux.bodyfile_parser:main"
+"th_journal_parser.py" = "theramin_core.core.parsers.linux.journal_parser:main"
+"th_memprocfs_parser.py" = "theramin_core.core.parsers.memory.memprocfs_parser:main"
+"th_thor_parser.py" = "theramin_core.core.parsers.thor.thor_parser:main"
+"th_pdb_symbols_parser.py" = "theramin_core.core.parsers.memory.pdb_symbols_parser:main"
+"th_normalize.py" = "theramin_core.core.normalize:main"
+"th_duckdb.py" = "theramin_core.core.duckdb_ingest:main"
+"th_postprocess.py" = "theramin_core.core.postprocess:main"
+"th_source_detect.py" = "theramin_core.core.source_detect:main"
+"th_clickhouse.py" = "theramin_core.core.clickhouse_search:main"
+"th_case_report.py" = "theramin_core.core.case_report:main"
+"th_case_info.py" = "theramin_core.core.case_info:main"
+"th_case_bundle.py" = "theramin_core.core.case_bundle:main"
+"th_case_query.py" = "theramin_core.core.case_query:main"
+"th_llm_config.py" = "theramin_core.core.llm_config:main"
+"th_join.py" = "theramin_core.core.cluster_join:main"
+"th_case_mcp.py" = "theramin_core.core.case_mcp:main"
+"th_case_ask_eval.py" = "theramin_core.core.case_ask_eval:main"
+"th_case_playbook.py" = "theramin_core.core.case_playbook:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["theramin_core*"]
+
+[tool.setuptools.package-data]
+"theramin_core.core" = ["reference/*.json", "reference/*.toml", "reference/queries/*.sql", "reference/keywords/*.txt", "reference/evals/*.toml", "reference/dfir-scripts/*", "reference/lolbas/*", "reference/gtfobins/*", "reference/sigma/*", "reference/rkhunter/*",
+                       "reference/dfir-scripts/*/*"]
+"theramin_core.core.case_report" = ["page/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

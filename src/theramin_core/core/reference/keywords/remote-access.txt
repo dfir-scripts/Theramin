@@ -1,0 +1,44 @@
+# title: Remote access and RMM tools
+# description: Remote desktop and remote monitoring/management tools, legitimate products intruders install for access that survives a password reset.
+anydesk
+teamviewer
+screenconnect
+connectwise
+ScreenConnect.ClientService
+AteraAgent
+splashtop
+ninjarmm
+ninjaone
+meshagent
+meshcentral
+rustdesk
+logmein
+gotoassist
+kaseya
+zoho assist
+zohoassist
+remoteutilities
+remote utilities
+rutserv
+radmin.exe
+ammyy
+supremo
+netsupport
+client32.exe
+dameware
+tightvnc
+ultravnc
+realvnc
+tvnserver
+winvnc
+pcanywhere
+bomgar
+beyondtrust
+level.io/
+tactical rmm
+tacticalrmm
+simplehelp
+chrome remote desktop
+remoting_host
+action1_agent
+rserver3.exe

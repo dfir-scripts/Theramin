@@ -1,0 +1,420 @@
+{
+ "T1547": {
+  "name": "Boot or Logon Autostart Execution",
+  "tactic": [
+   "TA0003",
+   "TA0004"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1547/",
+  "sub": {
+   "T1547.001": {
+    "name": "Registry Run Keys / Startup Folder",
+    "url": "https://attack.mitre.org/techniques/T1547/001/"
+   },
+   "T1547.002": {
+    "name": "Authentication Package",
+    "url": "https://attack.mitre.org/techniques/T1547/002/"
+   },
+   "T1547.003": {
+    "name": "Time Providers",
+    "url": "https://attack.mitre.org/techniques/T1547/003/"
+   },
+   "T1547.004": {
+    "name": "Winlogon Helper DLL",
+    "url": "https://attack.mitre.org/techniques/T1547/004/"
+   },
+   "T1547.005": {
+    "name": "Security Support Provider",
+    "url": "https://attack.mitre.org/techniques/T1547/005/"
+   },
+   "T1547.008": {
+    "name": "LSASS Driver",
+    "url": "https://attack.mitre.org/techniques/T1547/008/"
+   },
+   "T1547.010": {
+    "name": "Port Monitors",
+    "url": "https://attack.mitre.org/techniques/T1547/010/"
+   },
+   "T1547.012": {
+    "name": "Print Processors",
+    "url": "https://attack.mitre.org/techniques/T1547/012/"
+   },
+   "T1547.014": {
+    "name": "Active Setup",
+    "url": "https://attack.mitre.org/techniques/T1547/014/"
+   }
+  }
+ },
+ "T1543": {
+  "name": "Create or Modify System Process",
+  "tactic": [
+   "TA0003",
+   "TA0004"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1543/",
+  "sub": {
+   "T1543.003": {
+    "name": "Windows Service",
+    "url": "https://attack.mitre.org/techniques/T1543/003/"
+   }
+  }
+ },
+ "T1546": {
+  "name": "Event Triggered Execution",
+  "tactic": [
+   "TA0003",
+   "TA0004"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1546/",
+  "sub": {
+   "T1546.001": {
+    "name": "Change Default File Association",
+    "url": "https://attack.mitre.org/techniques/T1546/001/"
+   },
+   "T1546.002": {
+    "name": "Screensaver",
+    "url": "https://attack.mitre.org/techniques/T1546/002/"
+   },
+   "T1546.003": {
+    "name": "Windows Management Instrumentation Event Subscription",
+    "url": "https://attack.mitre.org/techniques/T1546/003/"
+   },
+   "T1546.007": {
+    "name": "Netsh Helper DLL",
+    "url": "https://attack.mitre.org/techniques/T1546/007/"
+   },
+   "T1546.008": {
+    "name": "Accessibility Features",
+    "url": "https://attack.mitre.org/techniques/T1546/008/"
+   },
+   "T1546.009": {
+    "name": "AppCert DLLs",
+    "url": "https://attack.mitre.org/techniques/T1546/009/"
+   },
+   "T1546.010": {
+    "name": "AppInit DLLs",
+    "url": "https://attack.mitre.org/techniques/T1546/010/"
+   },
+   "T1546.011": {
+    "name": "Application Shimming",
+    "url": "https://attack.mitre.org/techniques/T1546/011/"
+   },
+   "T1546.012": {
+    "name": "Image File Execution Options Injection",
+    "url": "https://attack.mitre.org/techniques/T1546/012/"
+   },
+   "T1546.015": {
+    "name": "Component Object Model Hijacking",
+    "url": "https://attack.mitre.org/techniques/T1546/015/"
+   }
+  }
+ },
+ "T1053": {
+  "name": "Scheduled Task/Job",
+  "tactic": [
+   "TA0002",
+   "TA0003",
+   "TA0004"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1053/",
+  "sub": {
+   "T1053.005": {
+    "name": "Scheduled Task",
+    "url": "https://attack.mitre.org/techniques/T1053/005/"
+   }
+  }
+ },
+ "T1574": {
+  "name": "Hijack Execution Flow",
+  "tactic": [
+   "TA0003",
+   "TA0004",
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1574/",
+  "sub": {
+   "T1574.001": {
+    "name": "DLL Search Order Hijacking",
+    "url": "https://attack.mitre.org/techniques/T1574/001/"
+   },
+   "T1574.002": {
+    "name": "DLL Side-Loading",
+    "url": "https://attack.mitre.org/techniques/T1574/002/"
+   },
+   "T1574.011": {
+    "name": "Services Registry Permissions Weakness",
+    "url": "https://attack.mitre.org/techniques/T1574/011/"
+   },
+   "T1574.012": {
+    "name": "COR_PROFILER",
+    "url": "https://attack.mitre.org/techniques/T1574/012/"
+   }
+  }
+ },
+ "T1037": {
+  "name": "Boot or Logon Initialization Scripts",
+  "tactic": [
+   "TA0003",
+   "TA0004"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1037/",
+  "sub": {
+   "T1037.001": {
+    "name": "Logon Script (Windows)",
+    "url": "https://attack.mitre.org/techniques/T1037/001/"
+   }
+  }
+ },
+ "T1112": {
+  "name": "Modify Registry",
+  "tactic": [
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1112/",
+  "sub": {}
+ },
+ "T1562": {
+  "name": "Impair Defenses",
+  "tactic": [
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1562/",
+  "sub": {
+   "T1562.001": {
+    "name": "Disable or Modify Tools",
+    "url": "https://attack.mitre.org/techniques/T1562/001/"
+   },
+   "T1562.002": {
+    "name": "Disable Windows Event Logging",
+    "url": "https://attack.mitre.org/techniques/T1562/002/"
+   },
+   "T1562.004": {
+    "name": "Disable or Modify System Firewall",
+    "url": "https://attack.mitre.org/techniques/T1562/004/"
+   }
+  }
+ },
+ "T1548": {
+  "name": "Abuse Elevation Control Mechanism",
+  "tactic": [
+   "TA0004",
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1548/",
+  "sub": {
+   "T1548.002": {
+    "name": "Bypass User Account Control",
+    "url": "https://attack.mitre.org/techniques/T1548/002/"
+   }
+  }
+ },
+ "T1070": {
+  "name": "Indicator Removal",
+  "tactic": [
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1070/",
+  "sub": {
+   "T1070.001": {
+    "name": "Clear Windows Event Logs",
+    "url": "https://attack.mitre.org/techniques/T1070/001/"
+   }
+  }
+ },
+ "T1027": {
+  "name": "Obfuscated Files or Information",
+  "tactic": [
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1027/",
+  "sub": {
+   "T1027.013": {
+    "name": "Encrypted/Encoded File",
+    "url": "https://attack.mitre.org/techniques/T1027/013/"
+   }
+  }
+ },
+ "T1003": {
+  "name": "OS Credential Dumping",
+  "tactic": [
+   "TA0006"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1003/",
+  "sub": {
+   "T1003.001": {
+    "name": "LSASS Memory",
+    "url": "https://attack.mitre.org/techniques/T1003/001/"
+   },
+   "T1003.002": {
+    "name": "Security Account Manager",
+    "url": "https://attack.mitre.org/techniques/T1003/002/"
+   },
+   "T1003.004": {
+    "name": "LSA Secrets",
+    "url": "https://attack.mitre.org/techniques/T1003/004/"
+   },
+   "T1003.005": {
+    "name": "Cached Domain Credentials",
+    "url": "https://attack.mitre.org/techniques/T1003/005/"
+   }
+  }
+ },
+ "T1552": {
+  "name": "Unsecured Credentials",
+  "tactic": [
+   "TA0006"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1552/",
+  "sub": {
+   "T1552.002": {
+    "name": "Credentials in Registry",
+    "url": "https://attack.mitre.org/techniques/T1552/002/"
+   }
+  }
+ },
+ "T1012": {
+  "name": "Query Registry",
+  "tactic": [
+   "TA0007"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1012/",
+  "sub": {}
+ },
+ "T1082": {
+  "name": "System Information Discovery",
+  "tactic": [
+   "TA0007"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1082/",
+  "sub": {}
+ },
+ "T1057": {
+  "name": "Process Discovery",
+  "tactic": [
+   "TA0007"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1057/",
+  "sub": {}
+ },
+ "T1033": {
+  "name": "System Owner/User Discovery",
+  "tactic": [
+   "TA0007"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1033/",
+  "sub": {}
+ },
+ "T1518": {
+  "name": "Software Discovery",
+  "tactic": [
+   "TA0007"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1518/",
+  "sub": {
+   "T1518.001": {
+    "name": "Security Software Discovery",
+    "url": "https://attack.mitre.org/techniques/T1518/001/"
+   }
+  }
+ },
+ "T1614": {
+  "name": "System Location Discovery",
+  "tactic": [
+   "TA0007"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1614/",
+  "sub": {
+   "T1614.001": {
+    "name": "System Language Discovery",
+    "url": "https://attack.mitre.org/techniques/T1614/001/"
+   }
+  }
+ },
+ "T1021": {
+  "name": "Remote Services",
+  "tactic": [
+   "TA0008"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1021/",
+  "sub": {
+   "T1021.001": {
+    "name": "Remote Desktop Protocol",
+    "url": "https://attack.mitre.org/techniques/T1021/001/"
+   }
+  }
+ },
+ "T1005": {
+  "name": "Data from Local System",
+  "tactic": [
+   "TA0009"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1005/",
+  "sub": {}
+ },
+ "T1219": {
+  "name": "Remote Access Software",
+  "tactic": [
+   "TA0011"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1219/",
+  "sub": {}
+ },
+ "T1059": {
+  "name": "Command and Scripting Interpreter",
+  "tactic": [
+   "TA0002"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1059/",
+  "sub": {
+   "T1059.001": {
+    "name": "PowerShell",
+    "url": "https://attack.mitre.org/techniques/T1059/001/"
+   },
+   "T1059.003": {
+    "name": "Windows Command Shell",
+    "url": "https://attack.mitre.org/techniques/T1059/003/"
+   }
+  }
+ },
+ "T1197": {
+  "name": "BITS Jobs",
+  "tactic": [
+   "TA0003",
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1197/",
+  "sub": {}
+ },
+ "T1078": {
+  "name": "Valid Accounts",
+  "tactic": [
+   "TA0001",
+   "TA0003",
+   "TA0004",
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1078/",
+  "sub": {
+   "T1078.003": {
+    "name": "Local Accounts",
+    "url": "https://attack.mitre.org/techniques/T1078/003/"
+   }
+  }
+ },
+ "T1202": {
+  "name": "Indirect Command Execution",
+  "tactic": [
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1202/",
+  "sub": {}
+ },
+ "T1218": {
+  "name": "System Binary Proxy Execution",
+  "tactic": [
+   "TA0005"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1218/",
+  "sub": {}
+ }
+}

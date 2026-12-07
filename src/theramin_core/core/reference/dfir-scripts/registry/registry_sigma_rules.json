@@ -1,0 +1,1957 @@
+{
+ "c80e66d8-1780-48a9-b412-46663fd21ac0": {
+  "sigma_id": "c80e66d8-1780-48a9-b412-46663fd21ac0",
+  "title": "Suspicious Autorun Registry Modified via WMI",
+  "level": "high",
+  "description": "Detects suspicious activity where the WMIC process is used to create an autorun registry entry via reg.exe, which is often indicative of persistence mechanisms employed by malware.",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2025-02-17",
+  "modified": "",
+  "technique_ids": [
+   "T1547.001",
+   "T1047"
+  ],
+  "tactic_tags": [
+   "execution",
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_execution_* and (selection_suspicious_paths_1 or (all\\n  of selection_suspicious_paths_user_*))\\nselection_execution_cmd:\\n  CommandLine|contains:\\n  - \\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\n  - \\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run\\n  - \\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run\\n  CommandLine|contains|all:\\n  - reg\\n  - ' add '\\nselection_execution_img:\\n- Image|endswith: \\wmic.exe\\n- OriginalFileName: wmic.exe\\n- ParentImage|endswith: \\wmiprvse.exe\\nselection_suspicious_paths_1:\\n  CommandLine|contains:\\n  - :\\Perflogs\\n  - :\\ProgramData'\\n  - :\\Windows\\Temp\\n  - :\\Temp\\n  - \\AppData\\Local\\Temp\\n  - \\AppData\\Roaming\\n  - :\\$Recycle.bin\\n  - :\\Users\\Default\\n  - :\\Users\\public\\n  - '%temp%'\\n  - '%tmp%'\\n  - '%Public%'\\n  - '%AppData%'\\nselection_suspicious_paths_user_1:\\n  CommandLine|contains: :\\Users\\\\nselection_suspicious_paths_user_2:\\n  CommandLine|contains:\\n  - \\Favorites\\n  - \\Favourites\\n  - \\Contacts\\n  - \\Music\\n  - \\Pictures\\n...",
+  "false_positives": [
+   "Legitimate administrative activity or software installations"
+  ],
+  "references": [
+   "Internal Research",
+   "https://github.com/HackTricks-wiki/hacktricks/blob/e4c7b21b8f36c97c35b7c622732b38a189ce18f7/src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_autorun_registry_modified_via_wmic.yml",
+  "filename": "proc_creation_win_autorun_registry_modified_via_wmic.yml"
+ },
+ "8f3ab69a-aa22-4943-aa58-e0a52fdf6818": {
+  "sigma_id": "8f3ab69a-aa22-4943-aa58-e0a52fdf6818",
+  "title": "User Shell Folders Registry Modification via CommandLine",
+  "level": "high",
+  "description": "Detects modifications to User Shell Folders registry values via reg.exe or PowerShell, which could indicate persistence attempts.\\nAttackers may modify User Shell Folders registry values to point to malicious executables or scripts that will be executed during startup.\\nThis technique is often used to maintain persistence on a compromised system by ensuring that malicious payloads are executed automatically.",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2026-01-05",
+  "modified": "",
+  "technique_ids": [
+   "T1547.001",
+   "T1112"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_*\\nselection_cli_action:\\n  CommandLine|contains:\\n  - ' add '\\n  - New-ItemProperty\\n  - Set-ItemProperty\\n  - 'si '\\nselection_cli_paths_root:\\n  CommandLine|contains:\\n  - \\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders\\n  - \\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\\nselection_cli_paths_suffix:\\n  CommandLine|contains: Startup\\nselection_img:\\n- Image|endswith:\\n  - \\powershell.exe\\n  - \\pwsh.exe\\n  - \\reg.exe\\n- OriginalFileName:\\n  - powershell.exe\\n  - pwsh.dll\\n  - reg.exe",
+  "false_positives": [
+   "Usage of reg.exe or PowerShell to modify User Shell Folders for legitimate purposes; but rare."
+  ],
+  "references": [
+   "https://www.welivesecurity.com/en/eset-research/muddywater-snakes-riverbank/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_user_shell_folders_registry_modification.yml",
+  "filename": "proc_creation_win_user_shell_folders_registry_modification.yml"
+ },
+ "f663a6d9-9d1b-49b8-b2b1-0637914d199a": {
+  "sigma_id": "f663a6d9-9d1b-49b8-b2b1-0637914d199a",
+  "title": "Narrator's Feedback-Hub Persistence",
+  "level": "high",
+  "description": "Detects abusing Windows 10 Narrator's Feedback-Hub",
+  "author": "Dmitriy Lifanov, oscd.community",
+  "date": "2019-10-25",
+  "modified": "2022-03-26",
+  "technique_ids": [
+   "T1547.001"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: 1 of selection*\\nselection1:\\n  EventType: DeleteValue\\n  TargetObject|endswith: \\AppXypsaf9f1qserqevf0sws76dx4k9a5206\\Shell\\open\\command\\DelegateExecute\\nselection2:\\n  TargetObject|endswith: \\AppXypsaf9f1qserqevf0sws76dx4k9a5206\\Shell\\open\\command\\(Default)",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://giuliocomi.blogspot.com/2019/10/abusing-windows-10-narrators-feedback.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_narrator_feedback_persistance.yml",
+  "filename": "registry_event_narrator_feedback_persistance.yml"
+ },
+ "790317c0-0a36-4a6a-a105-6e576bf99a14": {
+  "sigma_id": "790317c0-0a36-4a6a-a105-6e576bf99a14",
+  "title": "COM Object Hijacking Via Modification Of Default System CLSID Default Value",
+  "level": "high",
+  "description": "Detects potential COM object hijacking via modification of default system CLSID.",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2024-07-16",
+  "modified": "2025-11-10",
+  "technique_ids": [
+   "T1546.015"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_target_* and 1 of selection_susp_location_*\\nselection_susp_location_1:\\n  Details|contains:\\n  - :\\Perflogs\\\\n  - \\AppData\\Local\\\\n  - \\Desktop\\\\n  - \\Downloads\\\\n  - \\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\\\n  - \\System32\\spool\\drivers\\color\\\\n  - \\Temporary Internet\\n  - \\Users\\Public\\\\n  - \\Windows\\Temp\\\\n  - '%appdata%'\\n  - '%temp%'\\n  - '%tmp%'\\nselection_susp_location_2:\\n- Details|contains|all:\\n  - :\\Users\\\\n  - \\Favorites\\\\n- Details|contains|all:\\n  - :\\Users\\\\n  - \\Favourites\\\\n- Details|contains|all:\\n  - :\\Users\\\\n  - \\Contacts\\\\n- Details|contains|all:\\n  - :\\Users\\\\n  - \\Pictures\\\\nselection_target_builtin_clsid:\\n  TargetObject|contains:\\n  - \\{1f486a52-3cb1-48fd-8f50-b8dc300d9f9d}\\\\n  - \\{2155fee3-2419-4373-b102-6843707eb41f}\\\\n  - \\{4590f811-1d3a-11d0-891f-00aa004b2e24}\\\\n  - \\{4de225bf-cf59-4cfc-85f7-68b90f185355}\\\\n  - \\{ddc05a5a-351a-4e06-8eaf-54ec1bc2dcea}\\\\n  - \\{F56F6FDD-AA9D-4618-A949-C1B91AF43B1A}\\\\n  - \\{F82B4EF1-93A9-4DDE-8015-F7950A1A6E31}\\\\n  - \\{784959...",
+  "false_positives": [
+   "Unlikely"
+  ],
+  "references": [
+   "https://www.microsoft.com/security/blog/2022/07/27/untangling-knotweed-european-private-sector-offensive-actor-using-0-day-exploits/ (idea)",
+   "https://unit42.paloaltonetworks.com/snipbot-romcom-malware-variant/",
+   "https://blog.talosintelligence.com/uat-5647-romcom/",
+   "https://global.ptsecurity.com/analytics/pt-esc-threat-intelligence/darkhotel-a-cluster-of-groups-united-by-common-techniques",
+   "https://threatbook.io/blog/Analysis-of-APT-C-60-Attack-on-South-Korea"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_persistence_com_hijacking_builtin.yml",
+  "filename": "registry_set_persistence_com_hijacking_builtin.yml"
+ },
+ "243380fa-11eb-4141-af92-e14925e77c1b": {
+  "sigma_id": "243380fa-11eb-4141-af92-e14925e77c1b",
+  "title": "Potential PSFactoryBuffer COM Hijacking",
+  "level": "high",
+  "description": "Detects changes to the PSFactory COM InProcServer32 registry. This technique was used by RomCom to create persistence storing a malicious DLL.",
+  "author": "BlackBerry Threat Research and Intelligence Team - @Joseliyo_Jstnk",
+  "date": "2023-06-07",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1546.015"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not filter_main\\nfilter_main:\\n  Details:\\n  - '%windir%\\System32\\ActXPrxy.dll'\\n  - C:\\Windows\\System32\\ActXPrxy.dll\\nselection:\\n  TargetObject|endswith: \\CLSID\\{c90250f3-4d7d-4991-9b69-a5c5bc1c2ae6}\\InProcServer32\\(Default)",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://blogs.blackberry.com/en/2023/06/romcom-resurfaces-targeting-ukraine",
+   "https://strontic.github.io/xcyclopedia/library/clsid_C90250F3-4D7D-4991-9B69-A5C5BC1C2AE6.html",
+   "https://www.virustotal.com/gui/file/6d3ab9e729bb03ae8ae3fcd824474c5052a165de6cb4c27334969a542c7b261d/detection",
+   "https://www.trendmicro.com/en_us/research/23/e/void-rabisu-s-use-of-romcom-backdoor-shows-a-growing-shift-in-th.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_persistence_comhijack_psfactorybuffer.yml",
+  "filename": "registry_set_persistence_comhijack_psfactorybuffer.yml"
+ },
+ "df4dc653-1029-47ba-8231-3c44238cc0ae": {
+  "sigma_id": "df4dc653-1029-47ba-8231-3c44238cc0ae",
+  "title": "Potential Persistence Using DebugPath",
+  "level": "medium",
+  "description": "Detects potential persistence using Appx DebugPath",
+  "author": "frack113",
+  "date": "2022-07-27",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1546.015"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: 1 of selection_*\\nselection_debug:\\n  TargetObject|contains: Classes\\ActivatableClasses\\Package\\Microsoft.\\n  TargetObject|endswith: \\DebugPath\\nselection_default:\\n  TargetObject|contains: \\Software\\Microsoft\\Windows\\CurrentVersion\\PackagedAppXDebug\\Microsoft.\\n  TargetObject|endswith: \\(Default)",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://oddvar.moe/2018/09/06/persistence-using-universal-windows-platform-apps-appx/",
+   "https://github.com/rootm0s/WinPwnage"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_persistence_appx_debugger.yml",
+  "filename": "registry_set_persistence_appx_debugger.yml"
+ },
+ "6aa1d992-5925-4e9f-a49b-845e51d1de01": {
+  "sigma_id": "6aa1d992-5925-4e9f-a49b-845e51d1de01",
+  "title": "New DLL Added to AppCertDlls Registry Key",
+  "level": "medium",
+  "description": "Dynamic-link libraries (DLLs) that are specified in the AppCertDLLs value in the Registry key can be abused to obtain persistence and privilege escalation\\nby causing a malicious DLL to be loaded and run in the context of separate processes on the computer.",
+  "author": "Ilyas Ochkov, oscd.community",
+  "date": "2019-10-25",
+  "modified": "2021-11-27",
+  "technique_ids": [
+   "T1546.009"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n- TargetObject: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\AppCertDlls\\n- NewName: HKLM\\SYSTEM\\CurentControlSet\\Control\\Session Manager\\AppCertDlls",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "http://www.hexacorn.com/blog/2013/01/19/beyond-good-ol-run-key-part-3/",
+   "https://eqllib.readthedocs.io/en/latest/analytics/14f90406-10a0-4d36-a672-31cabe149f2f.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_new_dll_added_to_appcertdlls_registry_key.yml",
+  "filename": "registry_event_new_dll_added_to_appcertdlls_registry_key.yml"
+ },
+ "046218bd-e0d8-4113-a3c3-895a12b2b298": {
+  "sigma_id": "046218bd-e0d8-4113-a3c3-895a12b2b298",
+  "title": "Session Manager Autorun Keys Modification",
+  "level": "medium",
+  "description": "Detects modification of autostart extensibility point (ASEP) in registry.",
+  "author": "Victor Sergeev, Daniil Yugoslavskiy, Gleb Sukhodolskiy, Timur Zinniatullin, oscd.community, Tim Shelton, frack113 (split)",
+  "date": "2019-10-25",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1547.001",
+   "T1546.009"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: session_manager_base and session_manager and not filter\\nfilter:\\n  Details: (Empty)\\nsession_manager:\\n  TargetObject|contains:\\n  - \\SetupExecute\\n  - \\S0InitialCommand\\n  - \\KnownDlls\\n  - \\Execute\\n  - \\BootExecute\\n  - \\AppCertDlls\\nsession_manager_base:\\n  TargetObject|contains: \\System\\CurrentControlSet\\Control\\Session Manager",
+  "false_positives": [
+   "Legitimate software automatically (mostly, during installation) sets up autorun keys for legitimate reason",
+   "Legitimate administrator sets up autorun keys for legitimate reason"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1547.001/T1547.001.md",
+   "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
+   "https://gist.github.com/GlebSukhodolskiy/0fc5fa5f482903064b448890db1eaf9d"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_session_manager.yml",
+  "filename": "registry_set_asep_reg_keys_modification_session_manager.yml"
+ },
+ "4f84b697-c9ed-4420-8ab5-e09af5b2345d": {
+  "sigma_id": "4f84b697-c9ed-4420-8ab5-e09af5b2345d",
+  "title": "New DLL Added to AppInit_DLLs Registry Key",
+  "level": "medium",
+  "description": "DLLs that are specified in the AppInit_DLLs value in the Registry key HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows are loaded by user32.dll into every process that loads user32.dll",
+  "author": "Ilyas Ochkov, oscd.community, Tim Shelton",
+  "date": "2019-10-25",
+  "modified": "2022-12-25",
+  "technique_ids": [
+   "T1546.010"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not filter\\nfilter:\\n  Details: (Empty)\\nselection:\\n- TargetObject|endswith:\\n  - \\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows\\AppInit_Dlls\\n  - \\SOFTWARE\\Wow6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Windows\\AppInit_Dlls\\n- NewName|endswith:\\n  - \\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows\\AppInit_Dlls\\n  - \\SOFTWARE\\Wow6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Windows\\AppInit_Dlls",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://eqllib.readthedocs.io/en/latest/analytics/822dc4c5-b355-4df8-bd37-29c458997b8f.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_new_dll_added_to_appinit_dlls_registry_key.yml",
+  "filename": "registry_event_new_dll_added_to_appinit_dlls_registry_key.yml"
+ },
+ "707e097c-e20f-4f67-8807-1f72ff4500d6": {
+  "sigma_id": "707e097c-e20f-4f67-8807-1f72ff4500d6",
+  "title": "Potential Persistence Via App Paths Default Property",
+  "level": "high",
+  "description": "Detects changes to the \"Default\" property for keys located in the \\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\ registry. Which might be used as a method of persistence\\nThe entries found under App Paths are used primarily for the following purposes.\\nFirst, to map an application's executable file name to that file's fully qualified path.\\nSecond, to prepend information to the PATH environment variable on a per-application, per-process basis.",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2022-08-10",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1546.012"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Details|contains:\\n  - \\Users\\Public\\n  - \\AppData\\Local\\Temp\\\\n  - \\Windows\\Temp\\\\n  - \\Desktop\\\\n  - \\Downloads\\\\n  - '%temp%'\\n  - '%tmp%'\\n  - iex\\n  - Invoke-\\n  - rundll32\\n  - regsvr32\\n  - mshta\\n  - cscript\\n  - wscript\\n  - .bat\\n  - .hta\\n  - .dll\\n  - .ps1\\n  TargetObject|contains: \\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\n  TargetObject|endswith:\\n  - (Default)\\n  - Path",
+  "false_positives": [
+   "Legitimate applications registering their binary from on of the suspicious locations mentioned above (tune it)"
+  ],
+  "references": [
+   "https://www.hexacorn.com/blog/2013/01/19/beyond-good-ol-run-key-part-3/",
+   "https://learn.microsoft.com/en-us/windows/win32/shell/app-registration"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_persistence_app_paths.yml",
+  "filename": "registry_set_persistence_app_paths.yml"
+ },
+ "36803969-5421-41ec-b92f-8500f79c23b0": {
+  "sigma_id": "36803969-5421-41ec-b92f-8500f79c23b0",
+  "title": "Potential Persistence Via GlobalFlags",
+  "level": "high",
+  "description": "Detects registry persistence technique using the GlobalFlags and SilentProcessExit keys",
+  "author": "Karneades, Jonhnathan Ribeiro, Florian Roth",
+  "date": "2018-04-11",
+  "modified": "2023-06-05",
+  "technique_ids": [
+   "T1546.012"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: 1 of selection_*\\nselection_global_flag:\\n  TargetObject|contains|all:\\n  - \\Microsoft\\Windows NT\\CurrentVersion\\\\n  - \\Image File Execution Options\\\\n  - \\GlobalFlag\\nselection_silent_process:\\n  TargetObject|contains:\\n  - \\ReportingMode\\n  - \\MonitorProcess\\n  TargetObject|contains|all:\\n  - \\Microsoft\\Windows NT\\CurrentVersion\\\\n  - \\SilentProcessExit\\",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://oddvar.moe/2018/04/10/persistence-using-globalflags-in-image-file-execution-options-hidden-from-autoruns-exe/",
+   "https://www.deepinstinct.com/2021/02/16/lsass-memory-dumps-are-stealthier-than-ever-before-part-2/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_persistence_globalflags.yml",
+  "filename": "registry_set_persistence_globalflags.yml"
+ },
+ "bbf59793-6efb-4fa1-95ca-a7d288e52c88": {
+  "sigma_id": "bbf59793-6efb-4fa1-95ca-a7d288e52c88",
+  "title": "Winlogon Notify Key Logon Persistence",
+  "level": "high",
+  "description": "Adversaries may abuse features of Winlogon to execute DLLs and/or executables when a user logs in.\\nWinlogon.exe is a Windows component responsible for actions at logon/logoff as well as the secure attention sequence (SAS) triggered by Ctrl-Alt-Delete.",
+  "author": "frack113",
+  "date": "2021-12-30",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1547.004"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Details|endswith: .dll\\n  TargetObject|endswith: \\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Notify\\logon",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1547.004/T1547.004.md#atomic-test-3---winlogon-notify-key-logon-persistence---powershell"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_winlogon_notify_key.yml",
+  "filename": "registry_set_winlogon_notify_key.yml"
+ },
+ "0d5675be-bc88-4172-86d3-1e96a4476536": {
+  "sigma_id": "0d5675be-bc88-4172-86d3-1e96a4476536",
+  "title": "Potential Tampering With RDP Related Registry Keys Via Reg.EXE",
+  "level": "high",
+  "description": "Detects the execution of \"reg.exe\" for enabling/disabling the RDP service on the host by tampering with the 'CurrentControlSet\\Control\\Terminal Server' values",
+  "author": "pH-T (Nextron Systems), @Kostastsale, TheDFIRReport",
+  "date": "2022-02-12",
+  "modified": "2025-11-22",
+  "technique_ids": [
+   "T1021.001",
+   "T1112"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_main_* and 1 of selection_values_* and not 1 of filter_main_*\\nfilter_main_values_tls:\\n  CommandLine|contains|all:\\n  - SecurityLayer\\n  - '02'\\nselection_main_cli:\\n  CommandLine|contains|all:\\n  - ' add '\\n  - \\CurrentControlSet\\Control\\Terminal Server\\n  - REG_DWORD\\n  - ' /f'\\nselection_main_img:\\n- Image|endswith: \\reg.exe\\n- OriginalFileName: reg.exe\\nselection_values_1:\\n  CommandLine|contains|all:\\n  - Licensing Core\\n  - EnableConcurrentSessions\\nselection_values_2:\\n  CommandLine|contains:\\n  - AllowTSConnections\\n  - fDenyTSConnections\\n  - fEnableWinStation\\n  - fSingleSessionPerUser\\n  - IdleWinStationPoolCount\\n  - MaxInstanceCount\\n  - SecurityLayer\\n  - TSAdvertise\\n  - TSAppCompat\\n  - TSEnabled\\n  - TSUserEnabled\\n  - WinStations\\RDP-Tcp",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://thedfirreport.com/2022/02/21/qbot-and-zerologon-lead-to-full-domain-compromise/",
+   "http://etutorials.org/Microsoft+Products/microsoft+windows+server+2003+terminal+services/Chapter+6+Registry/Registry+Keys+for+Terminal+Services/",
+   "http://woshub.com/rds-shadow-how-to-connect-to-a-user-session-in-windows-server-2012-r2/",
+   "https://admx.help/HKLM/SOFTWARE/Policies/Microsoft/Windows%20NT/Terminal%20Services",
+   "https://bazaar.abuse.ch/sample/6f3aa9362d72e806490a8abce245331030d1ab5ac77e400dd475748236a6cc81/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_reg_rdp_keys_tamper.yml",
+  "filename": "proc_creation_win_reg_rdp_keys_tamper.yml"
+ },
+ "21d856f9-9281-4ded-9377-51a1a6e2a432": {
+  "sigma_id": "21d856f9-9281-4ded-9377-51a1a6e2a432",
+  "title": "Potential Persistence Via Logon Scripts - CommandLine",
+  "level": "high",
+  "description": "Detects the addition of a new LogonScript to the registry value \"UserInitMprLogonScript\" for potential persistence",
+  "author": "Tom Ueltschi (@c_APT_ure)",
+  "date": "2019-01-12",
+  "modified": "2023-06-09",
+  "technique_ids": [
+   "T1037.001"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  CommandLine|contains: UserInitMprLogonScript",
+  "false_positives": [
+   "Legitimate addition of Logon Scripts via the command line by administrators or third party tools"
+  ],
+  "references": [
+   "https://cocomelonc.github.io/persistence/2022/12/09/malware-pers-20.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_registry_logon_script.yml",
+  "filename": "proc_creation_win_registry_logon_script.yml"
+ },
+ "9ace0707-b560-49b8-b6ca-5148b42f39fb": {
+  "sigma_id": "9ace0707-b560-49b8-b6ca-5148b42f39fb",
+  "title": "Potential Persistence Via Logon Scripts - Registry",
+  "level": "medium",
+  "description": "Detects creation of \"UserInitMprLogonScript\" registry value which can be used as a persistence method by malicious actors",
+  "author": "Tom Ueltschi (@c_APT_ure)",
+  "date": "2019-01-12",
+  "modified": "2025-10-26",
+  "technique_ids": [
+   "T1037.001"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|contains: UserInitMprLogonScript",
+  "false_positives": [
+   "Investigate the contents of the \"UserInitMprLogonScript\" value to determine of the added script is legitimate"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1037.001/T1037.001.md"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_persistence_logon_scripts_userinitmprlogonscript.yml",
+  "filename": "registry_set_persistence_logon_scripts_userinitmprlogonscript.yml"
+ },
+ "61a7697c-cb79-42a8-a2ff-5f0cdfae0130": {
+  "sigma_id": "61a7697c-cb79-42a8-a2ff-5f0cdfae0130",
+  "title": "Potential CobaltStrike Service Installations - Registry",
+  "level": "high",
+  "description": "Detects known malicious service installs that appear in cases in which a Cobalt Strike beacon elevates privileges or lateral movement.",
+  "author": "Wojciech Lesicki",
+  "date": "2021-06-29",
+  "modified": "2024-03-25",
+  "technique_ids": [
+   "T1021.002",
+   "T1543.003",
+   "T1569.002"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "execution"
+  ],
+  "detection_yaml": "condition: all of selection_*\\nselection_details:\\n- Details|contains|all:\\n  - ADMIN$\\n  - .exe\\n- Details|contains|all:\\n  - '%COMSPEC%'\\n  - start\\n  - powershell\\nselection_key:\\n- TargetObject|contains: \\System\\CurrentControlSet\\Services\\n- TargetObject|contains|all:\\n  - \\System\\ControlSet\\n  - \\Services",
+  "false_positives": [
+   "Unlikely"
+  ],
+  "references": [
+   "https://www.sans.org/webcasts/tech-tuesday-workshop-cobalt-strike-detection-log-analysis-119395"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_cobaltstrike_service_installs.yml",
+  "filename": "registry_set_cobaltstrike_service_installs.yml"
+ },
+ "38879043-7e1e-47a9-8d46-6bec88e201df": {
+  "sigma_id": "38879043-7e1e-47a9-8d46-6bec88e201df",
+  "title": "Potential Persistence Attempt Via Existing Service Tampering",
+  "level": "medium",
+  "description": "Detects the modification of an existing service in order to execute an arbitrary payload when the service is started or killed as a potential method for persistence.",
+  "author": "Sreeman",
+  "date": "2020-09-29",
+  "modified": "2023-02-04",
+  "technique_ids": [
+   "T1543.003",
+   "T1574.011"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "execution",
+   "stealth"
+  ],
+  "detection_yaml": "condition: selection_sc or all of selection_reg_*\\nselection_reg_ext:\\n  CommandLine|contains:\\n  - .sh\\n  - .exe\\n  - .dll\\n  - .bin$\\n  - .bat\\n  - .cmd\\n  - .js\\n  - .msh$\\n  - .reg$\\n  - .scr\\n  - .ps\\n  - .vb\\n  - .jar\\n  - .pl\\nselection_reg_img:\\n- CommandLine|contains|all:\\n  - 'reg '\\n  - 'add '\\n  - FailureCommand\\n- CommandLine|contains|all:\\n  - 'reg '\\n  - 'add '\\n  - ImagePath\\nselection_sc:\\n- CommandLine|contains|all:\\n  - 'sc '\\n  - 'config '\\n  - binpath=\\n- CommandLine|contains|all:\\n  - 'sc '\\n  - failure\\n  - command=",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://pentestlab.blog/2020/01/22/persistence-modify-existing-service/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_sc_service_tamper_for_persistence.yml",
+  "filename": "proc_creation_win_sc_service_tamper_for_persistence.yml"
+ },
+ "612e47e9-8a59-43a6-b404-f48683f45bd6": {
+  "sigma_id": "612e47e9-8a59-43a6-b404-f48683f45bd6",
+  "title": "ServiceDll Hijack",
+  "level": "medium",
+  "description": "Detects changes to the \"ServiceDLL\" value related to a service in the registry.\\nThis is often used as a method of persistence.",
+  "author": "frack113",
+  "date": "2022-02-04",
+  "modified": "2024-04-03",
+  "technique_ids": [
+   "T1543.003"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not 1 of filter_main_* and not 1 of filter_optional_*\\nfilter_main_domain_controller:\\n  Details: '%%systemroot%%\\system32\\ntdsa.dll'\\n  Image: C:\\Windows\\system32\\lsass.exe\\n  TargetObject|endswith: \\Services\\NTDS\\Parameters\\ServiceDll\\nfilter_main_poqexec:\\n  Image: C:\\Windows\\System32\\poqexec.exe\\nfilter_main_printextensionmanger:\\n  Details: C:\\Windows\\system32\\spool\\drivers\\x64\\3\\PrintConfig.dll\\nfilter_optional_safetica:\\n  Details: C:\\Windows\\System32\\STAgent.dll\\n  Image|endswith: \\regsvr32.exe\\nselection:\\n  TargetObject|contains|all:\\n  - \\System\\\\n  - ControlSet\\n  - \\Services\\\\n  TargetObject|endswith: \\Parameters\\ServiceDll",
+  "false_positives": [
+   "Administrative scripts",
+   "Installation of a service"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1543.003/T1543.003.md#atomic-test-4---tinyturla-backdoor-service-w64time",
+   "https://www.hexacorn.com/blog/2013/09/19/beyond-good-ol-run-key-part-4/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_servicedll_hijack.yml",
+  "filename": "registry_set_servicedll_hijack.yml"
+ },
+ "eeb30123-9fbd-4ee8-aaa0-2e545bbed6dc": {
+  "sigma_id": "eeb30123-9fbd-4ee8-aaa0-2e545bbed6dc",
+  "title": "Security Support Provider (SSP) Added to LSA Configuration",
+  "level": "high",
+  "description": "Detects the addition of a SSP to the registry. Upon a reboot or API call, SSP DLLs gain access to encrypted and plaintext passwords stored in Windows.",
+  "author": "iwillkeepwatch",
+  "date": "2019-01-18",
+  "modified": "2026-03-30",
+  "technique_ids": [
+   "T1547.005"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not 1 of filter_main_*\\nfilter_main_image_null:\\n  Image: null\\nfilter_main_msiexec:\\n  Image:\\n  - C:\\Windows\\system32\\msiexec.exe\\n  - C:\\Windows\\syswow64\\MsiExec.exe\\nselection:\\n  TargetObject|endswith:\\n  - \\Control\\Lsa\\Security Packages\\n  - \\Control\\Lsa\\OSConfig\\Security Packages",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://powersploit.readthedocs.io/en/latest/Persistence/Install-SSP/",
+   "https://github.com/EmpireProject/Empire/blob/08cbd274bef78243d7a8ed6443b8364acd1fc48b/data/module_source/persistence/Install-SSP.ps1#L157"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_ssp_added_lsa_config.yml",
+  "filename": "registry_event_ssp_added_lsa_config.yml"
+ },
+ "674202d0-b22a-4af4-ae5f-2eda1f3da1af": {
+  "sigma_id": "674202d0-b22a-4af4-ae5f-2eda1f3da1af",
+  "title": "Bypass UAC Using Event Viewer",
+  "level": "high",
+  "description": "Bypasses User Account Control using Event Viewer and a relevant Windows Registry modification",
+  "author": "frack113",
+  "date": "2022-01-05",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1547.010"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not filter\\nfilter:\\n  Details|startswith: '%SystemRoot%\\system32\\mmc.exe \"%1\" %'\\nselection:\\n  TargetObject|endswith: _Classes\\mscfile\\shell\\open\\command\\(Default)",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://enigma0x3.net/2016/08/15/fileless-uac-bypass-using-eventvwr-exe-and-registry-hijacking/",
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1548.002/T1548.002.md#atomic-test-1---bypass-uac-using-event-viewer-cmd"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_bypass_uac_using_eventviewer.yml",
+  "filename": "registry_set_bypass_uac_using_eventviewer.yml"
+ },
+ "509e84b9-a71a-40e0-834f-05470369bd1e": {
+  "sigma_id": "509e84b9-a71a-40e0-834f-05470369bd1e",
+  "title": "Default RDP Port Changed to Non Standard Port",
+  "level": "high",
+  "description": "Detects changes to the default RDP port.\\nRemote desktop is a common feature in operating systems. It allows a user to log into a remote system using an interactive session with a graphical user interface.\\nMicrosoft refers to its implementation of the Remote Desktop Protocol (RDP) as Remote Desktop Services (RDS).",
+  "author": "frack113",
+  "date": "2022-01-01",
+  "modified": "2024-03-25",
+  "technique_ids": [
+   "T1547.010"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not 1 of filter_main_*\\nfilter_main_port:\\n  Details: DWORD (0x00000d3d)\\nselection:\\n  TargetObject|endswith: \\Control\\Terminal Server\\WinStations\\RDP-Tcp\\PortNumber",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1021.001/T1021.001.md"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_change_rdp_port.yml",
+  "filename": "registry_set_change_rdp_port.yml"
+ },
+ "944e8941-f6f6-4ee8-ac05-1c224e923c0e": {
+  "sigma_id": "944e8941-f6f6-4ee8-ac05-1c224e923c0e",
+  "title": "Add Port Monitor Persistence in Registry",
+  "level": "medium",
+  "description": "Adversaries may use port monitors to run an attacker supplied DLL during system boot for persistence or privilege escalation.\\nA port monitor can be set through the AddMonitor API call to set a DLL to be loaded at startup.",
+  "author": "frack113",
+  "date": "2021-12-30",
+  "modified": "2024-03-25",
+  "technique_ids": [
+   "T1547.010"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not 1 of filter_optional_*\\nfilter_optional_cutepdf:\\n  Details: cpwmon64_v40.dll\\n  Image: C:\\Windows\\System32\\spoolsv.exe\\n  TargetObject|contains: \\Control\\Print\\Monitors\\CutePDF Writer Monitor v4.0\\Driver\\n  User|contains:\\n  - AUTHORI\\n  - AUTORI\\nfilter_optional_monvnc:\\n  TargetObject|contains: \\Control\\Print\\Monitors\\MONVNC\\Driver\\nfilter_optional_vnc:\\n  TargetObject|contains|all:\\n  - Control\\Print\\Environments\\\\n  - \\Drivers\\\\n  - \\VNC Printer\\nselection:\\n  Details|endswith: .dll\\n  TargetObject|contains: \\Control\\Print\\Monitors\\",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1547.010/T1547.010.md"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_add_port_monitor.yml",
+  "filename": "registry_set_add_port_monitor.yml"
+ },
+ "e7b18879-676e-4a0e-ae18-27039185a8e7": {
+  "sigma_id": "e7b18879-676e-4a0e-ae18-27039185a8e7",
+  "title": "New Netsh Helper DLL Registered From A Suspicious Location",
+  "level": "high",
+  "description": "Detects changes to the Netsh registry key to add a new DLL value that is located on a suspicious location. This change might be an indication of a potential persistence attempt by adding a malicious Netsh helper",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2023-11-28",
+  "modified": "",
+  "technique_ids": [
+   "T1546.007"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection_target and 1 of selection_folders_*\\nselection_folders_1:\\n  Details|contains:\\n  - :\\Perflogs\\\\n  - :\\Users\\Public\\\\n  - :\\Windows\\Temp\\\\n  - \\AppData\\Local\\Temp\\\\n  - \\Temporary Internet\\nselection_folders_2:\\n- Details|contains|all:\\n  - :\\Users\\\\n  - \\Favorites\\\\n- Details|contains|all:\\n  - :\\Users\\\\n  - \\Favourites\\\\n- Details|contains|all:\\n  - :\\Users\\\\n  - \\Contacts\\\\n- Details|contains|all:\\n  - :\\Users\\\\n  - \\Pictures\\\\nselection_target:\\n  TargetObject|contains: \\SOFTWARE\\Microsoft\\NetSh",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://www.ired.team/offensive-security/persistence/t1128-netsh-helper-dll",
+   "https://pentestlab.blog/2019/10/29/persistence-netsh-helper-dll/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_netsh_help_dll_persistence_susp_location.yml",
+  "filename": "registry_set_netsh_help_dll_persistence_susp_location.yml"
+ },
+ "56321594-9087-49d9-bf10-524fe8479452": {
+  "sigma_id": "56321594-9087-49d9-bf10-524fe8479452",
+  "title": "Potential Persistence Via Netsh Helper DLL",
+  "level": "medium",
+  "description": "Detects the execution of netsh with \"add helper\" flag in order to add a custom helper DLL. This technique can be abused to add a malicious helper DLL that can be used as a persistence proxy that gets called when netsh.exe is executed.",
+  "author": "Victor Sergeev, oscd.community",
+  "date": "2019-10-25",
+  "modified": "2023-11-28",
+  "technique_ids": [
+   "T1546.007"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_*\\nselection_cli:\\n  CommandLine|contains|all:\\n  - add\\n  - helper\\nselection_img:\\n- OriginalFileName: netsh.exe\\n- Image|endswith: \\netsh.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1546.007/T1546.007.md",
+   "https://github.com/outflanknl/NetshHelperBeacon",
+   "https://web.archive.org/web/20160928212230/https://www.adaptforward.com/2016/09/using-netshell-to-execute-evil-dlls-and-persist-on-a-host/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_netsh_helper_dll_persistence.yml",
+  "filename": "proc_creation_win_netsh_helper_dll_persistence.yml"
+ },
+ "c90362e0-2df3-4e61-94fe-b37615814cb1": {
+  "sigma_id": "c90362e0-2df3-4e61-94fe-b37615814cb1",
+  "title": "Potential Persistence Via Netsh Helper DLL - Registry",
+  "level": "medium",
+  "description": "Detects changes to the Netsh registry key to add a new DLL value. This change might be an indication of a potential persistence attempt by adding a malicious Netsh helper",
+  "author": "Anish Bogati",
+  "date": "2023-11-28",
+  "modified": "2025-10-08",
+  "technique_ids": [
+   "T1546.007"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not 1 of filter_main_*\\nfilter_main_poqexec:\\n  Details:\\n  - ipmontr.dll\\n  - iasmontr.dll\\n  - ippromon.dll\\n  Image: C:\\Windows\\System32\\poqexec.exe\\nselection:\\n  Details|contains: .dll\\n  TargetObject|contains: \\SOFTWARE\\Microsoft\\NetSh",
+  "false_positives": [
+   "Legitimate helper added by different programs and the OS"
+  ],
+  "references": [
+   "https://www.ired.team/offensive-security/persistence/t1128-netsh-helper-dll",
+   "https://pentestlab.blog/2019/10/29/persistence-netsh-helper-dll/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_netsh_helper_dll_potential_persistence.yml",
+  "filename": "registry_set_netsh_helper_dll_potential_persistence.yml"
+ },
+ "f7f9ab88-7557-4a69-b30e-0a8f91b3a0e7": {
+  "sigma_id": "f7f9ab88-7557-4a69-b30e-0a8f91b3a0e7",
+  "title": "Registry Entries For Azorult Malware",
+  "level": "critical",
+  "description": "Detects the presence of a registry key created during Azorult execution",
+  "author": "Trent Liffick",
+  "date": "2020-05-08",
+  "modified": "2021-11-27",
+  "technique_ids": [
+   "T1112"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "execution"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  EventID:\\n  - 12\\n  - 13\\n  TargetObject|contains: SYSTEM\\\\n  TargetObject|endswith: \\services\\localNETService",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://www.trendmicro.com/vinfo/us/threat-encyclopedia/malware/trojan.win32.azoruit.a"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_mal_azorult.yml",
+  "filename": "registry_event_mal_azorult.yml"
+ },
+ "1a4bd6af-99ac-4466-b5b2-7b72b4a05462": {
+  "sigma_id": "1a4bd6af-99ac-4466-b5b2-7b72b4a05462",
+  "title": "Security Event Logging Disabled via MiniNt Registry Key - Process",
+  "level": "high",
+  "description": "Detects attempts to disable security event logging by adding the `MiniNt` registry key.\\nThis key is used to disable the Windows Event Log service, which collects and stores event logs from the operating system and applications.\\nAdversaries may want to disable this service to prevent logging of security events that could be used to detect their activities.",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2025-04-09",
+  "modified": "",
+  "technique_ids": [
+   "T1685.001",
+   "T1112"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_reg_* or all of selection_powershell_*\\nselection_powershell_cmd1:\\n  CommandLine|contains:\\n  - 'New-Item '\\n  - 'ni '\\nselection_powershell_cmd2:\\n  CommandLine|contains: \\SYSTEM\\CurrentControlSet\\Control\\MiniNt\\nselection_powershell_img:\\n- Image|endswith:\\n  - \\powershell.exe\\n  - \\pwsh.exe\\n  - \\powershell_ise.exe\\n- OriginalFileName:\\n  - PowerShell.EXE\\n  - pwsh.dll\\nselection_reg_cmd:\\n  CommandLine|contains|all:\\n  - ' add '\\n  - \\SYSTEM\\CurrentControlSet\\Control\\MiniNt\\nselection_reg_img:\\n- Image|endswith: \\reg.exe\\n- OriginalFileName: reg.exe",
+  "false_positives": [
+   "Highly Unlikely"
+  ],
+  "references": [
+   "https://www.hackingarticles.in/defense-evasion-windows-event-logging-t1562-002/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_event_logging_disable_via_key_minint.yml",
+  "filename": "proc_creation_win_event_logging_disable_via_key_minint.yml"
+ },
+ "28ac00d6-22d9-4a3c-927f-bbd770104573": {
+  "sigma_id": "28ac00d6-22d9-4a3c-927f-bbd770104573",
+  "title": "RestrictedAdminMode Registry Value Tampering - ProcCreation",
+  "level": "high",
+  "description": "Detects changes to the \"DisableRestrictedAdmin\" registry value in order to disable or enable RestrictedAdmin mode.\\nRestrictedAdmin mode prevents the transmission of reusable credentials to the remote system to which you connect using Remote Desktop.\\nThis prevents your credentials from being harvested during the initial connection process if the remote server has been compromise",
+  "author": "frack113",
+  "date": "2023-01-13",
+  "modified": "2025-08-28",
+  "technique_ids": [
+   "T1112"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  CommandLine|contains|all:\\n  - \\System\\CurrentControlSet\\Control\\Lsa\\n  - DisableRestrictedAdmin",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/a8e3cf63e97b973a25903d3df9fd55da6252e564/atomics/T1112/T1112.md",
+   "https://social.technet.microsoft.com/wiki/contents/articles/32905.remote-desktop-services-enable-restricted-admin-mode.aspx",
+   "https://thedfirreport.com/2022/05/09/seo-poisoning-a-gootloader-story/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_reg_lsa_disable_restricted_admin.yml",
+  "filename": "proc_creation_win_reg_lsa_disable_restricted_admin.yml"
+ },
+ "3268b746-88d8-4cd3-bffc-30077d02c787": {
+  "sigma_id": "3268b746-88d8-4cd3-bffc-30077d02c787",
+  "title": "HackTool - Empire PowerShell UAC Bypass",
+  "level": "critical",
+  "description": "Detects some Empire PowerShell UAC bypass methods",
+  "author": "Ecco",
+  "date": "2019-08-30",
+  "modified": "2023-02-21",
+  "technique_ids": [
+   "T1548.002"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection\\nselection:\\n  CommandLine|contains:\\n  - ' -NoP -NonI -w Hidden -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update)'\\n  - ' -NoP -NonI -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update);'",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/EmpireProject/Empire/blob/e37fb2eef8ff8f5a0a689f1589f424906fe13055/data/module_source/privesc/Invoke-EventVwrBypass.ps1#L64",
+   "https://github.com/EmpireProject/Empire/blob/e37fb2eef8ff8f5a0a689f1589f424906fe13055/data/module_source/privesc/Invoke-FodHelperBypass.ps1#L64"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_empire_powershell_uac_bypass.yml",
+  "filename": "proc_creation_win_hktl_empire_powershell_uac_bypass.yml"
+ },
+ "4ac47ed3-44c2-4b1f-9d51-bf46e8914126": {
+  "sigma_id": "4ac47ed3-44c2-4b1f-9d51-bf46e8914126",
+  "title": "TrustedPath UAC Bypass Pattern",
+  "level": "critical",
+  "description": "Detects indicators of a UAC bypass method by mocking directories",
+  "author": "Florian Roth (Nextron Systems)",
+  "date": "2021-08-27",
+  "modified": "2025-06-17",
+  "technique_ids": [
+   "T1548.002"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection\\nselection:\\n  Image|contains:\\n  - C:\\Windows \\System32\\\\n  - C:\\Windows \\SysWOW64\\",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://medium.com/tenable-techblog/uac-bypass-by-mocking-trusted-directories-24a96675f6e",
+   "https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows",
+   "https://github.com/netero1010/TrustedPath-UACBypass-BOF",
+   "https://x.com/Wietze/status/1933495426952421843"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_uac_bypass_trustedpath.yml",
+  "filename": "proc_creation_win_uac_bypass_trustedpath.yml"
+ },
+ "534f2ef7-e8a2-4433-816d-c91bccde289b": {
+  "sigma_id": "534f2ef7-e8a2-4433-816d-c91bccde289b",
+  "title": "Explorer NOUACCHECK Flag",
+  "level": "high",
+  "description": "Detects suspicious starts of explorer.exe that use the /NOUACCHECK flag that allows to run all sub processes of that newly started explorer.exe without any UAC checks",
+  "author": "Florian Roth (Nextron Systems)",
+  "date": "2022-02-23",
+  "modified": "2022-04-21",
+  "technique_ids": [
+   "T1548.002"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection and not 1 of filter_*\\nfilter_dc_logon:\\n- ParentCommandLine: C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s Schedule\\n- ParentImage: C:\\Windows\\System32\\svchost.exe\\nselection:\\n  CommandLine|contains: /NOUACCHECK\\n  Image|endswith: \\explorer.exe",
+  "false_positives": [
+   "Domain Controller User Logon",
+   "Unknown how many legitimate software products use that method"
+  ],
+  "references": [
+   "https://twitter.com/ORCA6665/status/1496478087244095491"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_explorer_nouaccheck.yml",
+  "filename": "proc_creation_win_explorer_nouaccheck.yml"
+ },
+ "236d8e89-ed95-4789-a982-36f4643738ba": {
+  "sigma_id": "236d8e89-ed95-4789-a982-36f4643738ba",
+  "title": "Suspicious Persistence Via VMwareToolBoxCmd.EXE VM State Change Script",
+  "level": "high",
+  "description": "Detects execution of the \"VMwareToolBoxCmd.exe\" with the \"script\" and \"set\" flag to setup a specific script that's located in a potentially suspicious location to run for a specific VM state",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2023-06-14",
+  "modified": "",
+  "technique_ids": [
+   "T1059"
+  ],
+  "tactic_tags": [
+   "execution",
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_*\\nselection_bin_cli:\\n  CommandLine|contains|all:\\n  - ' script '\\n  - ' set '\\nselection_bin_img:\\n- Image|endswith: \\VMwareToolBoxCmd.exe\\n- OriginalFileName: toolbox-cmd.exe\\nselection_susp_paths:\\n  CommandLine|contains:\\n  - :\\PerfLogs\\\\n  - :\\Temp\\\\n  - :\\Windows\\System32\\Tasks\\\\n  - :\\Windows\\Tasks\\\\n  - :\\Windows\\Temp\\\\n  - \\AppData\\Local\\Temp",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://bohops.com/2021/10/08/analyzing-and-detecting-a-vmtools-persistence-technique/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_vmware_toolbox_cmd_persistence_susp.yml",
+  "filename": "proc_creation_win_vmware_toolbox_cmd_persistence_susp.yml"
+ },
+ "7aa4e81a-a65c-4e10-9f81-b200eb229d7d": {
+  "sigma_id": "7aa4e81a-a65c-4e10-9f81-b200eb229d7d",
+  "title": "Potential Persistence Via VMwareToolBoxCmd.EXE VM State Change Script",
+  "level": "medium",
+  "description": "Detects execution of the \"VMwareToolBoxCmd.exe\" with the \"script\" and \"set\" flag to setup a specific script to run for a specific VM state",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2023-06-14",
+  "modified": "",
+  "technique_ids": [
+   "T1059"
+  ],
+  "tactic_tags": [
+   "execution",
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_*\\nselection_cli:\\n  CommandLine|contains|all:\\n  - ' script '\\n  - ' set '\\nselection_img:\\n- Image|endswith: \\VMwareToolBoxCmd.exe\\n- OriginalFileName: toolbox-cmd.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://bohops.com/2021/10/08/analyzing-and-detecting-a-vmtools-persistence-technique/",
+   "https://www.hexacorn.com/blog/2017/01/14/beyond-good-ol-run-key-part-53/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_vmware_toolbox_cmd_persistence.yml",
+  "filename": "proc_creation_win_vmware_toolbox_cmd_persistence.yml"
+ },
+ "07743f65-7ec9-404a-a519-913db7118a8d": {
+  "sigma_id": "07743f65-7ec9-404a-a519-913db7118a8d",
+  "title": "COM Hijack via Sdclt",
+  "level": "high",
+  "description": "Detects changes to 'HKCU\\Software\\Classes\\Folder\\shell\\open\\command\\DelegateExecute'",
+  "author": "Omkar Gudhate",
+  "date": "2020-09-27",
+  "modified": "2023-09-28",
+  "technique_ids": [
+   "T1546",
+   "T1548"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|contains: \\Software\\Classes\\Folder\\shell\\open\\command\\DelegateExecute",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "http://blog.sevagas.com/?Yet-another-sdclt-UAC-bypass",
+   "https://www.exploit-db.com/exploits/47696"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_comhijack_sdclt.yml",
+  "filename": "registry_set_comhijack_sdclt.yml"
+ },
+ "396ae3eb-4174-4b9b-880e-dc0364d78a19": {
+  "sigma_id": "396ae3eb-4174-4b9b-880e-dc0364d78a19",
+  "title": "Potential Persistence Via Outlook LoadMacroProviderOnBoot Setting",
+  "level": "high",
+  "description": "Detects the modification of Outlook setting \"LoadMacroProviderOnBoot\" which if enabled allows the automatic loading of any configured VBA project/module",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2021-04-05",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1137",
+   "T1008",
+   "T1546"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Details|contains: '0x00000001'\\n  TargetObject|endswith: \\Outlook\\LoadMacroProviderOnBoot",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://speakerdeck.com/heirhabarov/hunting-for-persistence-via-microsoft-exchange-server-or-outlook?slide=53",
+   "https://www.linkedin.com/pulse/outlook-backdoor-using-vba-samir-b-/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_office_outlook_enable_load_macro_provider_on_boot.yml",
+  "filename": "registry_set_office_outlook_enable_load_macro_provider_on_boot.yml"
+ },
+ "e3b50fa5-3c3f-444e-937b-0a99d33731cd": {
+  "sigma_id": "e3b50fa5-3c3f-444e-937b-0a99d33731cd",
+  "title": "Outlook Macro Execution Without Warning Setting Enabled",
+  "level": "high",
+  "description": "Detects the modification of Outlook security setting to allow unprompted execution of macros.",
+  "author": "@ScoubiMtl",
+  "date": "2021-04-05",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1137",
+   "T1008",
+   "T1546"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Details|contains: '0x00000001'\\n  TargetObject|endswith: \\Outlook\\Security\\Level",
+  "false_positives": [
+   "Unlikely"
+  ],
+  "references": [
+   "https://www.mdsec.co.uk/2020/11/a-fresh-outlook-on-mail-based-persistence/",
+   "https://speakerdeck.com/heirhabarov/hunting-for-persistence-via-microsoft-exchange-server-or-outlook?slide=53"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_office_outlook_enable_macro_execution.yml",
+  "filename": "registry_set_office_outlook_enable_macro_execution.yml"
+ },
+ "152f3630-77c1-4284-bcc0-4cc68ab2f6e7": {
+  "sigma_id": "152f3630-77c1-4284-bcc0-4cc68ab2f6e7",
+  "title": "Shell Open Registry Keys Manipulation",
+  "level": "high",
+  "description": "Detects the shell open key manipulation (exefile and ms-settings) used for persistence and the pattern of UAC Bypass using fodhelper.exe, computerdefaults.exe, slui.exe via registry keys (e.g. UACMe 33 or 62)",
+  "author": "Christian Burkard (Nextron Systems)",
+  "date": "2021-08-30",
+  "modified": "2022-01-13",
+  "technique_ids": [
+   "T1548.002",
+   "T1546.001"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection1 or selection2 or (selection3 and not filter_sel3)\\nfilter_sel3:\\n  Details: (Empty)\\nselection1:\\n  Details|contains: \\Software\\Classes\\{\\n  EventType: SetValue\\n  TargetObject|endswith: Classes\\ms-settings\\shell\\open\\command\\SymbolicLinkValue\\nselection2:\\n  TargetObject|endswith: Classes\\ms-settings\\shell\\open\\command\\DelegateExecute\\nselection3:\\n  EventType: SetValue\\n  TargetObject|endswith:\\n  - Classes\\ms-settings\\shell\\open\\command\\(Default)\\n  - Classes\\exefile\\shell\\open\\command\\(Default)",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/hfiref0x/UACME",
+   "https://winscripting.blog/2017/05/12/first-entry-welcome-and-uac-bypass/",
+   "https://github.com/RhinoSecurityLabs/Aggressor-Scripts/tree/master/UACBypass",
+   "https://tria.ge/211119-gs7rtshcfr/behavioral2 [Lokibot sample from Nov 2021]"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_shell_open_keys_manipulation.yml",
+  "filename": "registry_event_shell_open_keys_manipulation.yml"
+ },
+ "dd3ee8cc-f751-41c9-ba53-5a32ed47e563": {
+  "sigma_id": "dd3ee8cc-f751-41c9-ba53-5a32ed47e563",
+  "title": "Registry Modification of MS-settings Protocol Handler",
+  "level": "medium",
+  "description": "Detects registry modifications to the 'ms-settings' protocol handler, which is frequently targeted for UAC bypass or persistence.\\nAttackers can modify this registry to execute malicious code with elevated privileges by hijacking the command execution path.",
+  "author": "frack113, Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2021-12-20",
+  "modified": "2026-01-24",
+  "technique_ids": [
+   "T1548.002",
+   "T1546.001",
+   "T1112"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: (all of selection_reg_* or all of selection_pwsh_*) and selection_cli_key\\nselection_cli_key:\\n  CommandLine|contains: \\ms-settings\\shell\\open\\command\\nselection_pwsh_cli:\\n  CommandLine|contains:\\n  - New-ItemProperty\\n  - Set-ItemProperty\\n  - 'ni '\\n  - 'sp '\\nselection_pwsh_img:\\n- Image|endswith:\\n  - \\powershell.exe\\n  - \\pwsh.exe\\n- OriginalFileName:\\n  - powershell.exe\\n  - pwsh.dll\\nselection_reg_cli:\\n  CommandLine|contains: add\\nselection_reg_img:\\n- Image|endswith: \\reg.exe\\n- OriginalFileName: reg.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://thedfirreport.com/2021/12/13/diavol-ransomware/",
+   "https://www.trendmicro.com/en_us/research/25/f/water-curse.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_registry_modification_of_ms_setting_protocol_handler.yml",
+  "filename": "proc_creation_win_susp_registry_modification_of_ms_setting_protocol_handler.yml"
+ },
+ "9e8894c0-0ae0-11ef-9d85-1f2942bec57c": {
+  "sigma_id": "9e8894c0-0ae0-11ef-9d85-1f2942bec57c",
+  "title": "Suspicious Shell Open Command Registry Modification",
+  "level": "medium",
+  "description": "Detects modifications to shell open registry keys that point to suspicious locations typically used by malware for persistence.\\nGenerally, modifications to the `*\\shell\\open\\command` registry key can indicate an attempt to change the default action for opening files,\\nand various UAC bypass or persistence techniques involve modifying these keys to execute malicious scripts or binaries.",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2026-01-24",
+  "modified": "",
+  "technique_ids": [
+   "T1548.002",
+   "T1546.001"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Details|contains:\\n  - \\$Recycle.Bin\\\\n  - \\AppData\\Local\\Temp\\\\n  - \\Contacts\\\\n  - \\Music\\\\n  - \\PerfLogs\\\\n  - \\Photos\\\\n  - \\Pictures\\\\n  - \\Users\\Public\\\\n  - \\Videos\\\\n  - \\Windows\\Temp\\\\n  - '%AppData%'\\n  - '%LocalAppData%'\\n  - '%Temp%'\\n  - '%tmp%'\\n  TargetObject|contains: \\shell\\open\\command\\",
+  "false_positives": [
+   "Legitimate software installations or updates that modify the shell open command registry keys to these locations."
+  ],
+  "references": [
+   "https://www.trendmicro.com/en_us/research/25/f/water-curse.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_susp_shell_open_keys_modification_patterns.yml",
+  "filename": "registry_set_susp_shell_open_keys_modification_patterns.yml"
+ },
+ "7002aa10-b8d4-47ae-b5ba-51ab07e228b9": {
+  "sigma_id": "7002aa10-b8d4-47ae-b5ba-51ab07e228b9",
+  "title": "Potential Mpclient.DLL Sideloading Via Defender Binaries",
+  "level": "high",
+  "description": "Detects potential sideloading of \"mpclient.dll\" by Windows Defender processes (\"MpCmdRun\" and \"NisSrv\") from their non-default directory.",
+  "author": "Bhabesh Raj",
+  "date": "2022-08-01",
+  "modified": "2023-08-04",
+  "technique_ids": [
+   "T1574.001"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "execution",
+   "stealth"
+  ],
+  "detection_yaml": "condition: selection and not 1 of filter_main_*\\nfilter_main_known_locations:\\n  Image|startswith:\\n  - C:\\Program Files (x86)\\Windows Defender\\\\n  - C:\\Program Files\\Microsoft Security Client\\\\n  - C:\\Program Files\\Windows Defender\\\\n  - C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\\\n  - C:\\Windows\\WinSxS\\\\nselection:\\n  Image|endswith:\\n  - \\MpCmdRun.exe\\n  - \\NisSrv.exe",
+  "false_positives": [
+   "Unlikely"
+  ],
+  "references": [
+   "https://www.sentinelone.com/blog/living-off-windows-defender-lockbit-ransomware-sideloads-cobalt-strike-through-microsoft-security-tool"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_mpcmdrun_dll_sideload_defender.yml",
+  "filename": "proc_creation_win_mpcmdrun_dll_sideload_defender.yml"
+ },
+ "9d3436ef-9476-4c43-acca-90ce06bdf33a": {
+  "sigma_id": "9d3436ef-9476-4c43-acca-90ce06bdf33a",
+  "title": "DHCP Callout DLL Installation",
+  "level": "high",
+  "description": "Detects the installation of a Callout DLL via CalloutDlls and CalloutEnabled parameter in Registry, which can be used to execute code in context of the DHCP server (restart required)",
+  "author": "Dimitrios Slamaris",
+  "date": "2017-05-15",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1574.001",
+   "T1112"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "execution",
+   "stealth"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|endswith:\\n  - \\Services\\DHCPServer\\Parameters\\CalloutDlls\\n  - \\Services\\DHCPServer\\Parameters\\CalloutEnabled",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://blog.3or.de/mimilib-dhcp-server-callout-dll-injection.html",
+   "https://technet.microsoft.com/en-us/library/cc726884(v=ws.10).aspx",
+   "https://msdn.microsoft.com/de-de/library/windows/desktop/aa363389(v=vs.85).aspx"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_dhcp_calloutdll.yml",
+  "filename": "registry_set_dhcp_calloutdll.yml"
+ },
+ "e61e8a88-59a9-451c-874e-70fcc9740d67": {
+  "sigma_id": "e61e8a88-59a9-451c-874e-70fcc9740d67",
+  "title": "New DNS ServerLevelPluginDll Installed",
+  "level": "high",
+  "description": "Detects the installation of a DNS plugin DLL via ServerLevelPluginDll parameter in registry, which can be used to execute code in context of the DNS server (restart required)",
+  "author": "Florian Roth (Nextron Systems)",
+  "date": "2017-05-08",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1574.001",
+   "T1112"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "execution",
+   "stealth"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|endswith: \\services\\DNS\\Parameters\\ServerLevelPluginDll",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://medium.com/@esnesenon/feature-not-bug-dnsadmin-to-dc-compromise-in-one-line-a0f779b8dc83",
+   "https://blog.3or.de/hunting-dns-server-level-plugin-dll-injection.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_dns_server_level_plugin_dll.yml",
+  "filename": "registry_set_dns_server_level_plugin_dll.yml"
+ },
+ "ec1d5e28-8f3b-4188-a6f8-6e8df81dc28e": {
+  "sigma_id": "ec1d5e28-8f3b-4188-a6f8-6e8df81dc28e",
+  "title": "WMI Persistence - Script Event Consumer",
+  "level": "medium",
+  "description": "Detects the execution of a script event consumer. When scrcons.exe launches, it does so in response to the creation of an ActiveScriptEventConsumer instance\\nand will execute registered JScript or VBScript code as a result.\\nScript event consumers are a built-in Windows Management Instrumentation (WMI) class that\\nautomatically executes a predefined script (in VBScript or JScript) whenever a specific system event occurs.\\nAdversaries often abuse script event consumers to maintain persistence on a...",
+  "author": "Thomas Patzke",
+  "date": "2018-03-07",
+  "modified": "2022-10-11",
+  "technique_ids": [
+   "T1546.003"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Image: C:\\WINDOWS\\system32\\wbem\\scrcons.exe\\n  ParentImage: C:\\Windows\\System32\\svchost.exe",
+  "false_positives": [
+   "Legitimate event consumers",
+   "Dell computers on some versions register an event consumer that is known to cause false positives when brightness is changed by the corresponding keyboard button"
+  ],
+  "references": [
+   "https://redcanary.com/blog/threat-detection/child-processes/",
+   "https://www.eideon.com/2018-03-02-THL03-WMIBackdoors/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_wmi_persistence_script_event_consumer.yml",
+  "filename": "proc_creation_win_wmi_persistence_script_event_consumer.yml"
+ },
+ "b61e87c0-50db-4b2e-8986-6a2be94b33b0": {
+  "sigma_id": "b61e87c0-50db-4b2e-8986-6a2be94b33b0",
+  "title": "Directory Service Restore Mode(DSRM) Registry Value Tampering",
+  "level": "high",
+  "description": "Detects changes to \"DsrmAdminLogonBehavior\" registry value.\\nDuring a Domain Controller (DC) promotion, administrators create a Directory Services Restore Mode (DSRM) local administrator account with a password that rarely changes. The DSRM account is an \u201cAdministrator\u201d account that logs in with the DSRM mode when the server is booting up to restore AD backups or recover the server from a failure.\\nAttackers could abuse DSRM account to maintain their persistence and access to the organization's...",
+  "author": "Nischal Khadgi",
+  "date": "2024-07-11",
+  "modified": "",
+  "technique_ids": [
+   "T1556"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not 1 of filter_main_*\\nfilter_main_default_value:\\n  Details: DWORD (0x00000000)\\nselection:\\n  TargetObject|endswith: \\Control\\Lsa\\DsrmAdminLogonBehavior",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://adsecurity.org/?p=1785",
+   "https://www.sentinelone.com/blog/detecting-dsrm-account-misconfigurations/",
+   "https://book.hacktricks.xyz/windows-hardening/active-directory-methodology/dsrm-credentials"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_dsrm_tampering.yml",
+  "filename": "registry_set_dsrm_tampering.yml"
+ },
+ "60936b49-fca0-4f32-993d-7415edcf9a5d": {
+  "sigma_id": "60936b49-fca0-4f32-993d-7415edcf9a5d",
+  "title": "New Application in AppCompat",
+  "level": "informational",
+  "description": "A General detection for a new application in AppCompat. This indicates an application executing for the first time on an endpoint.",
+  "author": "Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research)",
+  "date": "2020-05-02",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1204.002"
+  ],
+  "tactic_tags": [
+   "execution"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|contains: \\AppCompatFlags\\Compatibility Assistant\\Store\\",
+  "false_positives": [
+   "This rule is to explore new applications on an endpoint. False positives depends on the organization.",
+   "Newly setup system.",
+   "Legitimate installation of new application."
+  ],
+  "references": [
+   "https://github.com/OTRF/detection-hackathon-apt29/issues/1",
+   "https://github.com/OTRF/ThreatHunter-Playbook/blob/2d4257f630f4c9770f78d0c1df059f891ffc3fec/docs/evals/apt29/detections/1.A.1_DFD6A782-9BDB-4550-AB6B-525E825B095E.md"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_new_application_appcompat.yml",
+  "filename": "registry_set_new_application_appcompat.yml"
+ },
+ "f5e3b62f-e577-4e59-931e-0a15b2b94e1e": {
+  "sigma_id": "f5e3b62f-e577-4e59-931e-0a15b2b94e1e",
+  "title": "HackTool - Htran/NATBypass Execution",
+  "level": "high",
+  "description": "Detects executable names or flags used by Htran or Htran-like tools (e.g. NATBypass)",
+  "author": "Florian Roth (Nextron Systems)",
+  "date": "2022-12-27",
+  "modified": "2023-02-04",
+  "technique_ids": [
+   "T1090"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: 1 of selection_*\\nselection_cli:\\n  CommandLine|contains:\\n  - '.exe -tran '\\n  - '.exe -slave '\\nselection_img:\\n  Image|endswith:\\n  - \\htran.exe\\n  - \\lcx.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/HiwinCN/HTran",
+   "https://github.com/cw1997/NATBypass"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_htran_or_natbypass.yml",
+  "filename": "proc_creation_win_hktl_htran_or_natbypass.yml"
+ },
+ "a54f842a-3713-4b45-8c84-5f136fdebd3c": {
+  "sigma_id": "a54f842a-3713-4b45-8c84-5f136fdebd3c",
+  "title": "New PortProxy Registry Entry Added",
+  "level": "medium",
+  "description": "Detects the modification of the PortProxy registry key which is used for port forwarding.",
+  "author": "Andreas Hunkeler (@Karneades)",
+  "date": "2021-06-22",
+  "modified": "2024-03-25",
+  "technique_ids": [
+   "T1090"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|contains: \\Services\\PortProxy\\v4tov4\\tcp\\",
+  "false_positives": [
+   "WSL2 network bridge PowerShell script used for WSL/Kubernetes/Docker (e.g. https://github.com/microsoft/WSL/issues/4150#issuecomment-504209723)",
+   "Synergy Software KVM (https://symless.com/synergy)"
+  ],
+  "references": [
+   "https://www.fireeye.com/blog/threat-research/2019/01/bypassing-network-restrictions-through-rdp-tunneling.html",
+   "https://adepts.of0x.cc/netsh-portproxy-code/",
+   "https://www.dfirnotes.net/portproxy_detection/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_portproxy_registry_key.yml",
+  "filename": "registry_event_portproxy_registry_key.yml"
+ },
+ "07bdd2f5-9c58-4f38-aec8-e101bb79ef8d": {
+  "sigma_id": "07bdd2f5-9c58-4f38-aec8-e101bb79ef8d",
+  "title": "Terminal Server Client Connection History Cleared - Registry",
+  "level": "high",
+  "description": "Detects the deletion of registry keys containing the MSTSC connection history",
+  "author": "Christian Burkard (Nextron Systems)",
+  "date": "2021-10-19",
+  "modified": "2023-02-08",
+  "technique_ids": [
+   "T1070",
+   "T1112"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "stealth"
+  ],
+  "detection_yaml": "condition: 1 of selection*\\nselection1:\\n  EventType: DeleteValue\\n  TargetObject|contains: \\Microsoft\\Terminal Server Client\\Default\\MRU\\nselection2:\\n  EventType: DeleteKey\\n  TargetObject|contains: \\Microsoft\\Terminal Server Client\\Servers\\",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/remove-entries-from-remote-desktop-connection-computer",
+   "http://woshub.com/how-to-clear-rdp-connections-history/",
+   "https://www.trendmicro.com/en_us/research/23/a/vice-society-ransomware-group-targets-manufacturing-companies.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_delete/registry_delete_mstsc_history_cleared.yml",
+  "filename": "registry_delete_mstsc_history_cleared.yml"
+ },
+ "7c06ab9b-b1d2-4ba9-b06e-09491ded20d9": {
+  "sigma_id": "7c06ab9b-b1d2-4ba9-b06e-09491ded20d9",
+  "title": "System Restore Registry Modification via CommandLine",
+  "level": "high",
+  "description": "Detects system restore registry modification via command line, which can be used by adversaries to disable system restore on the computer.",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2026-03-11",
+  "modified": "",
+  "technique_ids": [
+   "T1490"
+  ],
+  "tactic_tags": [
+   "impact"
+  ],
+  "detection_yaml": "condition: all of selection_*\\nselection_cli_action:\\n  CommandLine|contains:\\n  - ' add '\\n  - Set-ItemProperty\\n  - New-ItemProperty\\nselection_cli_reg_key:\\n  CommandLine|contains:\\n  - DisableConfig\\n  - DisableSR\\nselection_cli_reg_root:\\n  CommandLine|contains:\\n  - \\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\\n  - \\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SystemRestore\\nselection_img:\\n- Image|endswith:\\n  - \\powershell.exe\\n  - \\pwsh.exe\\n  - \\reg.exe\\n- OriginalFileName:\\n  - powershell.exe\\n  - pwsh.dll\\n  - reg.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1490/T1490.md#atomic-test-9---disable-system-restore-through-registry"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_reg_system_restore_modification.yml",
+  "filename": "proc_creation_win_reg_system_restore_modification.yml"
+ },
+ "5de03871-5d46-4539-a82d-3aa992a69a83": {
+  "sigma_id": "5de03871-5d46-4539-a82d-3aa992a69a83",
+  "title": "Registry Disable System Restore",
+  "level": "high",
+  "description": "Detects the modification of the registry to disable a system restore on the computer",
+  "author": "frack113",
+  "date": "2022-04-04",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1490"
+  ],
+  "tactic_tags": [
+   "impact"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Details: DWORD (0x00000001)\\n  TargetObject|contains:\\n  - \\Policies\\Microsoft\\Windows NT\\SystemRestore\\n  - \\Microsoft\\Windows NT\\CurrentVersion\\SystemRestore\\n  TargetObject|endswith:\\n  - DisableConfig\\n  - DisableSR",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1490/T1490.md#atomic-test-9---disable-system-restore-through-registry"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_disable_system_restore.yml",
+  "filename": "registry_set_disable_system_restore.yml"
+ },
+ "d223b46b-5621-4037-88fe-fda32eead684": {
+  "sigma_id": "d223b46b-5621-4037-88fe-fda32eead684",
+  "title": "New Root or CA or AuthRoot Certificate to Store",
+  "level": "medium",
+  "description": "Detects the addition of new root, CA or AuthRoot certificates to the Windows registry",
+  "author": "frack113",
+  "date": "2022-04-04",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1490"
+  ],
+  "tactic_tags": [
+   "impact"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Details: Binary Data\\n  TargetObject|contains:\\n  - \\SOFTWARE\\Microsoft\\SystemCertificates\\Root\\Certificates\\\\n  - \\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Root\\Certificates\\\\n  - \\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Root\\Certificates\\\\n  - \\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates\\\\n  - \\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\CA\\Certificates\\\\n  - \\SOFTWARE\\Microsoft\\EnterpriseCertificates\\CA\\Certificates\\\\n  - \\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\Certificates\\\\n  - \\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\AuthRoot\\Certificates\\\\n  - \\SOFTWARE\\Microsoft\\EnterpriseCertificates\\AuthRoot\\Certificates\\\\n  TargetObject|endswith: \\Blob",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1553.004/T1553.004.md#atomic-test-6---add-root-certificate-to-currentuser-certificate-store",
+   "https://posts.specterops.io/code-signing-certificate-cloning-attacks-and-defenses-6f98657fc6ec"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_install_root_or_ca_certificat.yml",
+  "filename": "registry_set_install_root_or_ca_certificat.yml"
+ },
+ "1af57a4b-460a-4738-9034-db68b880c665": {
+  "sigma_id": "1af57a4b-460a-4738-9034-db68b880c665",
+  "title": "PowerShell SAM Copy",
+  "level": "high",
+  "description": "Detects suspicious PowerShell scripts accessing SAM hives",
+  "author": "Florian Roth (Nextron Systems)",
+  "date": "2021-07-29",
+  "modified": "2023-01-06",
+  "technique_ids": [
+   "T1003.002"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: all of selection*\\nselection_1:\\n  CommandLine|contains|all:\\n  - \\HarddiskVolumeShadowCopy\\n  - System32\\config\\sam\\nselection_2:\\n  CommandLine|contains:\\n  - Copy-Item\\n  - cp $_.\\n  - cpi $_.\\n  - copy $_.\\n  - .File]::Copy(",
+  "false_positives": [
+   "Some rare backup scenarios",
+   "PowerShell scripts fixing HiveNightmare / SeriousSAM ACLs"
+  ],
+  "references": [
+   "https://twitter.com/splinter_code/status/1420546784250769408"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_sam_access.yml",
+  "filename": "proc_creation_win_powershell_sam_access.yml"
+ },
+ "fd877b94-9bb5-4191-bb25-d79cbd93c167": {
+  "sigma_id": "fd877b94-9bb5-4191-bb25-d79cbd93c167",
+  "title": "Dumping of Sensitive Hives Via Reg.EXE",
+  "level": "high",
+  "description": "Detects the usage of \"reg.exe\" in order to dump sensitive registry hives. This includes SAM, SYSTEM and SECURITY hives.",
+  "author": "Teymur Kheirkhabarov, Endgame, JHasenbusch, Daniil Yugoslavskiy, oscd.community, frack113",
+  "date": "2019-10-22",
+  "modified": "2023-12-13",
+  "technique_ids": [
+   "T1003.002",
+   "T1003.004",
+   "T1003.005"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: all of selection_*\\nselection_cli_flag:\\n  CommandLine|contains:\\n  - ' save '\\n  - ' export '\\n  - \" \\u02E2ave \"\\n  - \" e\\u02E3port \"\\nselection_cli_hive:\\n  CommandLine|contains:\\n  - \\system\\n  - \\sam\\n  - \\security\\n  - \"\\\\\\u02E2ystem\"\\n  - \"\\\\sy\\u02E2tem\"\\n  - \"\\\\\\u02E2y\\u02E2tem\"\\n  - \"\\\\\\u02E2am\"\\n  - \"\\\\\\u02E2ecurity\"\\nselection_cli_hklm:\\n  CommandLine|contains:\\n  - hklm\\n  - \"hk\\u02EAm\"\\n  - hkey_local_machine\\n  - \"hkey_\\u02EAocal_machine\"\\n  - \"hkey_loca\\u02EA_machine\"\\n  - \"hkey_\\u02EAoca\\u02EA_machine\"\\nselection_img:\\n- Image|endswith: \\reg.exe\\n- OriginalFileName: reg.exe",
+  "false_positives": [
+   "Dumping hives for legitimate purpouse i.e. backup or forensic investigation"
+  ],
+  "references": [
+   "https://www.slideshare.net/heirhabarov/hunting-for-credentials-dumping-in-windows-environment",
+   "https://eqllib.readthedocs.io/en/latest/analytics/aed95fc6-5e3f-49dc-8b35-06508613f979.html",
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1003/T1003.md",
+   "https://www.wietzebeukema.nl/blog/windows-command-line-obfuscation",
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1003.002/T1003.002.md#atomic-test-1---registry-dump-of-sam-creds-and-secrets"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_reg_dumping_sensitive_hives.yml",
+  "filename": "proc_creation_win_reg_dumping_sensitive_hives.yml"
+ },
+ "5aad0995-46ab-41bd-a9ff-724f41114971": {
+  "sigma_id": "5aad0995-46ab-41bd-a9ff-724f41114971",
+  "title": "Esentutl Volume Shadow Copy Service Keys",
+  "level": "high",
+  "description": "Detects the volume shadow copy service initialization and processing via esentutl. Registry keys such as HKLM\\\\System\\\\CurrentControlSet\\\\Services\\\\VSS\\\\Diag\\\\VolSnap\\\\Volume are captured.",
+  "author": "Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research)",
+  "date": "2020-10-20",
+  "modified": "2022-12-25",
+  "technique_ids": [
+   "T1003.002"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection and not filter\\nfilter:\\n  TargetObject|contains: System\\CurrentControlSet\\Services\\VSS\\Start\\nselection:\\n  Image|endswith: esentutl.exe\\n  TargetObject|contains: System\\CurrentControlSet\\Services\\VSS",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1003.002/T1003.002.md#atomic-test-3---esentutlexe-sam-copy"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_esentutl_volume_shadow_copy_service_keys.yml",
+  "filename": "registry_event_esentutl_volume_shadow_copy_service_keys.yml"
+ },
+ "460479f3-80b7-42da-9c43-2cc1d54dbccd": {
+  "sigma_id": "460479f3-80b7-42da-9c43-2cc1d54dbccd",
+  "title": "Creation of a Local Hidden User Account by Registry",
+  "level": "high",
+  "description": "Sysmon registry detection of a local hidden user account.",
+  "author": "Christian Burkard (Nextron Systems)",
+  "date": "2021-05-03",
+  "modified": "2025-10-31",
+  "technique_ids": [
+   "T1136.001"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Image|endswith: \\lsass.exe\\n  TargetObject|contains: \\SAM\\SAM\\Domains\\Account\\Users\\Names\\\\n  TargetObject|endswith: $\\(Default)",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://twitter.com/SBousseaden/status/1387530414185664538"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_add_local_hidden_user.yml",
+  "filename": "registry_event_add_local_hidden_user.yml"
+ },
+ "b66474aa-bd92-4333-a16c-298155b120df": {
+  "sigma_id": "b66474aa-bd92-4333-a16c-298155b120df",
+  "title": "Potential Persistence Via Powershell Search Order Hijacking - Task",
+  "level": "high",
+  "description": "Detects suspicious powershell execution via a schedule task where the command ends with an suspicious flags to hide the powershell instance instead of executeing scripts or commands. This could be a sign of persistence via PowerShell \"Get-Variable\" technique as seen being used in Colibri Loader",
+  "author": "pH-T (Nextron Systems), Florian Roth (Nextron Systems)",
+  "date": "2022-04-08",
+  "modified": "2023-02-03",
+  "technique_ids": [
+   "T1053.005",
+   "T1059.001"
+  ],
+  "tactic_tags": [
+   "execution",
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  CommandLine|endswith:\\n  - ' -windowstyle hidden'\\n  - ' -w hidden'\\n  - ' -ep bypass'\\n  - ' -noni'\\n  ParentCommandLine|contains|all:\\n  - -k netsvcs\\n  - -s Schedule\\n  ParentImage: C:\\WINDOWS\\System32\\svchost.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://blog.malwarebytes.com/threat-intelligence/2022/04/colibri-loader-combines-task-scheduler-and-powershell-in-clever-persistence-technique/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_schtasks_powershell_persistence.yml",
+  "filename": "proc_creation_win_schtasks_powershell_persistence.yml"
+ },
+ "c4eeeeae-89f4-43a7-8b48-8d1bdfa66c78": {
+  "sigma_id": "c4eeeeae-89f4-43a7-8b48-8d1bdfa66c78",
+  "title": "Scheduled Task Executing Encoded Payload from Registry",
+  "level": "high",
+  "description": "Detects the creation of a schtask that potentially executes a base64 encoded payload stored in the Windows Registry using PowerShell.",
+  "author": "pH-T (Nextron Systems), @Kostastsale, TheDFIRReport, X__Junior (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2022-02-12",
+  "modified": "2023-02-04",
+  "technique_ids": [
+   "T1053.005",
+   "T1059.001"
+  ],
+  "tactic_tags": [
+   "execution",
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_*\\nselection_cli_create:\\n  CommandLine|contains: /Create\\nselection_cli_encoding:\\n  CommandLine|contains:\\n  - FromBase64String\\n  - encodedcommand\\nselection_cli_get:\\n  CommandLine|contains:\\n  - Get-ItemProperty\\n  - ' gp '\\nselection_cli_hive:\\n  CommandLine|contains:\\n  - 'HKCU:'\\n  - 'HKLM:'\\n  - 'registry::'\\n  - HKEY_\\nselection_img:\\n- Image|endswith: \\schtasks.exe\\n- OriginalFileName: schtasks.exe",
+  "false_positives": [
+   "Unlikely"
+  ],
+  "references": [
+   "https://thedfirreport.com/2022/02/21/qbot-and-zerologon-lead-to-full-domain-compromise/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_schtasks_reg_loader_encoded.yml",
+  "filename": "proc_creation_win_schtasks_reg_loader_encoded.yml"
+ },
+ "a7df0e9e-91a5-459a-a003-4cde67c2ff5d": {
+  "sigma_id": "a7df0e9e-91a5-459a-a003-4cde67c2ff5d",
+  "title": "Potentially Suspicious Command Executed Via Run Dialog Box - Registry",
+  "level": "high",
+  "description": "Detects execution of commands via the run dialog box on Windows by checking values of the \"RunMRU\" registry key.\\nThis technique was seen being abused by threat actors to deceive users into pasting and executing malicious commands, often disguised as CAPTCHA verification steps.",
+  "author": "Ahmed Farouk, Nasreddine Bencherchali",
+  "date": "2024-11-01",
+  "modified": "",
+  "technique_ids": [
+   "T1059.001"
+  ],
+  "tactic_tags": [
+   "execution"
+  ],
+  "detection_yaml": "condition: selection_key and (all of selection_powershell_* or all of selection_wmic_*)\\nselection_key:\\n  TargetObject|contains: \\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\\nselection_powershell_command:\\n  Details|contains:\\n  - powershell\\n  - pwsh\\nselection_powershell_susp_keywords:\\n  Details|contains:\\n  - ' -e '\\n  - ' -ec '\\n  - ' -en '\\n  - ' -enc '\\n  - ' -enco'\\n  - ftp\\n  - Hidden\\n  - http\\n  - iex\\n  - Invoke-\\nselection_wmic_command:\\n  Details|contains: wmic\\nselection_wmic_susp_keywords:\\n  Details|contains:\\n  - shadowcopy\\n  - process call create",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://medium.com/@ahmed.moh.farou2/fake-captcha-campaign-on-arabic-pirated-movie-sites-delivers-lumma-stealer-4f203f7adabf",
+   "https://medium.com/@shaherzakaria8/downloading-trojan-lumma-infostealer-through-capatcha-1f25255a0e71",
+   "https://www.forensafe.com/blogs/runmrukey.html",
+   "https://redcanary.com/blog/threat-intelligence/intelligence-insights-october-2024/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_runmru_susp_command_execution.yml",
+  "filename": "registry_set_runmru_susp_command_execution.yml"
+ },
+ "921aa10f-2e74-4cca-9498-98f9ca4d6fdf": {
+  "sigma_id": "921aa10f-2e74-4cca-9498-98f9ca4d6fdf",
+  "title": "Registry Modification Attempt Via VBScript",
+  "level": "medium",
+  "description": "Detects attempts to modify the registry using VBScript's CreateObject(\"Wscript.shell\") and RegWrite methods via common LOLBINs.\\nIt could be an attempt to modify the registry for persistence without using straightforward methods like regedit.exe, reg.exe, or PowerShell.\\nThreat Actors may use this technique to evade detection by security solutions that monitor for direct registry modifications through traditional tools.",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2025-08-13",
+  "modified": "",
+  "technique_ids": [
+   "T1112",
+   "T1059.005"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "execution"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  CommandLine|contains|all:\\n  - CreateObject\\n  - Wscript.shell\\n  - .RegWrite",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://www.linkedin.com/posts/mauricefielenbach_livingofftheland-redteam-persistence-activity-7344801774182051843-TE00/",
+   "https://www.nextron-systems.com/2025/07/29/detecting-the-most-popular-mitre-persistence-method-registry-run-keys-startup-folder/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_vbscript_registry_modification.yml",
+  "filename": "proc_creation_win_vbscript_registry_modification.yml"
+ },
+ "7f4c43f9-b1a5-4c7d-b24a-b41bf3a3ebf2": {
+  "sigma_id": "7f4c43f9-b1a5-4c7d-b24a-b41bf3a3ebf2",
+  "title": "Registry Tampering by Potentially Suspicious Processes",
+  "level": "medium",
+  "description": "Detects suspicious registry modifications made by suspicious processes such as script engine processes such as WScript, or CScript etc.\\nThese processes are rarely used for legitimate registry modifications, and their activity may indicate an attempt to modify the registry\\nwithout using standard tools like regedit.exe or reg.exe, potentially for evasion and persistence.",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2025-08-13",
+  "modified": "2026-04-14",
+  "technique_ids": [
+   "T1112",
+   "T1059.005"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "execution"
+  ],
+  "detection_yaml": "condition: selection and not 1 of filter_main_*\\nfilter_main_binary_data:\\n  Details: Binary Data\\nfilter_main_null:\\n  Details: null\\nfilter_main_wscript_legit_1:\\n  Image|endswith: \\wscript.exe\\n  TargetObject|contains:\\n  - SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\\\n  - \\Services\\bam\\State\\UserSettings\\S-1-\\n  - Software\\Microsoft\\Windows Script\\Settings\\Telemetry\\wscript.exe\\\\n  - Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\\\nfilter_main_wscript_legit_2:\\n  Image|endswith: \\wscript.exe\\n  TargetObject|contains: \\wscript.exe\\nselection:\\n  Image|endswith:\\n  - \\mshta.exe\\n  - \\wscript.exe\\n  - \\cscript.exe",
+  "false_positives": [
+   "Some legitimate admin or install scripts may use these processes for registry modifications."
+  ],
+  "references": [
+   "https://www.nextron-systems.com/2025/07/29/detecting-the-most-popular-mitre-persistence-method-registry-run-keys-startup-folder/",
+   "https://www.linkedin.com/posts/mauricefielenbach_livingofftheland-redteam-persistence-activity-7344801774182051843-TE00/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_susp_process_registry_modification.yml",
+  "filename": "registry_event_susp_process_registry_modification.yml"
+ },
+ "bf344fea-d947-4ef4-9192-34d008315d3a": {
+  "sigma_id": "bf344fea-d947-4ef4-9192-34d008315d3a",
+  "title": "Suspicious Shim Database Patching Activity",
+  "level": "high",
+  "description": "Detects installation of new shim databases that try to patch sections of known processes for potential process injection or persistence.",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2023-08-01",
+  "modified": "2023-12-06",
+  "technique_ids": [
+   "T1546.011"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|contains: \\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Custom\\\\n  TargetObject|endswith:\\n  - \\csrss.exe\\n  - \\dllhost.exe\\n  - \\explorer.exe\\n  - \\RuntimeBroker.exe\\n  - \\services.exe\\n  - \\sihost.exe\\n  - \\svchost.exe\\n  - \\taskhostw.exe\\n  - \\winlogon.exe\\n  - \\WmiPrvSe.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://www.trustwave.com/en-us/resources/blogs/spiderlabs-blog/pillowmint-fin7s-monkey-thief/",
+   "https://www.fireeye.com/blog/threat-research/2017/05/fin7-shim-databases-persistence.html"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_persistence_shim_database_susp_application.yml",
+  "filename": "registry_set_persistence_shim_database_susp_application.yml"
+ },
+ "6b6976a3-b0e6-4723-ac24-ae38a737af41": {
+  "sigma_id": "6b6976a3-b0e6-4723-ac24-ae38a737af41",
+  "title": "Potential Persistence Via Shim Database In Uncommon Location",
+  "level": "high",
+  "description": "Detects the installation of a new shim database where the file is located in a non-default location",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2023-08-01",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1546.011"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection and not 1 of filter_main_*\\nfilter_main_known_locations:\\n  Details|contains: :\\Windows\\AppPatch\\Custom\\nselection:\\n  TargetObject|contains|all:\\n  - \\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\InstalledSDB\\\\n  - \\DatabasePath",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://www.fireeye.com/blog/threat-research/2017/05/fin7-shim-databases-persistence.html",
+   "https://andreafortuna.org/2018/11/12/process-injection-and-persistence-using-application-shimming/",
+   "https://www.blackhat.com/docs/asia-14/materials/Erickson/Asia-14-Erickson-Persist-It-Using-And-Abusing-Microsofts-Fix-It-Patches.pdf"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_persistence_shim_database_uncommon_location.yml",
+  "filename": "registry_set_persistence_shim_database_uncommon_location.yml"
+ },
+ "517490a7-115a-48c6-8862-1a481504d5a8": {
+  "sigma_id": "517490a7-115a-48c6-8862-1a481504d5a8",
+  "title": "Potential Shim Database Persistence via Sdbinst.EXE",
+  "level": "medium",
+  "description": "Detects installation of a new shim using sdbinst.exe.\\nAdversaries may establish persistence and/or elevate privileges by executing malicious content triggered by application shims",
+  "author": "Markus Neis",
+  "date": "2019-01-16",
+  "modified": "2023-12-06",
+  "technique_ids": [
+   "T1546.011"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: all of selection_* and not 1 of filter_optional_*\\nfilter_optional_iis:\\n  CommandLine|contains:\\n  - :\\Program Files (x86)\\IIS Express\\iisexpressshim.sdb\\n  - :\\Program Files\\IIS Express\\iisexpressshim.sdb\\n  ParentImage|endswith: \\msiexec.exe\\nselection_cli:\\n  CommandLine|contains: .sdb\\nselection_img:\\n- Image|endswith: \\sdbinst.exe\\n- OriginalFileName: sdbinst.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://www.mandiant.com/resources/blog/fin7-shim-databases-persistence"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_sdbinst_shim_persistence.yml",
+  "filename": "proc_creation_win_sdbinst_shim_persistence.yml"
+ },
+ "295a59c1-7b79-4b47-a930-df12c15fc9c2": {
+  "sigma_id": "295a59c1-7b79-4b47-a930-df12c15fc9c2",
+  "title": "Windows Registry Trust Record Modification",
+  "level": "medium",
+  "description": "Alerts on trust record modification within the registry, indicating usage of macros",
+  "author": "Antonlovesdnb, Trent Liffick (@tliffick)",
+  "date": "2020-02-19",
+  "modified": "2023-06-21",
+  "technique_ids": [
+   "T1566.001"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|contains: \\Security\\Trusted Documents\\TrustRecords",
+  "false_positives": [
+   "This will alert on legitimate macro usage as well, additional tuning is required"
+  ],
+  "references": [
+   "https://outflank.nl/blog/2018/01/16/hunting-for-evil-detect-macros-being-executed/",
+   "http://az4n6.blogspot.com/2016/02/more-on-trust-records-macros-and.html",
+   "https://twitter.com/inversecos/status/1494174785621819397"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_office_trust_record_modification.yml",
+  "filename": "registry_event_office_trust_record_modification.yml"
+ },
+ "7530b96f-ad8e-431d-a04d-ac85cc461fdc": {
+  "sigma_id": "7530b96f-ad8e-431d-a04d-ac85cc461fdc",
+  "title": "Custom File Open Handler Executes PowerShell",
+  "level": "high",
+  "description": "Detects the abuse of custom file open handler, executing powershell",
+  "author": "CD_R0M_",
+  "date": "2022-06-11",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1202"
+  ],
+  "tactic_tags": [
+   "stealth"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Details|contains|all:\\n  - powershell\\n  - -command\\n  TargetObject|contains: shell\\open\\command\\",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://news.sophos.com/en-us/2022/02/01/solarmarker-campaign-used-novel-registry-changes-to-establish-persistence/?cmp=30728"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_custom_file_open_handler_powershell_execution.yml",
+  "filename": "registry_set_custom_file_open_handler_powershell_execution.yml"
+ },
+ "c8da0dfd-4ed0-4b68-962d-13c9c884384e": {
+  "sigma_id": "c8da0dfd-4ed0-4b68-962d-13c9c884384e",
+  "title": "Potential Credential Dumping Via LSASS Process Clone",
+  "level": "critical",
+  "description": "Detects a suspicious LSASS process process clone that could be a sign of credential dumping activity",
+  "author": "Florian Roth (Nextron Systems), Samir Bousseaden",
+  "date": "2021-11-27",
+  "modified": "2023-03-02",
+  "technique_ids": [
+   "T1003",
+   "T1003.001"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection\\nselection:\\n  Image|endswith: \\Windows\\System32\\lsass.exe\\n  ParentImage|endswith: \\Windows\\System32\\lsass.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://www.matteomalvica.com/blog/2019/12/02/win-defender-atp-cred-bypass/",
+   "https://twitter.com/Hexacorn/status/1420053502554951689",
+   "https://twitter.com/SBousseaden/status/1464566846594691073?s=20"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_lsass_process_clone.yml",
+  "filename": "proc_creation_win_lsass_process_clone.yml"
+ },
+ "a6b33c02-8305-488f-8585-03cb2a7763f2": {
+  "sigma_id": "a6b33c02-8305-488f-8585-03cb2a7763f2",
+  "title": "Windows Credential Editor Registry",
+  "level": "critical",
+  "description": "Detects the use of Windows Credential Editor (WCE)",
+  "author": "Florian Roth (Nextron Systems)",
+  "date": "2019-12-31",
+  "modified": "2021-11-27",
+  "technique_ids": [
+   "T1003.001"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|contains: Services\\WCESERVICE\\Start",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://www.ampliasecurity.com/research/windows-credentials-editor/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_hack_wce_reg.yml",
+  "filename": "registry_event_hack_wce_reg.yml"
+ },
+ "55e29995-75e7-451a-bef0-6225e2f13597": {
+  "sigma_id": "55e29995-75e7-451a-bef0-6225e2f13597",
+  "title": "Potential Credential Dumping Via LSASS SilentProcessExit Technique",
+  "level": "critical",
+  "description": "Detects changes to the Registry in which a monitor program gets registered to dump the memory of the lsass.exe process",
+  "author": "Florian Roth (Nextron Systems)",
+  "date": "2021-02-26",
+  "modified": "2022-12-19",
+  "technique_ids": [
+   "T1003.001"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection\\nselection:\\n  TargetObject|contains: Microsoft\\Windows NT\\CurrentVersion\\SilentProcessExit\\lsass.exe",
+  "false_positives": [
+   "Unlikely"
+  ],
+  "references": [
+   "https://www.deepinstinct.com/2021/02/16/lsass-memory-dumps-are-stealthier-than-ever-before-part-2/",
+   "https://oddvar.moe/2018/04/10/persistence-using-globalflags-in-image-file-execution-options-hidden-from-autoruns-exe/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_event/registry_event_silentprocessexit_lsass.yml",
+  "filename": "registry_event_silentprocessexit_lsass.yml"
+ },
+ "e4d22291-f3d5-4b78-9a0c-a1fbaf32a6a4": {
+  "sigma_id": "e4d22291-f3d5-4b78-9a0c-a1fbaf32a6a4",
+  "title": "Potentially Suspicious ODBC Driver Registered",
+  "level": "high",
+  "description": "Detects the registration of a new ODBC driver where the driver is located in a potentially suspicious location",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2023-05-23",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1003"
+  ],
+  "tactic_tags": [
+   "persistence"
+  ],
+  "detection_yaml": "condition: selection\\nselection:\\n  Details|contains:\\n  - :\\PerfLogs\\\\n  - :\\ProgramData\\\\n  - :\\Temp\\\\n  - :\\Users\\Public\\\\n  - :\\Windows\\Registration\\CRMLog\\n  - :\\Windows\\System32\\com\\dmp\\\\n  - :\\Windows\\System32\\FxsTmp\\\\n  - :\\Windows\\System32\\Microsoft\\Crypto\\RSA\\MachineKeys\\\\n  - :\\Windows\\System32\\spool\\drivers\\color\\\\n  - :\\Windows\\System32\\spool\\PRINTERS\\\\n  - :\\Windows\\System32\\spool\\SERVERS\\\\n  - :\\Windows\\System32\\Tasks_Migrated\\\\n  - :\\Windows\\System32\\Tasks\\Microsoft\\Windows\\SyncCenter\\\\n  - :\\Windows\\SysWOW64\\com\\dmp\\\\n  - :\\Windows\\SysWOW64\\FxsTmp\\\\n  - :\\Windows\\SysWOW64\\Tasks\\Microsoft\\Windows\\PLA\\System\\\\n  - :\\Windows\\SysWOW64\\Tasks\\Microsoft\\Windows\\SyncCenter\\\\n  - :\\Windows\\Tasks\\\\n  - :\\Windows\\Temp\\\\n  - :\\Windows\\Tracing\\\\n  - \\AppData\\Local\\Temp\\\\n  - \\AppData\\Roaming\\\\n  TargetObject|contains: \\SOFTWARE\\ODBC\\ODBCINST.INI\\\\n  TargetObject|endswith:\\n  - \\Driver\\n  - \\Setup",
+  "false_positives": [
+   "Unlikely"
+  ],
+  "references": [
+   "https://www.hexacorn.com/blog/2020/08/23/odbcconf-lolbin-trifecta/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_odbc_driver_registered_susp.yml",
+  "filename": "registry_set_odbc_driver_registered_susp.yml"
+ },
+ "0442defa-b4a2-41c9-ae2c-ea7042fc4701": {
+  "sigma_id": "0442defa-b4a2-41c9-ae2c-ea7042fc4701",
+  "title": "Potential Credential Dumping Attempt Using New NetworkProvider - REG",
+  "level": "medium",
+  "description": "Detects when an attacker tries to add a new network provider in order to dump clear text credentials, similar to how the NPPSpy tool does it",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2022-08-23",
+  "modified": "2023-08-17",
+  "technique_ids": [
+   "T1003"
+  ],
+  "tactic_tags": [],
+  "detection_yaml": "condition: selection and not 1 of filter*\\nfilter:\\n  TargetObject|contains:\\n  - \\System\\CurrentControlSet\\Services\\WebClient\\NetworkProvider\\n  - \\System\\CurrentControlSet\\Services\\LanmanWorkstation\\NetworkProvider\\n  - \\System\\CurrentControlSet\\Services\\RDPNP\\NetworkProvider\\nfilter_valid_procs:\\n  Image: C:\\Windows\\System32\\poqexec.exe\\nselection:\\n  TargetObject|contains|all:\\n  - \\System\\CurrentControlSet\\Services\\\\n  - \\NetworkProvider",
+  "false_positives": [
+   "Other legitimate network providers used and not filtred in this rule"
+  ],
+  "references": [
+   "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/network-provider-settings-removed-in-place-upgrade",
+   "https://github.com/gtworek/PSBits/tree/master/PasswordStealing/NPPSpy"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_new_network_provider.yml",
+  "filename": "registry_set_new_network_provider.yml"
+ },
+ "2daa93a0-a5fb-41c5-8cd8-3c11294bfd1f": {
+  "sigma_id": "2daa93a0-a5fb-41c5-8cd8-3c11294bfd1f",
+  "title": "Potential SSH Tunnel Persistence Install Using A Scheduled Task",
+  "level": "high",
+  "description": "Detects the creation of new scheduled tasks via commandline, using Schtasks.exe. This rule detects tasks creating that call OpenSSH, which may indicate the creation of reverse SSH tunnel to the attacker's server.",
+  "author": "Rory Duncan",
+  "date": "2025-07-14",
+  "modified": "",
+  "technique_ids": [
+   "T1053.005"
+  ],
+  "tactic_tags": [
+   "persistence",
+   "execution"
+  ],
+  "detection_yaml": "condition: selection_img and 1 of selection_cli_*\\nselection_cli_ssh:\\n  CommandLine|contains|all:\\n  - ' /create '\\n  - ssh.exe\\n  - -i\\nselection_cli_sshd:\\n  CommandLine|contains|all:\\n  - ' /create '\\n  - sshd.exe\\n  - -f\\nselection_img:\\n- Image|endswith: \\schtasks.exe\\n- OriginalFileName: schtasks.exe",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://thedfirreport.com/2023/10/30/netsupport-intrusion-results-in-domain-compromise/",
+   "https://www.kroll.com/en/insights/publications/cyber/cactus-ransomware-prickly-new-variant-evades-detection"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_schtasks_openssh_tunnelling.yml",
+  "filename": "proc_creation_win_schtasks_openssh_tunnelling.yml"
+ },
+ "2267fe65-0681-42ad-9a6d-46553d3f3480": {
+  "sigma_id": "2267fe65-0681-42ad-9a6d-46553d3f3480",
+  "title": "WSL Child Process Anomaly",
+  "level": "medium",
+  "description": "Detects uncommon or suspicious child processes spawning from a WSL process. This could indicate an attempt to evade parent/child relationship detections or persistence attempts via cron using WSL",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2023-01-23",
+  "modified": "2023-08-15",
+  "technique_ids": [
+   "T1202",
+   "T1218"
+  ],
+  "tactic_tags": [
+   "execution",
+   "stealth"
+  ],
+  "detection_yaml": "selection_parent:\n  ParentImage|endswith:\n  - \\wsl.exe\n  - \\wslhost.exe\nselection_children_images:\n  Image|endswith:\n  - \\calc.exe\n  - \\cmd.exe\n  - \\cscript.exe\n  - \\mshta.exe\n  - \\powershell.exe\n  - \\pwsh.exe\n  - \\regsvr32.exe\n  - \\rundll32.exe\n  - \\wscript.exe\nselection_children_paths:\n  Image|contains:\n  - \\AppData\\Local\\Temp\\\n  - C:\\Users\\Public\\\n  - C:\\Windows\\Temp\\\n  - C:\\Temp\\\n  - \\Downloads\\\n  - \\Desktop\\\ncondition: selection_parent and 1 of selection_children_*",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://lolbas-project.github.io/lolbas/OtherMSBinaries/Wsl/",
+   "https://twitter.com/nas_bench/status/1535431474429808642"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_wsl_child_processes_anomalies.yml",
+  "filename": "proc_creation_win_wsl_child_processes_anomalies.yml"
+ },
+ "eca8ae39-5c3c-4321-b538-9e64fe25822e": {
+  "sigma_id": "eca8ae39-5c3c-4321-b538-9e64fe25822e",
+  "title": "Installation of WSL Kali-Linux",
+  "level": "high",
+  "description": "Detects installation of Kali Linux distribution through Windows Subsystem for Linux (WSL).\nAttackers may use Kali Linux WSL to leverage its penetration testing tools and capabilities for malicious purposes.",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2025-10-10",
+  "modified": "",
+  "technique_ids": [
+   "T1059"
+  ],
+  "tactic_tags": [
+   "execution"
+  ],
+  "detection_yaml": "selection_wsl_img:\n- Image|endswith: \\wsl.exe\n- OriginalFileName: wsl\nselection_wsl_install:\n  CommandLine|contains:\n  - ' --install '\n  - ' -i '\nselection_wsl_kali:\n  CommandLine|contains: kali\ncondition: all of selection_wsl_*",
+  "false_positives": [
+   "Legitimate installation or usage of Kali Linux WSL by administrators or security teams"
+  ],
+  "references": [
+   "https://medium.com/@redfanatic7/running-kali-linux-on-windows-51ad95166e6e",
+   "https://learn.microsoft.com/en-us/windows/wsl/install"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_wsl_kali_linux_installation.yml",
+  "filename": "proc_creation_win_wsl_kali_linux_installation.yml"
+ },
+ "5edc2273-c26f-406c-83f3-f4d948e740dd": {
+  "sigma_id": "5edc2273-c26f-406c-83f3-f4d948e740dd",
+  "title": "Indirect Inline Command Execution Via Bash.EXE",
+  "level": "medium",
+  "description": "Detects execution of Microsoft bash launcher with the \"-c\" flag.\nThis can be used to potentially bypass defenses and execute Linux or Windows-based binaries directly via bash.",
+  "author": "frack113",
+  "date": "2021-11-24",
+  "modified": "2023-08-15",
+  "technique_ids": [
+   "T1202"
+  ],
+  "tactic_tags": [
+   "stealth"
+  ],
+  "detection_yaml": "selection_img:\n- Image|endswith:\n  - :\\Windows\\System32\\bash.exe\n  - :\\Windows\\SysWOW64\\bash.exe\n- OriginalFileName: Bash.exe\nselection_cli:\n  CommandLine|contains: ' -c '\ncondition: all of selection_*",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://lolbas-project.github.io/lolbas/Binaries/Bash/"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_bash_command_execution.yml",
+  "filename": "proc_creation_win_bash_command_execution.yml"
+ },
+ "2d22a514-e024-4428-9dba-41505bd63a5b": {
+  "sigma_id": "2d22a514-e024-4428-9dba-41505bd63a5b",
+  "title": "Indirect Command Execution From Script File Via Bash.EXE",
+  "level": "medium",
+  "description": "Detects execution of Microsoft bash launcher without any flags to execute the content of a bash script directly.\nThis can be used to potentially bypass defenses and execute Linux or Windows-based binaries directly via bash.",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2023-08-15",
+  "modified": "",
+  "technique_ids": [
+   "T1202"
+  ],
+  "tactic_tags": [
+   "stealth"
+  ],
+  "detection_yaml": "selection:\n- Image|endswith:\n  - :\\Windows\\System32\\bash.exe\n  - :\\Windows\\SysWOW64\\bash.exe\n- OriginalFileName: Bash.exe\nfilter_main_cli_flag:\n  CommandLine|contains:\n  - bash.exe -\n  - bash -\nfilter_main_no_cli:\n  CommandLine: null\nfilter_main_empty:\n  CommandLine: ''\nfilter_main_no_flag:\n  CommandLine:\n  - bash.exe\n  - bash\ncondition: selection and not 1 of filter_main_*",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "https://lolbas-project.github.io/lolbas/Binaries/Bash/",
+   "https://linux.die.net/man/1/bash",
+   "Internal Research"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_bash_file_execution.yml",
+  "filename": "proc_creation_win_bash_file_execution.yml"
+ },
+ "ed825c86-c009-4014-b413-b76003e33d35": {
+  "sigma_id": "ed825c86-c009-4014-b413-b76003e33d35",
+  "title": "Windows Binary Executed From WSL",
+  "level": "medium",
+  "description": "Detects the execution of Windows binaries from within a WSL instance.\nThis could be used to masquerade parent-child relationships",
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "date": "2023-02-14",
+  "modified": "",
+  "technique_ids": [
+   "T1202"
+  ],
+  "tactic_tags": [
+   "execution",
+   "stealth"
+  ],
+  "detection_yaml": "selection:\n  Image|re: '[a-zA-Z]:\\\\'\n  CurrentDirectory|contains: \\\\\\\\wsl.localhost\ncondition: selection",
+  "false_positives": [
+   "Unknown"
+  ],
+  "references": [
+   "Internal Research"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_wsl_windows_binaries_execution.yml",
+  "filename": "proc_creation_win_wsl_windows_binaries_execution.yml"
+ },
+ "6f1a11aa-4b8a-4b7f-9e13-4d3e4ff0e0d4": {
+  "sigma_id": "6f1a11aa-4b8a-4b7f-9e13-4d3e4ff0e0d4",
+  "title": "WSL Kali-Linux Usage",
+  "level": "high",
+  "description": "Detects the use of Kali Linux through Windows Subsystem for Linux",
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "date": "2025-10-10",
+  "modified": "",
+  "technique_ids": [
+   "T1202"
+  ],
+  "tactic_tags": [
+   "stealth"
+  ],
+  "detection_yaml": "selection_img_appdata:\n- Image|contains|all:\n  - :\\Users\\\n  - \\AppData\\Local\\packages\\KaliLinux\n- Image|contains|all:\n  - :\\Users\\\n  - \\AppData\\Local\\Microsoft\\WindowsApps\\kali.exe\nselection_img_windowsapps:\n  Image|contains: :\\Program Files\\WindowsApps\\KaliLinux.\n  Image|endswith: \\kali.exe\nselection_kali_wsl_parent:\n  ParentImage|endswith:\n  - \\wsl.exe\n  - \\wslhost.exe\nselection_kali_wsl_child:\n- Image|contains:\n  - \\kali.exe\n  - \\KaliLinux\n- CommandLine|contains:\n  - Kali.exe\n  - Kali-linux\n  - kalilinux\nfilter_main_install_uninstall:\n  CommandLine|contains:\n  - ' -i '\n  - ' --install '\n  - ' --unregister '\ncondition: 1 of selection_img_* or all of selection_kali_* and not 1 of filter_main_*",
+  "false_positives": [
+   "Legitimate installation or usage of Kali Linux WSL by administrators or security teams"
+  ],
+  "references": [
+   "https://medium.com/@redfanatic7/running-kali-linux-on-windows-51ad95166e6e",
+   "https://learn.microsoft.com/en-us/windows/wsl/install"
+  ],
+  "github_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_wsl_kali_linux_usage.yml",
+  "filename": "proc_creation_win_wsl_kali_linux_usage.yml"
+ }
+}

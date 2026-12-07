@@ -1,0 +1,350 @@
+# Log fields: the standard fields th_log_profile.py names a log's columns and keys as (ECS names, as the rest of
+# theramin uses), what kind of value each holds, and the names logs give them.
+#
+# Names are compared lowercased with everything but letters and digits removed: "Src-IP", "src_ip" and "SrcIP" are
+# one name. A name belongs to one field, or to two whose kinds of value differ (iptables' IN=eth0 is an interface,
+# CEF's in=2048 a byte count): then the values decide (a test checks). A name that isn't here is still guessed from
+# its words and its values (fields.py), and the analyst corrects any guess in the saved profile.
+#
+# type: ip, port, ip_port (address and port in one value: 10.0.0.5:443 or 10.0.0.5/443), time, date, clock (time of
+# day), count, number, transport, action, user, mac, url, domain, method, status, hash, text.
+# sum = true: several of a log's fields may map to it, and their values add up (bytes in + bytes out = bytes).
+#
+# Where the names come from: W3C extended logs (IIS, Windows Firewall's pfirewall.log), Zeek's conn.log, ArcSight
+# CEF and IBM LEEF (their format specs), AWS VPC flow logs, and the log references of Fortinet, SonicWall, Sophos,
+# Check Point, Juniper, Cisco Meraki and Palo Alto (whose CSV has no header: its columns are guessed by value). Only
+# the W3C names were seen in real logs here; the rest come from documentation until real logs check them.
+
+[fields."@timestamp"]
+type = "time"
+aliases = ["timestamp", "ts", "time_generated", "timegenerated", "eventtime", "event_time", "devtime", "rt",
+  "receipt_time", "logtime", "log_time", "datetime", "date_time", "eventtimestamp", "generatedtime",
+  "@timestamp", "syslog.timestamp", "start_time", "starttime", "start", "itime", "time_local", "time_iso8601"]
+
+[fields."@timestamp.date"]
+type = "date"
+aliases = ["date", "logdate", "log_date", "event_date"]
+
+[fields."@timestamp.clock"]
+type = "clock"
+aliases = ["time", "logtime_of_day", "event_clock"]
+
+[fields."event.end"]
+type = "time"
+aliases = ["end", "end_time", "endtime", "stop", "stoptime", "end_ts"]
+
+[fields."source.ip"]
+type = "ip"
+aliases = ["src", "srcip", "src_ip", "srcaddr", "src_addr", "srcaddress", "sourceip", "source_ip", "sourceaddress",
+  "source_address", "sourceipaddress", "c-ip", "remote_host", "remote_addr", "clientip", "client_ip", "clientaddress", "src-ip", "id.orig_h",
+  "ipsrc", "saddr", "sip", "orig_h", "callingstationid", "src_ip_addr", "sourcehost_ip", "originsicname_ip"]
+
+[fields."source.port"]
+type = "port"
+aliases = ["spt", "srcport", "src_port", "sport", "sourceport", "source_port", "src-port", "id.orig_p", "s_port",
+  "srcprt", "clientport", "client_port", "c-port", "orig_p", "sourceportnumber"]
+
+[fields."source.ip_port"]
+type = "ip_port"
+aliases = ["source_ip_port", "srcipport", "client"]
+
+[fields."destination.ip"]
+type = "ip"
+aliases = ["dst", "dstip", "dst_ip", "dstaddr", "dst_addr", "dstaddress", "destip", "dest_ip", "destinationip",
+  "destination_ip", "destinationaddress", "destination_address", "destinationipaddress", "s-ip", "serverip",
+  "server_ip", "dst-ip", "id.resp_h", "ipdst", "daddr", "dip", "resp_h", "remoteip", "remote_ip", "targetip",
+  "target_ip", "dest", "destination"]
+
+[fields."destination.ip_port"]
+type = "ip_port"
+aliases = ["destination_ip_port", "dstipport"]
+
+[fields."destination.port"]
+type = "port"
+aliases = ["dpt", "dstport", "dst_port", "dport", "destport", "dest_port", "destinationport", "destination_port",
+  "dst-port", "id.resp_p", "s-port", "serverport", "server_port", "resp_p", "dstprt", "remoteport", "remote_port",
+  "targetport", "destinationportnumber"]
+
+[fields."source.nat.ip"]
+type = "ip"
+aliases = ["sourcetranslatedaddress", "transip", "natsrc", "nat_src", "natsrcip", "nat_src_ip", "natsourceaddress",
+  "nat_source_address", "srcpostnat", "xlatesrc", "src_xlated_ip", "srcnatip", "mappedsrcip", "translatedsrcip"]
+
+[fields."source.nat.port"]
+type = "port"
+aliases = ["sourcetranslatedport", "transport", "natsport", "nat_sport", "natsrcport", "natsourceport",
+  "nat_source_port", "srcpostnatport", "xlatesport", "translatedsrcport"]
+
+[fields."destination.nat.ip"]
+type = "ip"
+aliases = ["destinationtranslatedaddress", "tranip", "natdst", "nat_dst", "natdstip", "nat_dst_ip",
+  "natdestinationaddress", "nat_destination_address", "dstprenat", "dstpostnat", "xlatedst", "dst_xlated_ip",
+  "translateddstip"]
+
+[fields."destination.nat.port"]
+type = "port"
+aliases = ["destinationtranslatedport", "tranport", "natdport", "nat_dport", "natdstport", "natdestinationport",
+  "nat_destination_port", "dstpostnatport", "xlatedport", "translateddstport"]
+
+[fields."vpn.assigned_ip"]
+type = "ip"
+aliases = ["tunnelip", "tunnel_ip", "assignedip", "assigned_ip", "framedip", "framed_ip", "framedipaddress",
+  "vsrc", "virtualip", "virtual_ip", "privateip", "private_ip", "clientvirtualip", "innerip", "inner_ip",
+  "vpnip", "vpn_ip", "poolip"]
+
+[fields."vpn.remote_ip"]
+type = "ip"
+aliases = ["remip", "rem_ip", "publicip", "public_ip", "tunnelendpoint", "peerip", "peer_ip", "gatewayip",
+  "remote_gateway", "remotegateway"]
+
+[fields."network.transport"]
+type = "transport"
+aliases = ["proto", "protocol", "ipprotocol", "ip_protocol", "l4protocol", "transportprotocol", "protocolid",
+  "protocol_id", "ipproto"]
+
+[fields."network.protocol"]
+type = "text"
+aliases = ["app", "application", "appname", "app_name", "service", "applicationprotocol", "app_protocol", "appid",
+  "service_name"]
+
+[fields."source.bytes"]
+type = "count"
+aliases = ["sentbyte", "sentbytes", "sent_bytes", "bytessent", "bytes_sent", "srcbytes", "src_bytes", "orig_bytes",
+  "origbytes", "cs-bytes", "bytesfromclient", "bytes_from_client", "clientbytes", "client_bytes", "bytes_out",
+  "bytesout", "outbytes", "out_bytes", "sent", "txbytes", "tx_bytes", "uploadbytes", "upload", "send_bytes"]
+
+# A web server's response is the destination's bytes (IIS's sc-bytes, Apache's %b, nginx's body_bytes_sent). nginx's
+# bytes_sent means the same, but in firewall logs bytes_sent is the client's: it stays under source.bytes.
+[fields."destination.bytes"]
+type = "count"
+aliases = ["rcvdbyte", "rcvdbytes", "rcvd_bytes", "bytesreceived", "bytes_received", "recvbytes", "recv_bytes",
+  "dstbytes", "dst_bytes", "resp_bytes", "respbytes", "sc-bytes", "bytesfromserver", "bytes_from_server",
+  "serverbytes", "server_bytes", "bytes_in", "bytesin", "inbytes", "in_bytes", "rcvd", "received", "rxbytes",
+  "rx_bytes", "downloadbytes", "download", "response_bytes", "body_bytes_sent"]
+
+# CEF's in and out are bytes each way, but the spec's wording on which way is which has been read both ways: they
+# add up to the connection's bytes, which is what a large transfer needs.
+[fields."network.bytes"]
+type = "count"
+sum = true
+aliases = ["bytes", "totalbytes", "total_bytes", "bytestotal", "bytes_total", "octets", "in", "out", "size",
+  "totalbytessent", "len"]
+
+[fields."source.packets"]
+type = "count"
+aliases = ["sentpkt", "sentpkts", "sent_pkts", "packetssent", "packets_sent", "srcpackets", "src_packets",
+  "orig_pkts", "origpkts", "pktsout", "pkts_out", "packetsfromclient", "spkt"]
+
+[fields."destination.packets"]
+type = "count"
+aliases = ["rcvdpkt", "rcvdpkts", "rcvd_pkts", "packetsreceived", "packets_received", "dstpackets", "dst_packets",
+  "resp_pkts", "resppkts", "pktsin", "pkts_in", "packetsfromserver", "rpkt"]
+
+[fields."network.packets"]
+type = "count"
+sum = true
+aliases = ["packets", "pkts", "totalpackets", "total_packets", "packetcount", "packet_count"]
+
+[fields."event.duration"]
+type = "number"
+aliases = ["duration", "elapsedtime", "elapsed_time", "elapsed", "time-taken", "timetaken", "sessionduration",
+  "session_duration", "conn_duration", "durationms", "connectionduration"]
+
+[fields."event.action"]
+type = "action"
+aliases = ["cache_result", "act", "action", "fwaction", "fw_action", "disposition", "verdict", "decision", "result_action",
+  "ruleaction", "rule_action", "filter_action", "firewallaction"]
+
+[fields."event.outcome"]
+type = "text"
+aliases = ["outcome", "result", "status_text", "authresult", "auth_result", "loginresult", "login_result"]
+
+[fields."event.reason"]
+type = "text"
+aliases = ["reason", "s-reason", "failurereason", "failure_reason", "closereason", "close_reason", "conn_state",
+  "sessionendreason", "session_end_reason"]
+
+[fields."event.code"]
+type = "text"
+aliases = ["logid", "log_id", "eventid", "event_id", "msgid", "messageid", "message_id", "signatureid",
+  "signature_id", "deviceeventclassid", "eventcode", "event_code", "syslogid"]
+
+[fields."event.type"]
+type = "text"
+aliases = ["type", "subtype", "logtype", "log_type", "logsubtype", "log_subtype", "category", "cat", "eventtype",
+  "event_type", "eventcategory"]
+
+[fields."event.severity"]
+type = "text"
+aliases = ["severity", "sev", "level", "priority", "pri", "loglevel", "log_level", "syslog.severity"]
+
+[fields."rule.name"]
+type = "text"
+aliases = ["rule", "rulename", "rule_name", "policyname", "policy_name", "policy", "aclname", "acl", "securityrule",
+  "log_prefix"]
+
+[fields."rule.id"]
+type = "text"
+aliases = ["policyid", "policy_id", "ruleid", "rule_id", "fw_rule_id", "fwruleid", "rule_uid", "ruleuid"]
+
+[fields."user.name"]
+type = "user"
+aliases = ["user", "username", "user_name", "usr", "usrname", "suser", "duser", "srcuser", "src_user", "account",
+  "accountname", "account_name", "login", "cs-username", "userid", "user_id", "identsrc", "loginuser", "remoteuser",
+  "remote_user", "remote_logname_user", "xauthuser", "authuser", "src_user_name", "sourceusername"]
+
+[fields."source.mac"]
+type = "mac"
+aliases = ["smac", "srcmac", "src_mac", "sourcemac", "sourcemacaddress", "source_mac", "srcmacaddress"]
+
+[fields."destination.mac"]
+type = "mac"
+aliases = ["dmac", "dstmac", "dst_mac", "destinationmac", "destinationmacaddress", "destination_mac"]
+
+[fields."source.domain"]
+type = "domain"
+aliases = ["shost", "srchost", "src_host", "srcname", "src_name", "sourcehost", "source_host", "sourcehostname",
+  "clienthost", "client_host", "hostname", "computername", "workstation"]
+
+[fields."destination.domain"]
+type = "domain"
+aliases = ["dhost", "dsthost", "dst_host", "dstname", "dst_name", "destinationhost", "destination_host",
+  "destinationhostname", "cs-host", "host", "domain", "query", "qname", "fqdn", "sni", "servername", "server_name",
+  "hostheader"]
+
+[fields."url.original"]
+type = "url"
+aliases = ["url", "request", "requesturl", "request_url", "uri", "cs-uri-stem", "cs-uri", "fullurl", "full_url",
+  "requesturi", "request_uri", "path"]
+
+[fields."url.query"]
+type = "text"
+aliases = ["cs-uri-query", "query_string", "querystring", "uriquery", "uri_query"]
+
+[fields."http.request.method"]
+type = "method"
+aliases = ["requestmethod", "request_method", "method", "cs-method", "httpmethod", "http_method", "reqmethod"]
+
+[fields."http.response.status_code"]
+type = "status"
+aliases = ["sc-status", "statuscode", "status_code", "httpstatus", "http_status", "responsecode", "response_code",
+  "status", "httpcode"]
+
+[fields."http.request.referrer"]
+type = "text"
+aliases = ["referer", "referrer", "cs(referer)", "http_referer", "httpreferer", "requestcontext"]
+
+[fields."http.version"]
+type = "text"
+aliases = ["protocol_version", "cs-version", "httpversion", "http_version", "server_protocol"]
+
+[fields."user_agent.original"]
+type = "text"
+aliases = ["useragent", "user_agent", "cs(user-agent)", "requestclientapplication", "agent", "http_user_agent",
+  "ua", "httpuseragent"]
+
+[fields."observer.hostname"]
+type = "text"
+aliases = ["devname", "dev_name", "devicename", "device_name", "dvchost", "dvc_host", "observer", "firewall",
+  "sn", "serial", "deviceserial", "device_serial", "devid", "origin", "syslog.host", "loghost", "reporter"]
+
+[fields."observer.ip"]
+type = "ip"
+aliases = ["dvc", "fw", "deviceaddress", "device_address", "deviceip", "device_ip", "originip", "logsourceip"]
+
+[fields."observer.vendor"]
+type = "text"
+aliases = ["devicevendor", "device_vendor", "vendor"]
+
+[fields."observer.product"]
+type = "text"
+aliases = ["deviceproduct", "device_product", "product", "syslog.app"]
+
+[fields."observer.ingress.interface.name"]
+type = "text"
+aliases = ["srcintf", "src_intf", "srcinterface", "src_interface", "deviceinboundinterface", "inboundinterface",
+  "inbound_interface", "ingressinterface", "in_interface", "ifin", "inif", "in", "ininterface", "from_zone", "fromzone",
+  "srczone", "src_zone", "inzone", "in_zone", "interface_in"]
+
+[fields."observer.egress.interface.name"]
+type = "text"
+aliases = ["dstintf", "dst_intf", "dstinterface", "dst_interface", "deviceoutboundinterface", "outboundinterface",
+  "outbound_interface", "egressinterface", "out_interface", "ifout", "outif", "out", "outinterface", "to_zone", "tozone",
+  "dstzone", "dst_zone", "outzone", "out_zone", "interface_out"]
+
+[fields."network.direction"]
+type = "text"
+aliases = ["direction", "dir", "flowdirection", "flow_direction", "traffic_direction", "deviceDirection",
+  "conn_direction"]
+
+[fields."source.geo.country_name"]
+type = "text"
+aliases = ["srccountry", "src_country", "sourcecountry", "source_country", "srcgeo", "src_geo"]
+
+[fields."destination.geo.country_name"]
+type = "text"
+aliases = ["dstcountry", "dst_country", "destinationcountry", "destination_country", "dstgeo", "dst_geo"]
+
+[fields."file.name"]
+type = "text"
+aliases = ["fname", "filename", "file_name", "file", "filepath", "file_path", "fpath"]
+
+[fields."file.hash"]
+type = "hash"
+aliases = ["filehash", "file_hash", "hash", "sha256", "sha1", "md5", "filesha256", "file_sha256", "checksum"]
+
+[fields."threat.name"]
+type = "text"
+aliases = ["attack", "attackname", "attack_name", "threat", "threatname", "threat_name", "signature",
+  "signaturename", "virus", "virusname", "malware", "ips_signature", "alert", "attackid"]
+
+[fields."message"]
+type = "text"
+aliases = ["msg", "message", "description", "desc", "info", "text", "logdesc", "log_desc", "syslog.message"]
+
+# Whether a log can answer each question, from the fields it has: the report's "Can answer" lines. Each need is a
+# list of alternatives (any one of them will do).
+[[question]]
+name = "connections"
+title = "Connections (who talked to whom)"
+needs = [["source.ip", "source.ip_port"], ["destination.ip", "destination.ip_port", "destination.domain", "url.original"]]
+
+[[question]]
+name = "large_transfers"
+title = "Large transfers"
+needs = [["source.bytes", "destination.bytes", "network.bytes"], ["source.ip", "destination.ip", "destination.domain", "user.name"]]
+
+[[question]]
+name = "beaconing"
+title = "Beaconing (connections at regular intervals)"
+needs = [["@timestamp", "@timestamp.date"], ["source.ip", "source.ip_port"], ["destination.ip", "destination.ip_port", "destination.domain", "url.original"]]
+
+[[question]]
+name = "scanning"
+title = "Scanning (one source, many ports or hosts)"
+needs = [["source.ip", "source.ip_port"], ["destination.port", "destination.ip_port"]]
+
+[[question]]
+name = "denied"
+title = "Denied or dropped traffic"
+needs = [["event.action"]]
+
+[[question]]
+name = "logons"
+title = "Logons and VPN users"
+needs = [["user.name"], ["source.ip", "vpn.remote_ip", "source.ip_port"]]
+
+[[question]]
+name = "vpn_sessions"
+title = "VPN sessions (public address to the address handed out)"
+needs = [["vpn.assigned_ip"], ["vpn.remote_ip", "source.ip"]]
+
+[[question]]
+name = "nat"
+title = "The address behind NAT"
+needs = [["source.nat.ip", "destination.nat.ip"]]
+
+[[question]]
+name = "web"
+title = "Web requests"
+needs = [["url.original", "http.request.method"]]

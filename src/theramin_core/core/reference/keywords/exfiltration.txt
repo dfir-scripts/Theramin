@@ -1,0 +1,34 @@
+# title: Exfiltration and file transfer
+# description: Tools, services and archive commands used to stage and move data out: cloud sync, file-sharing sites, FTP/SFTP clients, password-protected archives.
+rclone
+mega.nz
+megasync
+megatools
+megacmd
+transfer.sh/
+file.io/
+gofile.io
+anonfiles
+temp.sh/
+sendspace
+wetransfer
+pastebin.com
+paste.ee
+filezilla
+winscp
+pscp.exe
+sftp.exe
+ftp.exe
+dropbox.com
+drive.google.com
+onedrive.live.com
+api.telegram.org
+discord.com/api/webhooks
+7z a -p
+7z.exe a -p
+7za a
+rar a -hp
+rar.exe a
+winrar a
+Compress-Archive
+makecab /f
