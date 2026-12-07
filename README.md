@@ -1,5 +1,6 @@
-<p align="center">
+<p align="left">
   <picture>
+    <img src="theramin.gif" alt="The Theramin Browser" width="780">
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/theramin-logo-white.png">
     <img src="docs/images/theramin-logo.png" alt="The Theramin logo: a theremin" width="180">
   </picture>
